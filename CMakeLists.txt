@@ -1,4 +1,6 @@
-﻿cmake_minimum_required(VERSION 4.5)
+﻿# author    Dubsky Tomas
+
+cmake_minimum_required(VERSION 4.5)
 project(RealWorld)
 
 include("cmake/GetRealWorldVersion.cmake")
@@ -59,19 +61,6 @@ re_target_init_file_sets(RealWorld_Game
 )
 target_link_libraries(RealWorld_Game PUBLIC RealWorld)
 
-# RealWorld PerfTest
-re_add_executable(RealWorld_PerfTest)
-re_target_init_file_sets(RealWorld_PerfTest
-    BASE_DIR "perf_test"
-)
-set_target_properties(RealWorld_PerfTest PROPERTIES
-    RE_SOURCES_AS_CXX_IMPL_UNITS    ON
-    COMPILE_WARNING_AS_ERROR        OFF
-    EXPORT_COMPILE_COMMANDS         OFF
-    CXX_CLANG_TIDY                  ""
-)
-target_link_libraries(RealWorld_PerfTest PUBLIC RealWorld)
-
 # Doxygen documentation
 get_realworld_version()
 find_package(Doxygen)
@@ -94,7 +83,7 @@ endif()
 # Add subdirectories
 add_subdirectory("src")
 add_subdirectory("tools")
-add_subdirectory("perf_test")
+add_subdirectory("perf_tests")
 
 # Installation
 install(
