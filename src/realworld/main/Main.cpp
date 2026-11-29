@@ -8,6 +8,7 @@ import :main.MainMenuRoom;
 import :main.Setup_gen;
 import :main.WorldRoom;
 import :main.settings.GameSettings;
+import :utility.Version;
 
 extern "C++" int main(int argc, char* argv[]) {
     vk::StructureChain chain{
@@ -34,6 +35,10 @@ extern "C++" int main(int argc, char* argv[]) {
             re::VulkanInitInfo{.deviceCreateInfoChain = &chain.get<>()},
             &re::setup::k_hotReloadInitInfo
         }
+    );
+    std::println(
+        "RealWorld:    {}.{}.{}", rw::k_versionMajor, rw::k_versionMinor,
+        rw::k_versionPatch
     );
 
     rw::GameSettings gameSettings{};
