@@ -1,13 +1,11 @@
-﻿/*!
+﻿/**
  *  @author    Dubsky Tomas
  */
-#include <RealEngine/program/MainProgram.hpp>
+module realworld.perf_tests.combined:Main_impl;
+import realengine;
+import :TestRoom;
 
-#include <RealWorld/save/WorldSaveLoader.hpp>
-
-#include <RealWorld_perf_test/TestRoom.hpp>
-
-int main(int argc, char* argv[]) {
+extern "C++" int main(int argc, char* argv[]) {
     vk::StructureChain chain{
         vk::PhysicalDeviceFeatures2{vk::PhysicalDeviceFeatures{}
                                         .setTessellationShader(true)
@@ -38,7 +36,8 @@ int main(int argc, char* argv[]) {
 
     rw::GameSettings gameSettings{};
 
-    auto* room = re::MainProgram::addRoom<rw::perf_test::TestRoom>(gameSettings);
+    auto* room =
+        re::MainProgram::addRoom<rw::perf_tests::combined::TestRoom>(gameSettings);
 
     return re::MainProgram::run(room->name(), {std::string{"test"}});
 }

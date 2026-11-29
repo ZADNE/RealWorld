@@ -1,12 +1,12 @@
-﻿/*!
+﻿/**
  *  @author    Dubsky Tomas
  */
-#pragma once
-#include <print>
+export module realworld.perf_tests.combined:TestRoom;
+import std;
+import realengine;
+import realworld;
 
-#include <RealWorld/main/WorldRoom.hpp>
-
-namespace rw::perf_test {
+export namespace rw::perf_tests::combined {
 
 /**
  * @brief Measures average FPS over 30 seconds of simulation
@@ -43,4 +43,4 @@ private:
     int m_framesRendered = 0;
 };
 
-} // namespace rw::perf_test
+} // namespace rw::perf_tests::combined

@@ -1,7 +1,8 @@
-﻿/*!
+﻿/**
  *  @author    Dubsky Tomas
  */
-#include <RealWorld/main/WorldRoom.hpp>
+module realworld:main.WorldRoom_PerfTest_impl;
+import :main.WorldRoom;
 
 namespace rw {
 

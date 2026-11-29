@@ -10,6 +10,7 @@ function(_rw_add_perf_test name)
         COMPILE_WARNING_AS_ERROR        OFF
         EXPORT_COMPILE_COMMANDS         OFF
         CXX_CLANG_TIDY                  ""
+        RUNTIME_OUTPUT_DIRECTORY        "${CMAKE_CURRENT_BINARY_DIR}/../"
     )
     target_link_libraries(${target_name} PUBLIC RealWorld)
     add_subdirectory(realworld_perf_test_${name})
