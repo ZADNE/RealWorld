@@ -5,7 +5,7 @@
 #define RW_VEG_PREP_SB_GLSL
 #include <realshaders/CppIntegration.glsl>
 
-#include <realworld_constants/Generation.glsl>
+#include <realworld/constants/Generation.glsl>
 
 struct VegInstance{
     vec2  rootPosTi;

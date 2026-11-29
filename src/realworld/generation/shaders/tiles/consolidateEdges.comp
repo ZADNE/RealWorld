@@ -2,8 +2,8 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Tile.glsl>
-#include <realworld_constants/Generation.glsl>
+#include <realworld/constants/Tile.glsl>
+#include <realworld/constants/Generation.glsl>
 #include <realworld/generation/shaders/GenerationPC.glsl>
 #include <realworld/generation/shaders/generationPll.glsl>
 

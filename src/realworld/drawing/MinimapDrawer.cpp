@@ -5,7 +5,7 @@ module realworld:drawing.MinimapDrawer_impl;
 import :drawing.MinimapDrawer;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 
 namespace rw {
 

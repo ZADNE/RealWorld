@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:Body;
+export module realworld.constants:Body;
 import glm;
 
 export namespace rw {

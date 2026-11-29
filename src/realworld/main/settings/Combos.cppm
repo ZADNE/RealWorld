@@ -8,7 +8,7 @@ export module realworld:main.settings.Combos;
 import std;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 
 export namespace rw {
 

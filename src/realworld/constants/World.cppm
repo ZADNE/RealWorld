@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:World;
+export module realworld.constants:World;
 import std;
 import glm;
 import :Chunk;

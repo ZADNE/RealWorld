@@ -12,15 +12,14 @@ if(NOT TARGET RealEngine)
 endif()
 
 # RealWorld library
-function(_add_realworld_sublib target_name)
+function(_add_realworld_sublib target_name module_dir)
     re_add_library(${target_name} STATIC)
-    string(TOLOWER ${target_name} target_name_lower)
     re_target_init_file_sets(${target_name}
         BASE_DIR "src"
-        GENERATE_CXX_MODULE_INTERFACE ${target_name_lower}
     )
     set_target_properties(${target_name} PROPERTIES
         RE_SHADER_NAMESPACE "rw::glsl"
+        RE_MODULE_DIR ${module_dir}
     )
     target_link_libraries(${target_name}
         PUBLIC
@@ -28,13 +27,13 @@ function(_add_realworld_sublib target_name)
             argparse
     )
 endfunction()
-_add_realworld_sublib(RealWorld_constants)
-_add_realworld_sublib(RealWorld)
+_add_realworld_sublib(RealWorld_constants   "realworld/constants")
+_add_realworld_sublib(RealWorld             "realworld")
+target_link_libraries(RealWorld PUBLIC RealWorld_constants)
 set_target_properties(RealWorld PROPERTIES
     RE_SETUP_FILEPATH_REL  "realworld/main/Setup.gen.cppm"
     RE_SETUP_MODULE        "realworld:main.Setup_gen"
 )
-target_link_libraries(RealWorld PUBLIC RealWorld_constants)
 
 # Data cooking and packaging for RealWorld
 include("cmake/DataCooking.cmake")

@@ -5,8 +5,8 @@
 #define RW_BRANCH_ALLOC_REG_SB_GLSL
 #include <realshaders/CppIntegration.glsl>
 
-#include <realworld_constants/World.glsl>
-#include <realworld_constants/Vegetation.glsl>
+#include <realworld/constants/World.glsl>
+#include <realworld/constants/Vegetation.glsl>
 
 // All branches of a chunk belong to one allocation
 struct BranchAllocation {

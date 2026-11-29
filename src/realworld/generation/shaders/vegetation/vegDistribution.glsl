@@ -3,7 +3,7 @@
  */
 #ifndef RW_VEG_DISTRIBUTION_GLSL
 #define RW_VEG_DISTRIBUTION_GLSL
-#include <realworld_constants/Generation.glsl>
+#include <realworld/constants/Generation.glsl>
 
 // Describes vegetation distribution
 struct VegDistr {

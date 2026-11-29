@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:tile_properties.WallTransformationProperties;
+export module realworld.constants:tile_properties.WallTransformationProperties;
 import :tile_properties.BlockTransformationProperties;
 
 export namespace rw {

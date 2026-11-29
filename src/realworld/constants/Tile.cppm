@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:Tile;
+export module realworld.constants:Tile;
 import std;
 import glm;
 

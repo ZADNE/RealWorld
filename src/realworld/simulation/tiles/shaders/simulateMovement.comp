@@ -2,8 +2,8 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Vegetation.glsl>
-#include <realworld_constants/Chunk.glsl>
+#include <realworld/constants/Vegetation.glsl>
+#include <realworld/constants/Chunk.glsl>
 #include <realworld/simulation/general/shaders/random.glsl>
 #include <realworld/simulation/vegetation/shaders/wind.glsl>
 #include <realworld/simulation/tiles/shaders/simulationPll.glsl>
@@ -11,7 +11,7 @@
 #include <realworld/simulation/tiles/shaders/ActiveChunksSB.glsl>
 #include <realworld/simulation/tiles/shaders/TilePropertiesUB.glsl>
 #include <realworld/simulation/tiles/shaders/WorldDynamicsPC.glsl>
-#include <realworld_constants/tile_properties/FluidProperties.glsl>
+#include <realworld/constants/tile_properties/FluidProperties.glsl>
 
 layout (local_size_x = 16,
         local_size_y = 16,

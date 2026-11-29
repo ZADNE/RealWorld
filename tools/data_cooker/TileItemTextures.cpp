@@ -7,7 +7,7 @@ module;
 module realworld.tools.data_cooker:TileItemTextures_impl;
 import std;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :TileItemTextures;
 
 namespace rw::datac {

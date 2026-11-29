@@ -1,2 +1,1 @@
 ﻿add_subdirectory(realworld)
-add_subdirectory(realworld_constants)

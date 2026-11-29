@@ -2,7 +2,7 @@
  *  @author    Dubsky Tomas
  */
 module realworld:simulation.vegetation.BodySimulator_impl;
-import realworld_constants;
+import realworld.constants;
 import :simulation.vegetation.BodySimulator;
 import :simulation.vegetation.shaders.simulateBodies_comp_gen;
 

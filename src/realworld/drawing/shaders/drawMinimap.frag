@@ -2,7 +2,7 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/World.glsl>
+#include <realworld/constants/World.glsl>
 
 layout (location = 0) out vec4   o_tileColor;
 

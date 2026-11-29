@@ -8,7 +8,7 @@
 #include <realworld/generation/external_shaders/float_hash.glsl>
 #include <realworld/generation/external_shaders/snoise.glsl>
 #include <realworld/generation/shaders/tiles/biome.glsl>
-#include <realworld_constants/Generation.glsl>
+#include <realworld/constants/Generation.glsl>
 #include <realworld/generation/shaders/tiles/generateColumnValues.glsl>
 #include <realworld/generation/shaders/tiles/undergroundMaterial.glsl>
 

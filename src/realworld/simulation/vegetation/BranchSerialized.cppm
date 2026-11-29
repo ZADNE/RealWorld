@@ -4,7 +4,7 @@
 export module realworld:simulation.vegetation.BranchSerialized;
 import std;
 import glm;
-import realworld_constants;
+import realworld.constants;
 import :simulation.vegetation.shaders.BranchSB_glsl_gen;
 
 export namespace rw {

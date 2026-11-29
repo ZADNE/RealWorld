@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:tile_properties.BlockTransformationProperties;
+export module realworld.constants:tile_properties.BlockTransformationProperties;
 import std;
 import glm;
 

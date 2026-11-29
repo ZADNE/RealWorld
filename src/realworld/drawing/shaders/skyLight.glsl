@@ -3,7 +3,7 @@
  */
 #ifndef RW_SKY_LIGHT_GLSL
 #define RW_SKY_LIGHT_GLSL
-#include <realworld_constants/Sky.glsl>
+#include <realworld/constants/Sky.glsl>
 #include <realworld/generation/external_shaders/smoothstep.glsl>
 
 vec3 skyLight(float timeD) {

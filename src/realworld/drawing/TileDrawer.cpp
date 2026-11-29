@@ -3,7 +3,7 @@
  */
 module realworld:drawing.TileDrawer_impl;
 import :drawing.TileDrawer;
-import realworld_constants;
+import realworld.constants;
 import :drawing.MinimapLayout;
 import :drawing.shaders.AllShaders_gen;
 import :generation.shaders.tiles.generateStructure_glsl_gen;

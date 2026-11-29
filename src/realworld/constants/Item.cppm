@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:Item;
+export module realworld.constants:Item;
 import std;
 import :Tile;
 

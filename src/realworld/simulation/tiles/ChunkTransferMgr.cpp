@@ -9,7 +9,7 @@ module realworld:simulation.tiles.ChunkTransferMgr_impl;
 import :simulation.tiles.ChunkTransferMgr;
 import std;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :simulation.tiles.ChunkActivationMgr;
 import :simulation.tiles.shaders.AllShaders_gen;
 import :simulation.vegetation.shaders.reallocBranches_comp_gen;

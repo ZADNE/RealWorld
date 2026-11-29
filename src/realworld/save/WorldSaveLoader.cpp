@@ -8,7 +8,7 @@ module realworld:save.WorldSaveLoader_impl;
 import std;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :generation.shaders.tiles.generateStructure_glsl_gen;
 import :save.WorldSaveLoader;
 import :simulation.objects.Player;

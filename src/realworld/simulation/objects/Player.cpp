@@ -7,7 +7,7 @@ module;
 module realworld:simulation.objects.Player_impl;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :simulation.objects.Player;
 import :simulation.objects.shaders.playerPll_glsl_gen;
 

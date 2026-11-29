@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:Generation;
+export module realworld.constants:Generation;
 import :Chunk;
 
 export namespace rw {

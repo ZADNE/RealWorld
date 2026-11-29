@@ -2,7 +2,7 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Light.glsl>
+#include <realworld/constants/Light.glsl>
 #include <realworld/drawing/shaders/LightSweepPC.glsl>
 #include <realworld/generation/external_shaders/smoothstep.glsl>
 

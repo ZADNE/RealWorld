@@ -7,7 +7,7 @@ module;
 export module realworld:generation.VegTemplatesUB;
 import std;
 import glm;
-import realworld_constants;
+import realworld.constants;
 
 export namespace rw {
 namespace veg_templates {

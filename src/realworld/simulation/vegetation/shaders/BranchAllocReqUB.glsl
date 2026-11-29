@@ -5,7 +5,7 @@
 #define RW_BRANCH_ALLOC_REQ_UB_GLSL
 #include <realshaders/CppIntegration.glsl>
 
-#include <realworld_constants/World.glsl>
+#include <realworld/constants/World.glsl>
 
 layout (set = 0, binding = k_branchAllocReqBinding, scalar)
 restrict uniform BranchAllocReqUB {

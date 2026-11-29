@@ -3,7 +3,7 @@
  */
 #ifndef RW_TILE_LOAD_GLSL
 #define RW_TILE_LOAD_GLSL
-#include <realworld_constants/World.glsl>
+#include <realworld/constants/World.glsl>
 
 layout (set = 0, binding = k_worldTexBinding, rg16ui)
 uniform restrict readonly uimage2DArray u_worldImage;

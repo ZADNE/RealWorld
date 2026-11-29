@@ -4,7 +4,7 @@
 export module realworld:simulation.objects.Player;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :save.WorldSave;
 import :simulation.general.ActionCmdBuf;
 import :simulation.objects.Hitbox;

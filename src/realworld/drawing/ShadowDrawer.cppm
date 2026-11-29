@@ -4,7 +4,7 @@
 export module realworld:drawing.ShadowDrawer;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :drawing.shaders.AnalysisPC_glsl_gen;
 import :drawing.shaders.ExternalLightsSB_glsl_gen;
 import :drawing.shaders.LightSweepPC_glsl_gen;

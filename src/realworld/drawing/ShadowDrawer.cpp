@@ -5,7 +5,7 @@ module realworld:drawing.ShadowDrawer_impl;
 import :drawing.ShadowDrawer;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :drawing.shaders.AllShaders_gen;
 import :drawing.shaders.analysisPll_glsl_gen;
 

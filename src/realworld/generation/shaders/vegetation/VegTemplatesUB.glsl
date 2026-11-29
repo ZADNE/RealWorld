@@ -3,7 +3,7 @@
  */
 #ifndef RW_VEG_TEMPLATES_UB_GLSL
 #define RW_VEG_TEMPLATES_UB_GLSL
-#include <realworld_constants/Generation.glsl>
+#include <realworld/constants/Generation.glsl>
 
 struct String {
     uint sBegin; // Index of first symbol

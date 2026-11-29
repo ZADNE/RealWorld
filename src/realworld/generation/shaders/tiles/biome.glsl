@@ -3,7 +3,7 @@
  */
 #ifndef RW_BIOME_GLSL
 #define RW_BIOME_GLSL
-#include <realworld_constants/Tile.glsl>
+#include <realworld/constants/Tile.glsl>
 
 const uvec2 k_stoneTiles[] = {
     k_stone,

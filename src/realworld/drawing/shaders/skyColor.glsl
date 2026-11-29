@@ -3,7 +3,7 @@
  */
 #ifndef RW_SKY_COLOR_GLSL
 #define RW_SKY_COLOR_GLSL
-#include <realworld_constants/Sky.glsl>
+#include <realworld/constants/Sky.glsl>
 #include <realworld/generation/external_shaders/smoothstep.glsl>
 #include <realworld/generation/shaders/tiles/biome.glsl>
 #include <realworld/generation/shaders/tiles/generateStructure.glsl>

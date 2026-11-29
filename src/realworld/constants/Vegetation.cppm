@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:Vegetation;
+export module realworld.constants:Vegetation;
 import std;
 import glm;
 

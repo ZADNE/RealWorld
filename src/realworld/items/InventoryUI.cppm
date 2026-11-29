@@ -5,7 +5,7 @@ export module realworld:items.InventoryUI;
 import std;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :items.Item;
 import :items.ItemSprite;
 import :resources.ResourceIndex;

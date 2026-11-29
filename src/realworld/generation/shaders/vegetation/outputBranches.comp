@@ -2,7 +2,7 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Tile.glsl>
+#include <realworld/constants/Tile.glsl>
 #include <realworld/generation/external_shaders/snoise.glsl>
 #include <realworld/simulation/general/shaders/random.glsl>
 #include <realworld/simulation/vegetation/shaders/normAngles.glsl>

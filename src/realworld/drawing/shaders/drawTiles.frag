@@ -2,8 +2,8 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Tile.glsl>
-#include <realworld_constants/World.glsl>
+#include <realworld/constants/Tile.glsl>
+#include <realworld/constants/World.glsl>
 #include <realworld/drawing/shaders/skyColor.glsl>
 #include <realworld/drawing/shaders/WorldDrawingPC.glsl>
 

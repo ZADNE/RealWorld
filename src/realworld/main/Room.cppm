@@ -7,7 +7,7 @@ module;
 export module realworld:main.Room;
 import std;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :main.settings.KeyBinder;
 
 export namespace rw {

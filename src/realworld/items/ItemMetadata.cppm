@@ -4,7 +4,7 @@
 export module realworld:items.ItemMetadata;
 import std;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 
 export namespace rw {
 

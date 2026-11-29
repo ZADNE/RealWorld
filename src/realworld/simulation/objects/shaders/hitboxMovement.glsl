@@ -4,8 +4,8 @@
 #ifndef RW_HITBOX_MOVEMENT_GLSL
 #define RW_HITBOX_MOVEMENT_GLSL
 
-#include <realworld_constants/Tile.glsl>
-#include <realworld_constants/World.glsl>
+#include <realworld/constants/Tile.glsl>
+#include <realworld/constants/World.glsl>
 #include <realworld/simulation/tiles/shaders/tileLoad.glsl>
 
 uint ground(vec2 posPx, vec2 dimsPx, ivec2 worldTexMaskTi) {

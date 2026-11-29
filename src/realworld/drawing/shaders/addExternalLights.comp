@@ -2,8 +2,8 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Tile.glsl>
-#include <realworld_constants/Light.glsl>
+#include <realworld/constants/Tile.glsl>
+#include <realworld/constants/Light.glsl>
 #include <realworld/drawing/shaders/AnalysisPC.glsl>
 #include <realworld/drawing/shaders/analysisPll.glsl>
 #include <realworld/drawing/shaders/ExternalLightsSB.glsl>

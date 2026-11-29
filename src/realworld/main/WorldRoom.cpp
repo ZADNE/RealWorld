@@ -4,7 +4,7 @@
 module realworld:main.WorldRoom_impl;
 import :main.WorldRoom;
 import glm;
-import realworld_constants;
+import realworld.constants;
 import :main.MainMenuRoom;
 import :save.WorldSaveLoader;
 import :utility.HotReloadIdentifier;

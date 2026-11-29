@@ -2,8 +2,8 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Tile.glsl>
-#include <realworld_constants/World.glsl>
+#include <realworld/constants/Tile.glsl>
+#include <realworld/constants/World.glsl>
 #include <realworld/simulation/vegetation/shaders/branchRasterizationPll.glsl>
 #include <realworld/simulation/vegetation/shaders/BranchSB.glsl>
 #include <realworld/simulation/tiles/shaders/tileLoadStore.glsl>

@@ -4,7 +4,7 @@
 export module realworld:drawing.TileDrawer;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :drawing.shaders.WorldDrawingPC_glsl_gen;
 import :resources.ResourceIndex;
 

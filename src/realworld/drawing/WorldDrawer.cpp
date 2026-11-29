@@ -5,7 +5,7 @@ module realworld:drawing.WorldDrawer_impl;
 import :drawing.WorldDrawer;
 import glm;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 
 using enum vk::DescriptorType;
 using enum vk::ShaderStageFlagBits;

@@ -4,7 +4,7 @@
 export module realworld:simulation.tiles.Chunk;
 import std;
 import glm;
-import realworld_constants;
+import realworld.constants;
 
 export namespace rw {
 

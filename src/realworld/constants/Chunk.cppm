@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:Chunk;
+export module realworld.constants:Chunk;
 import std;
 import :Tile;
 

@@ -5,7 +5,7 @@ module;
 #include <cstddef>
 
 module realworld:generation.ChunkGenerator_Main_impl;
-import realworld_constants;
+import realworld.constants;
 import :generation.ChunkGenerator;
 import :generation.VegTemplatesUB;
 import :generation.shaders.vegetation.VegPrepSB_glsl_gen;

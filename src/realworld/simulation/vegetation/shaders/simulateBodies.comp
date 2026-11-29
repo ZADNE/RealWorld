@@ -2,8 +2,8 @@
  *  @author     Dubsky Tomas
  */
 #version 460
-#include <realworld_constants/Tile.glsl>
-#include <realworld_constants/Body.glsl>
+#include <realworld/constants/Tile.glsl>
+#include <realworld/constants/Body.glsl>
 #include <realworld/simulation/tiles/shaders/simulationPll.glsl>
 #include <realworld/simulation/tiles/shaders/tileLoadStore.glsl>
 //#include <realworld/simulation/vegetation/shaders/BodiesSB.glsl>

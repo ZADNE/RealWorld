@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realworld_constants:tile_properties.BlockTransformationRules;
+export module realworld.constants:tile_properties.BlockTransformationRules;
 import :Tile;
 import :tile_properties.BlockTransformationProperties;
 

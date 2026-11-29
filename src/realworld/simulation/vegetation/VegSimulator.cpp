@@ -6,7 +6,7 @@ module;
 
 module realworld:simulation.vegetation.VegSimulator_impl;
 import glm;
-import realworld_constants;
+import realworld.constants;
 import :simulation.vegetation.VegSimulator;
 import :simulation.vegetation.BranchAllocRegSB;
 import :simulation.vegetation.shaders.BranchSB_glsl_gen;

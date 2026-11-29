@@ -4,7 +4,7 @@
 export module realworld:simulation.tiles.World;
 import std;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :save.WorldSave;
 import :simulation.objects.Hitbox;
 import :simulation.tiles.ChunkActivationMgr;

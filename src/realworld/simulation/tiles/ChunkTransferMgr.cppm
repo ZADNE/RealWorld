@@ -3,7 +3,7 @@
  */
 export module realworld:simulation.tiles.ChunkTransferMgr;
 import realengine;
-import realworld_constants;
+import realworld.constants;
 import :simulation.general.ActionCmdBuf;
 import :simulation.tiles.ChunkTransferStage;
 import :simulation.vegetation.BranchAllocRegSB;
