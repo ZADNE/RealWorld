@@ -83,7 +83,7 @@ bool WorldSaveLoader::saveWorld(const WorldSave& save, bool creatingNew) {
         return false;
 
     if (!alreadyExists) {
-        std::filesystem::create_directory(pathToFolder);
+        std::filesystem::create_directories(pathToFolder);
     }
 
     try {
@@ -101,7 +101,7 @@ bool WorldSaveLoader::deleteWorld(const std::string& worldName) {
 void WorldSaveLoader::searchSavedWorlds(std::vector<std::string>& names) {
     names.clear();
     if (!std::filesystem::is_directory(s_saveFolder)) {
-        std::filesystem::create_directory(s_saveFolder);
+        return;
     }
 
     for (const auto& entry : std::filesystem::directory_iterator(s_saveFolder)) {
