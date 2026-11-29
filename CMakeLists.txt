@@ -62,7 +62,7 @@ re_target_init_file_sets(RealWorld_Game
 target_link_libraries(RealWorld_Game PUBLIC RealWorld)
 
 # Doxygen documentation
-get_realworld_version()
+rw_get_game_version(realworld_version)
 find_package(Doxygen)
 if(Doxygen_FOUND)
     set(doxyfile_template "${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile")
