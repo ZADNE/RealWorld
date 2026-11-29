@@ -23,13 +23,17 @@ function(_add_realworld_sublib target_name module_dir)
     )
     target_link_libraries(${target_name}
         PUBLIC
-            RealEngine
-            argparse
+            glm::glm-cpp-module
     )
 endfunction()
 _add_realworld_sublib(RealWorld_constants   "realworld/constants")
 _add_realworld_sublib(RealWorld             "realworld")
-target_link_libraries(RealWorld PUBLIC RealWorld_constants)
+target_link_libraries(RealWorld
+    PUBLIC
+        argparse
+        RealEngine
+        RealWorld_constants
+)
 set_target_properties(RealWorld PROPERTIES
     RE_SETUP_FILEPATH_REL  "realworld/main/Setup.gen.cppm"
     RE_SETUP_MODULE        "realworld:main.Setup_gen"
