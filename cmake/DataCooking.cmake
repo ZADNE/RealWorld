@@ -9,7 +9,7 @@ target_include_directories(DataCooker PRIVATE src)
 target_link_libraries(DataCooker
     PRIVATE
         argparse
-        RealEngine
+        RealEngine_utility
         RealWorld_constants
 )
 

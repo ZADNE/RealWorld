@@ -6,7 +6,7 @@ module;
 
 module realworld.tools.data_cooker:TileItemTextures_impl;
 import std;
-import realengine;
+import realengine.utility;
 import realworld.constants;
 import :TileItemTextures;
 
