@@ -12,7 +12,7 @@ if(NOT TARGET RealEngine)
 endif()
 
 # RealWorld library
-function(_add_realworld_sublib target_name module_dir)
+function(_rw_add_game_sublib target_name module_dir)
     re_add_library(${target_name} STATIC)
     re_target_init_file_sets(${target_name}
         BASE_DIR "src"
@@ -26,8 +26,8 @@ function(_add_realworld_sublib target_name module_dir)
             glm::glm-cpp-module
     )
 endfunction()
-_add_realworld_sublib(RealWorld_constants   "realworld/constants")
-_add_realworld_sublib(RealWorld             "realworld")
+_rw_add_game_sublib(RealWorld_constants   "realworld/constants")
+_rw_add_game_sublib(RealWorld             "realworld")
 target_link_libraries(RealWorld
     PUBLIC
         argparse
