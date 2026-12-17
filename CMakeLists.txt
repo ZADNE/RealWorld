@@ -5,8 +5,12 @@ project(RealWorld)
 
 include("cmake/GetRealWorldVersion.cmake")
 
-# If not building RealEngine from source
-if(NOT TARGET RealEngine)
+if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../RealEngine")
+    add_subdirectory(
+        "${CMAKE_CURRENT_SOURCE_DIR}/../RealEngine"
+        "${CMAKE_CURRENT_BINARY_DIR}/../RealEngine"
+    )
+elseif(NOT TARGET RealEngine)
     # Find installed RealEngine
     find_package(RealEngine 3.0.0 CONFIG REQUIRED)
 endif()
