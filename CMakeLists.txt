@@ -15,6 +15,11 @@ elseif(NOT TARGET RealEngine)
     find_package(RealEngine 3.0.0 CONFIG REQUIRED)
 endif()
 
+re_generate_clang_tool_config_files(
+    CLANG-FORMAT_PROJECT_INCLUDE_REGEX  "^<realworld/"
+    CLANG-TIDY_HEADER_FILTER_REGEX      "RealWorld/(src|tools)/*\\.hpp$"
+)
+
 # RealWorld library
 function(_rw_add_game_sublib target_name module_dir)
     re_add_library(${target_name} STATIC)
