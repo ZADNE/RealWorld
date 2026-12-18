@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 module realworld:items.ItemSprite_impl;

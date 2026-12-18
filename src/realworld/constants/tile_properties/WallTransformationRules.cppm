@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 export module realworld.constants:tile_properties.WallTransformationRules;
