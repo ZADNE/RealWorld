@@ -54,20 +54,13 @@ jobs:
       run: |
         echo "repo-name=$(basename -- "${{ github.repository }}")" >> $GITHUB_ENV
         echo "download-dir=${{ github.workspace }}/downloaded" >> "$GITHUB_ENV"
-        echo "build-dir=${{ github.workspace }}/Real/build" >> "$GITHUB_ENV"
-        echo "source-dir=${{ github.workspace }}/Real" >> "$GITHUB_ENV"
-        echo "install-dir=${{ github.workspace }}/Real/install" >> "$GITHUB_ENV"
+        echo "build-dir=${{ github.workspace }}/build" >> "$GITHUB_ENV"
+        echo "source-dir=${{ github.workspace }}" >> "$GITHUB_ENV"
+        echo "install-dir=${{ github.workspace }}/install" >> "$GITHUB_ENV"
         echo "realengine-package=RealEngine-v*.*.*-${{ matrix.os }}-${{ matrix.build_type }}.7z" >> "$GITHUB_ENV"
 
     - name: Set up Visual Studio environment variables (Windows)
       uses: ilammy/msvc-dev-cmd@v1
-
-    - name: Clone Real
-      uses: actions/checkout@v4
-      with:
-        repository: ZADNE/Real
-        ref: main
-        path: 'Real'
 
     - name: Download RealEngine
       run: >
@@ -84,7 +77,7 @@ jobs:
     - name: Clone RealWorld
       uses: actions/checkout@v4
       with:
-        path: 'Real/${{ env.repo-name }}'
+        path: ${{ env.repo-name }}
 
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
@@ -135,7 +128,7 @@ jobs:
     - name: Compose archive name
       shell: bash
       run: >
-        echo "archive-name=RealWorld-v$(cmake -P Real/RealWorld/cmake/GetRealWorldVersion.cmake)-${{ matrix.os }}-${{ matrix.build_type }}" >> "$GITHUB_ENV"
+        echo "archive-name=RealWorld-v$(cmake -P RealWorld/cmake/GetRealWorldVersion.cmake)-${{ matrix.os }}-${{ matrix.build_type }}" >> "$GITHUB_ENV"
 
     - name: Create release
       run: >
