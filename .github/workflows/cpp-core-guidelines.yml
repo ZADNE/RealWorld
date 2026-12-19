@@ -17,6 +17,7 @@ jobs:
       matrix:
         os: [ubuntu-26.04]
         build_type: [Debug]
+        cmake_generator: [Ninja]
         clang_tidy: [clang-tidy-18]
 
     steps:
@@ -83,6 +84,7 @@ jobs:
     - name: Configure CMake
       run: >
         cmake -B ${{ env.build-dir }}
+        -G "${{ matrix.cmake_generator }}"
         -DCMAKE_CXX_COMPILER=g++-14
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
