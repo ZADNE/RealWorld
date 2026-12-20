@@ -5,6 +5,7 @@
 module;
 #include <cstddef>
 
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/hash.hpp>
 
 module realworld:simulation.tiles.ChunkActivationMgr_impl;
