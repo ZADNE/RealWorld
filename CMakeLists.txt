@@ -17,7 +17,7 @@ endif()
 
 re_generate_clang_tool_config_files(
     CLANG-FORMAT_PROJECT_INCLUDE_REGEX  "^<realworld/"
-    CLANG-TIDY_HEADER_FILTER_REGEX      "RealWorld/(src|tools)/*\\.hpp$"
+    CLANG-TIDY_HEADER_FILTER_REGEX      "RealWorld/(src|tools)/*.hpp$"
 )
 
 # RealWorld library
