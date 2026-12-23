@@ -26,11 +26,11 @@ public:
         ToLastSlot
     };
 
-    enum Connection {
-        Primary,
-        Secondary,
-        Tertiary,
-        Count
+    enum Connection { // NOLINT(*-use-enum-class): Used as array index
+        Primary = 0,
+        Secondary = 1,
+        Tertiary = 2,
+        Count = 3
     };
 
     /**

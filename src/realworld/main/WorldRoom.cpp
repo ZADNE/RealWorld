@@ -336,11 +336,12 @@ glm::mat4 WorldRoom::calculateWindowViewMat(glm::vec2 windowDims) const {
 void WorldRoom::addDebugLightToWorld(glm::vec2 basePosPx, const DebugLight& light) {
     glm::vec2 posPx{};
     constexpr static float k_lightMaxCellPx = tiToPx(glsl::k_lightMaxCellTi);
+    constexpr static float k_rotSpeed = 750.0f;
     switch (light.relPos) {
     case DebugRelLightPos::Exact: posPx = basePosPx; break;
     case DebugRelLightPos::CellCircling:
         posPx = glm::floorMultiple(basePosPx, glm::vec2{k_lightMaxCellPx}) +
-                glm::vec2{glm::sin(m_timeD * 750.0f), glm::cos(m_timeD * 750.0f)} *
+                glm::vec2{glm::sin(m_timeD * k_rotSpeed), glm::cos(m_timeD * k_rotSpeed)} *
                     k_lightMaxCellPx;
         break;
     case DebugRelLightPos::CellOffset:

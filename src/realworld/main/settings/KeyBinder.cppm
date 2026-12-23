@@ -76,5 +76,9 @@ re::Key keyBinder(KeyBindingIntType binding);
 
 const KeyBindingInfo& keyBindingInfo(KeyBinding binding);
 const KeyBindingInfo& keyBindingInfo(KeyBindingIntType binding);
+template<std::integral T>
+const KeyBindingInfo& keyBindingInfo(T binding) {
+    return keyBindingInfo(static_cast<KeyBindingIntType>(binding));
+}
 
 } // namespace rw

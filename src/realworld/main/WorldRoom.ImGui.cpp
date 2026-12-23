@@ -9,10 +9,11 @@ module;
 
 module realworld:main.WorldRoom_ImGui_impl;
 import :main.WorldRoom;
-
 import :save.WorldSaveLoader;
 
 namespace rw {
+
+// NOLINTBEGIN(*-magic-numbers): Various GUI constants
 
 void WorldRoom::drawDeveloperGui() {
     ImGui::PushFont(m_monospaceFont, m_monospaceFont->LegacySize);
@@ -61,7 +62,7 @@ void WorldRoom::drawDeveloperGui() {
                     "Seed", &m_newWorldSeed, 1.0f, 0, WorldSaveLoader::k_seedSafeMax
                 );
                 if (ImGui::Button("Randomize seed")) {
-                    m_newWorldSeed = m_rndDevice() & WorldSaveLoader::k_seedSafeMax;
+                    m_newWorldSeed = static_cast<int>(m_rndDevice()) & WorldSaveLoader::k_seedSafeMax;
                 }
                 if (ImGui::Button("To the world!")) {
                     auto save = WorldSaveLoader::createWorld(
@@ -104,5 +105,7 @@ void WorldRoom::drawDebugLightGui(const char* name, DebugLight& light) {
         );
     }
 }
+
+// NOLINTEND(*-magic-numbers)
 
 } // namespace rw

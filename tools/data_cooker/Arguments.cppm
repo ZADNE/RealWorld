@@ -12,6 +12,6 @@ struct CLIArguments {
     std::string outputDirectory;
 };
 
-CLIArguments parseArguments(int argc, char* argv[]);
+CLIArguments parseArguments(int argc, char* argv[]); // NOLINT(*-avoid-c-arrays)
 
 } // namespace rw::datac
