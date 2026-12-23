@@ -26,8 +26,8 @@ struct ItemSample {
 };
 
 struct ItemSampleHasher {
-    size_t operator()(const ItemSample& otherSample) const {
-        return ((size_t)otherSample.id | (size_t)otherSample.special << 16);
+    std::size_t operator()(const ItemSample& otherSample) const {
+        return ((std::size_t)otherSample.id | (std::size_t)otherSample.special << 16);
     }
 };
 

@@ -206,7 +206,7 @@ private:
         }
         auto toAppendLength = strlen(toAppend);
         str.append(toAppend, toAppend + toAppendLength);
-        for (size_t i = 0; i < toAppendLength - 1; ++i) {
+        for (std::size_t i = 0; i < toAppendLength - 1; ++i) {
             appendDefaultParams(toAppend[i], def);
         }
         missingParamCount = paramCount(str.back());

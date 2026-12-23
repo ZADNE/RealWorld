@@ -2,11 +2,13 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/constants/Light.glsl.gen.hpp>
+
 module realworld:drawing.MinimapDrawer_impl;
-import :drawing.MinimapDrawer;
-import glm;
 import realengine;
 import realworld.constants;
+import :drawing.MinimapDrawer;
 
 namespace rw {
 
@@ -114,12 +116,12 @@ void MinimapDrawer::drawMinimapLines(const re::CommandBuffer& cb, glm::vec2 botL
     cb->setScissor(
         0, vk::Rect2D{
                vk::Offset2D{
-                   static_cast<int32_t>(m_layout.offsetPx.x - 1),
-                   static_cast<int32_t>(m_layout.offsetPx.y - 1)
+                   static_cast<std::int32_t>(m_layout.offsetPx.x - 1),
+                   static_cast<std::int32_t>(m_layout.offsetPx.y - 1)
                },
                vk::Extent2D{
-                   static_cast<uint32_t>(m_layout.sizePx.x + 1),
-                   static_cast<uint32_t>(m_layout.sizePx.y + 1)
+                   static_cast<std::uint32_t>(m_layout.sizePx.x + 1),
+                   static_cast<std::uint32_t>(m_layout.sizePx.y + 1)
                }
            }
     );
@@ -127,8 +129,8 @@ void MinimapDrawer::drawMinimapLines(const re::CommandBuffer& cb, glm::vec2 botL
     cb->setScissor(
         0, vk::Rect2D{
                vk::Offset2D{}, vk::Extent2D{
-                                   static_cast<uint32_t>(m_viewSizePx.x),
-                                   static_cast<uint32_t>(m_viewSizePx.y)
+                                   static_cast<std::uint32_t>(m_viewSizePx.x),
+                                   static_cast<std::uint32_t>(m_viewSizePx.y)
                                }
            }
     );

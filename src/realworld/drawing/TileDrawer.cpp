@@ -2,12 +2,15 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/drawing/shaders/WorldDrawingPC.glsl.gen.hpp>
+#include <realworld/generation/shaders/tiles/generateStructure.glsl.gen.hpp>
+
 module realworld:drawing.TileDrawer_impl;
 import :drawing.TileDrawer;
 import realworld.constants;
 import :drawing.MinimapLayout;
 import :drawing.shaders.AllShaders_gen;
-import :generation.shaders.tiles.generateStructure_glsl_gen;
 
 using enum vk::DescriptorType;
 using enum vk::ShaderStageFlagBits;

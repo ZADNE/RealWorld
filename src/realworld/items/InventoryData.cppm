@@ -3,8 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:items.InventoryData;
-import std;
-import glm;
 import :items.Item;
 
 export namespace rw {

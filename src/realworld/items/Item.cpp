@@ -4,8 +4,6 @@
  */
 module realworld:items.Item_impl;
 import :items.Item;
-import std;
-import glm;
 
 namespace rw {
 

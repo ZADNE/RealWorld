@@ -3,14 +3,13 @@
  *  @author    Dubsky Tomas
  */
 module;
+#include <realworld/generation/shaders/tiles/generateStructure.glsl.gen.hpp>
+
 #include <nlohmann/json.hpp>
 
 module realworld:save.WorldSaveLoader_impl;
-import std;
-import glm;
 import realengine;
 import realworld.constants;
-import :generation.shaders.tiles.generateStructure_glsl_gen;
 import :save.WorldSaveLoader;
 import :simulation.objects.Player;
 
@@ -148,12 +147,13 @@ void WorldSaveLoader::loadInventory(InventoryData& inventory, const std::string&
     auto fileSize = stream.tellg();
     stream.seekg(0, std::ios::beg);
 
-    if ((size_t)fileSize < sizeof(newSize))
+    if ((std::size_t)fileSize < sizeof(newSize))
         throw std::exception{};
     readBinary(stream, newSize);
 
-    if ((size_t)fileSize <
-        ((size_t)newSize.x * (size_t)newSize.y * sizeof(Item) + sizeof(newSize)))
+    if ((std::size_t)fileSize <
+        ((std::size_t)newSize.x * (std::size_t)newSize.y * sizeof(Item) +
+         sizeof(newSize)))
         throw std::exception{};
 
     // All checks passed, loading inventory

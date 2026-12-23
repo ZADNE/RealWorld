@@ -5,9 +5,12 @@
 module;
 #include <cstddef>
 
+#include <realworld/simulation/tiles/shaders/ActiveChunksSB.glsl.gen.hpp>
+#include <realworld/simulation/tiles/shaders/WorldDynamicsPC.glsl.gen.hpp>
+#include <realworld/simulation/tiles/shaders/simulationPll.glsl.gen.hpp>
+
 module realworld:simulation.tiles.World_impl;
 import :simulation.tiles.World;
-import :simulation.tiles.shaders.simulationPll_glsl_gen;
 
 using enum vk::DescriptorType;
 using enum vk::ShaderStageFlagBits;
@@ -24,25 +27,25 @@ namespace rw {
 constexpr float k_stepDurationSec = 1.0f / k_physicsStepsPerSecond;
 
 /// Xorshift algorithm by George Marsaglia
-uint32_t xorshift32(uint32_t& state) {
+std::uint32_t xorshift32(std::uint32_t& state) {
     state ^= state << 13; // NOLINT(*-magic-numbers)
     state ^= state >> 17; // NOLINT(*-magic-numbers)
     state ^= state << 5;  // NOLINT(*-magic-numbers)
     return state;
 }
 
-consteval uint32_t factorial(uint32_t n) {
-    uint32_t fact = 1;
-    for (uint32_t i = 1; i <= n; ++i) fact *= i;
+consteval std::uint32_t factorial(std::uint32_t n) {
+    std::uint32_t fact = 1;
+    for (std::uint32_t i = 1; i <= n; ++i) fact *= i;
     return fact;
 }
 
-uint32_t permuteOrder(uint32_t& state) {
-    uint32_t permutationIndex = xorshift32(state) % factorial(4);
-    uint32_t order            = 0;
-    std::array<uint32_t, 4> offsets{0b00, 0b01, 0b10, 0b11};
-    for (uint32_t i = 4; i > 0; i--) {
-        uint32_t index = permutationIndex % i;
+std::uint32_t permuteOrder(std::uint32_t& state) {
+    std::uint32_t permutationIndex = xorshift32(state) % factorial(4);
+    std::uint32_t order            = 0;
+    std::array<std::uint32_t, 4> offsets{0b00, 0b01, 0b10, 0b11};
+    for (std::uint32_t i = 4; i > 0; i--) {
+        std::uint32_t index = permutationIndex % i;
         order |= offsets[index] << (8 - i * 2);
         std::swap(offsets[index], offsets[i - 1]);
         permutationIndex /= i;
@@ -173,7 +176,7 @@ bool World::saveChunks(const ActionCmdBuf& acb) {
     return m_chunkActivationMgr.saveChunks();
 }
 
-size_t World::numberOfInactiveChunks() {
+std::size_t World::numberOfInactiveChunks() {
     return m_chunkActivationMgr.numberOfInactiveChunks();
 }
 
@@ -298,7 +301,7 @@ void World::tileTransformationsStep(const ActionCmdBuf& acb) {
 void World::fluidDynamicsStep(const ActionCmdBuf& acb) {
     auto dbg = acb->createDebugRegion("fluid dynamics");
     // Permute the orders
-    uint32_t order                = 0;
+    std::uint32_t order           = 0;
     m_worldDynamicsPC.updateOrder = 0;
     // 4 random orders, the threads randomly select from these
     for (unsigned int i = 0; i < 4; i++) {

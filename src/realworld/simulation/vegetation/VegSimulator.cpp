@@ -5,13 +5,15 @@
 module;
 #include <cstddef>
 
+#include <realworld/simulation/vegetation/shaders/BranchSB.glsl.gen.hpp>
+#include <realworld/simulation/vegetation/shaders/VegDynamicsPC.glsl.gen.hpp>
+#include <realworld/simulation/vegetation/shaders/branchRasterizationPll.glsl.gen.hpp>
+#include <realworld/simulation/vegetation/shaders/BranchAllocRegSB.glsl.gen.hpp>
+
 module realworld:simulation.vegetation.VegSimulator_impl;
-import glm;
 import realworld.constants;
 import :simulation.vegetation.VegSimulator;
 import :simulation.vegetation.BranchAllocRegSB;
-import :simulation.vegetation.shaders.BranchSB_glsl_gen;
-import :simulation.vegetation.shaders.branchRasterizationPll_glsl_gen;
 
 using enum vk::BufferUsageFlagBits;
 using enum vk::ShaderStageFlagBits;

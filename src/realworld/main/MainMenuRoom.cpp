@@ -8,7 +8,6 @@ module;
 
 module realworld:main.MainMenuRoom_impl;
 import :main.MainMenuRoom;
-import std;
 import :main.Arguments;
 import :main.WorldRoom;
 import :save.WorldSaveLoader;
@@ -255,7 +254,7 @@ void MainMenuRoom::controlsMenu() {
         "##controlsTable", 3, ImGuiTableFlags_ScrollY,
         {0.0f, windowDims().y - GetFrameHeight() * 4.125f} // NOLINT(*-magic-numbers)
     );
-    for (size_t i = 0; i < static_cast<size_t>(KeyBinding::Count); i++) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(KeyBinding::Count); i++) {
         PushID(static_cast<int>(i));
         switch (static_cast<KeyBinding>(i)) {
         case InvOpenClose:       controlsCategoryHeader("Inventory"); break;

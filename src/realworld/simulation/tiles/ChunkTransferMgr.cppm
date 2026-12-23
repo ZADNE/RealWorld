@@ -2,6 +2,10 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/vegetation/shaders/BranchAllocRegSB.glsl.gen.hpp>
+#include <realworld/simulation/vegetation/shaders/BranchAllocReqUB.glsl.gen.hpp>
+
 export module realworld:simulation.tiles.ChunkTransferMgr;
 import realengine;
 import realworld.constants;
@@ -54,8 +58,8 @@ public:
      * @return Result of the planning
      */
     [[nodiscard]] UploadPlan planUpload(
-        glm::ivec2 posCh, glm::ivec2 posAt, const std::vector<uint8_t>& tiles,
-        std::span<const uint8_t> branchesSerialized
+        glm::ivec2 posCh, glm::ivec2 posAt, const std::vector<std::uint8_t>& tiles,
+        std::span<const std::uint8_t> branchesSerialized
     );
 
     enum class DownloadPlan {

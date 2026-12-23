@@ -16,8 +16,8 @@ Chunk::Chunk(
     std::span<const std::uint8_t> branchesSerialized
 )
     : Chunk(
-          posCh, std::vector<uint8_t>{tiles, tiles + k_chunkByteSize},
-          std::vector<uint8_t>{branchesSerialized.begin(), branchesSerialized.end()}
+          posCh, std::vector<std::uint8_t>{tiles, tiles + k_chunkByteSize},
+          std::vector<std::uint8_t>{branchesSerialized.begin(), branchesSerialized.end()}
       ) {
 }
 

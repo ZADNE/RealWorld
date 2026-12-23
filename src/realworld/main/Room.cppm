@@ -6,10 +6,10 @@ module;
 #include <imgui/imgui.h>
 
 export module realworld:main.Room;
-import std;
 import realengine;
 import realworld.constants;
 import :main.settings.KeyBinder;
+import :resources.ResourceIndex;
 
 export namespace rw {
 
@@ -37,12 +37,12 @@ concept RealWorldRoom = requires(T a) {
 class Room: public re::Room {
 public:
     Room(RoomName name, const re::RoomDisplaySettings& rds)
-        : re::Room{static_cast<size_t>(name), rds} {}
+        : re::Room{static_cast<std::size_t>(name), rds} {}
 
     template<RealWorldRoom RoomType, typename... Args>
     void scheduleTransition(Args&&... transitionArgs) {
         engine().scheduleRoomTransition(
-            static_cast<size_t>(RoomType::k_name),
+            static_cast<std::size_t>(RoomType::k_name),
             {std::make_any<typename RoomType::TransitionArgs>(
                 std::forward<Args>(transitionArgs)...
             )}

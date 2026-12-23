@@ -7,20 +7,20 @@ module;
 
 #include <realengine/utility/OffsetOfArr.hpp>
 
+#include <realworld/simulation/vegetation/shaders/BranchAllocReqUB.glsl.gen.hpp>
+#include <realworld/simulation/vegetation/shaders/BranchSB.glsl.gen.hpp>
+
 export module realworld:simulation.tiles.ChunkTransferStage;
-import std;
-import vulkan;
 import realengine;
 import :simulation.vegetation.BranchRange;
 import :simulation.vegetation.BranchSerialized;
-import :simulation.vegetation.shaders.BranchAllocReqUB_glsl_gen;
 
 export namespace rw {
 
 template<std::uint32_t k_stageSlotCount, std::uint32_t k_branchStageCount>
 struct StageBuf {
-    std::array<std::array<uint8_t, k_chunkByteSize>, k_stageSlotCount> tiles;
-    std::array<uint8_t, k_branchStageCount * sizeof(BranchSerialized)> branches;
+    std::array<std::array<std::uint8_t, k_chunkByteSize>, k_stageSlotCount> tiles;
+    std::array<std::uint8_t, k_branchStageCount * sizeof(BranchSerialized)> branches;
     glsl::BranchAllocReqUB branchAllocReq{};
 };
 
@@ -87,9 +87,9 @@ public:
 
     TransferSlot slot(int i) const { return m_slots[i]; }
 
-    const uint8_t* tiles(int i) const { return m_buf->tiles[i].data(); }
+    const std::uint8_t* tiles(int i) const { return m_buf->tiles[i].data(); }
 
-    std::span<const uint8_t> branchesSerializedSpan(TransferSlot slt) const {
+    std::span<const std::uint8_t> branchesSerializedSpan(TransferSlot slt) const {
         return std::span{
             m_buf->branches.begin() + slt.branchByteOffset,
             m_buf->branches.begin() + slt.branchByteOffset +
@@ -112,7 +112,7 @@ public:
 
     [[nodiscard]] bool insertUpload(
         glm::ivec2 posCh, glm::ivec2 posAt, BranchRange range,
-        const uint8_t* tiles, std::span<const uint8_t> branchesSerialized
+        const std::uint8_t* tiles, std::span<const std::uint8_t> branchesSerialized
     ) {
         if (!hasFreeTransferSpace(range.count)) {
             return false;

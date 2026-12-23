@@ -2,6 +2,9 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/vegetation/shaders/BodiesSB.glsl.gen.hpp>
+
 module realworld:simulation.vegetation.BodySimulator_impl;
 import realworld.constants;
 import :simulation.vegetation.BodySimulator;

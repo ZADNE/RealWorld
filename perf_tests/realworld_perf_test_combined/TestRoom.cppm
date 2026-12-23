@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld.perf_tests.combined:TestRoom;
-import std;
 import realengine;
 import realworld;
 

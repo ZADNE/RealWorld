@@ -5,6 +5,8 @@
 module;
 #include <imgui/imgui.h>
 
+#include <realworld/constants/Light.glsl.gen.hpp>
+
 module realworld:main.WorldRoom_ImGui_impl;
 import :main.WorldRoom;
 

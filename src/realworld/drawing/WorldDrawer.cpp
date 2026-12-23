@@ -2,14 +2,13 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/constants/Light.glsl.gen.hpp>
+
 module realworld:drawing.WorldDrawer_impl;
 import :drawing.WorldDrawer;
-import glm;
 import realengine;
 import realworld.constants;
-
-using enum vk::DescriptorType;
-using enum vk::ShaderStageFlagBits;
 
 namespace rw {
 

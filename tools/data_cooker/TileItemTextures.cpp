@@ -37,10 +37,10 @@ void composeTileItemTexture(
     out.shape.pivot                 = glm::vec2{pattern.dims} * 0.5f;
     out.shape.subimageDims          = pattern.dims;
     out.shape.subimagesSpritesCount = {1.0f, tileCount};
-    size_t patternTexelCount        = pattern.dims.x * pattern.dims.y;
+    std::size_t patternTexelCount   = pattern.dims.x * pattern.dims.y;
     assert(patternTexelCount * 4 == pattern.texels.size());
-    const uint32_t* patternTexels =
-        reinterpret_cast<const uint32_t*>(pattern.texels.data());
+    const std::uint32_t* patternTexels =
+        reinterpret_cast<const std::uint32_t*>(pattern.texels.data());
 
     // Prepare helper output lambdas
     auto putTile = [&](int tile, int variant) {

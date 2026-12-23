@@ -2,11 +2,13 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/general/shaders/ShaderMessageSB.glsl.gen.hpp>
+
 export module realworld:simulation.general.ShaderMessageBroker;
 import realengine;
 import :items.ItemUser;
 import :simulation.general.ActionCmdBuf;
-import :simulation.general.shaders.ShaderMessageSB_glsl_gen;
 
 export namespace rw {
 

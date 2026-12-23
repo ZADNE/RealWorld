@@ -2,13 +2,14 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/vegetation/shaders/VegDynamicsPC.glsl.gen.hpp>
+
 export module realworld:simulation.vegetation.VegSimulator;
-import glm;
 import realengine;
 import :save.WorldSave;
 import :simulation.general.ActionCmdBuf;
 import :simulation.vegetation.shaders.AllShaders_gen;
-import :simulation.vegetation.shaders.VegDynamicsPC_glsl_gen;
 
 export namespace rw {
 

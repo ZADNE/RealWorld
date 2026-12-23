@@ -2,11 +2,13 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/vegetation/shaders/BranchSB.glsl.gen.hpp>
+
 export module realworld:simulation.vegetation.BranchSerialized;
 import std;
 import glm;
 import realworld.constants;
-import :simulation.vegetation.shaders.BranchSB_glsl_gen;
 
 export namespace rw {
 
@@ -32,7 +34,7 @@ struct BranchSerialized {
     NoRef<decltype(*B::densityStiffness)> densityStiffness;
     NoRef<decltype(*B::raster)> raster;
 
-    static constexpr size_t memberCount() {
+    static constexpr std::size_t memberCount() {
         static_assert(
             sizeof(glsl::BranchSB) == 11796480,
             "Also fix the count of members here"

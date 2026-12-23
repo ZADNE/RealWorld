@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:items.Inventory;
-import std;
 import :items.InventoryData;
 import :items.InventoryUI;
 

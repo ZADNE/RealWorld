@@ -3,8 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:save.ChunkLoader;
-import std;
-import glm;
 import :simulation.tiles.Chunk;
 
 export namespace rw {
@@ -32,8 +30,8 @@ public:
      * @throws std::runtime_error unable to encode bytes or save file
      */
     static void saveChunk(
-        const std::string& folderPath, glm::ivec2 posCh, const uint8_t* tiles,
-        std::span<const uint8_t> branchesSerialized
+        const std::string& folderPath, glm::ivec2 posCh, const std::uint8_t* tiles,
+        std::span<const std::uint8_t> branchesSerialized
     );
 
 private:

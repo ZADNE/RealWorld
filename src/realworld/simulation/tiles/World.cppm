@@ -2,15 +2,16 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/tiles/shaders/WorldDynamicsPC.glsl.gen.hpp>
+
 export module realworld:simulation.tiles.World;
-import std;
 import realengine;
 import realworld.constants;
 import :save.WorldSave;
 import :simulation.objects.Hitbox;
 import :simulation.tiles.ChunkActivationMgr;
 import :simulation.tiles.shaders.AllShaders_gen;
-import :simulation.tiles.shaders.WorldDynamicsPC_glsl_gen;
 import :simulation.vegetation.BodySimulator;
 import :simulation.vegetation.VegSimulator;
 
@@ -22,7 +23,7 @@ export namespace rw {
  */
 class World {
 public:
-    enum class ModificationShape : uint32_t {
+    enum class ModificationShape : std::uint32_t {
         Square,
         Disk,
         Fill
@@ -36,7 +37,7 @@ public:
     /**
      * @copydoc ChunkActivationMgr::numberOfInactiveChunks
      */
-    size_t numberOfInactiveChunks();
+    std::size_t numberOfInactiveChunks();
 
     /**
      * @brief Performs a simulation step of the world
@@ -106,7 +107,7 @@ private:
     re::Buffer m_tilePropertiesBuf;
 
     glsl::WorldDynamicsPC m_worldDynamicsPC{
-        .timeHash = static_cast<uint32_t>(std::time(nullptr)),
+        .timeHash = static_cast<std::uint32_t>(std::time(nullptr)),
         .timeSec  = static_cast<float>(std::time(nullptr) & 0xFFFF)
     };
 

@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:items.ItemMetadata;
-import std;
 import realengine;
 import realworld.constants;
 

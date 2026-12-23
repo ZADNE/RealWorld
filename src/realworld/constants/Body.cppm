@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld.constants:Body;
-import glm;
 
 export namespace rw {
 

@@ -5,11 +5,13 @@
 module;
 #include <cstddef>
 
+#include <realworld/generation/shaders/GenerationPC.glsl.gen.hpp>
+#include <realworld/generation/shaders/vegetation/VegPrepSB.glsl.gen.hpp>
+
 module realworld:generation.ChunkGenerator_Main_impl;
 import realworld.constants;
 import :generation.ChunkGenerator;
 import :generation.VegTemplatesUB;
-import :generation.shaders.vegetation.VegPrepSB_glsl_gen;
 import :utility.HotReloadIdentifier;
 
 using enum vk::DescriptorType;

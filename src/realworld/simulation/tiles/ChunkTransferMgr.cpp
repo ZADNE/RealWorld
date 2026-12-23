@@ -6,9 +6,11 @@ module;
 #include <cassert>
 #include <cstddef>
 
+#include <realworld/simulation/vegetation/shaders/BranchAllocRegSB.glsl.gen.hpp>
+#include <realworld/simulation/vegetation/shaders/BranchAllocReqUB.glsl.gen.hpp>
+
 module realworld:simulation.tiles.ChunkTransferMgr_impl;
 import :simulation.tiles.ChunkTransferMgr;
-import std;
 import realengine;
 import realworld.constants;
 import :simulation.tiles.ChunkActivationMgr;
@@ -181,8 +183,8 @@ int ChunkTransferMgr::beginStep(glm::ivec2 worldTexCh, ChunkActivationMgr& actMg
 }
 
 ChunkTransferMgr::UploadPlan ChunkTransferMgr::planUpload(
-    glm::ivec2 posCh, glm::ivec2 posAt, const std::vector<uint8_t>& tiles,
-    std::span<const uint8_t> branchesSerialized
+    glm::ivec2 posCh, glm::ivec2 posAt, const std::vector<std::uint8_t>& tiles,
+    std::span<const std::uint8_t> branchesSerialized
 ) {
     int branchCount = static_cast<int>(
         branchesSerialized.size_bytes() / sizeof(BranchSerialized)

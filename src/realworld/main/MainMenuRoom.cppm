@@ -7,8 +7,6 @@ module;
 #include <imgui/imgui_stdlib.h>
 
 export module realworld:main.MainMenuRoom;
-import std;
-import glm;
 import :main.Arguments;
 import :main.Room;
 import :main.settings.GameSettings;

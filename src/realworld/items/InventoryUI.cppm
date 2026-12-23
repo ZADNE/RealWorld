@@ -3,8 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:items.InventoryUI;
-import std;
-import glm;
 import realengine;
 import realworld.constants;
 import :items.Item;
@@ -94,8 +92,8 @@ private:
     glm::vec2 slotDims() const { return m_slotTex.subimageDims(); }
     glm::vec2 slotPivot() const { return m_slotTex.pivot(); }
 
-    inline glm::ivec2 invSize(Connection c) const;
-    inline int invSlotCount(Connection c) const;
+    glm::ivec2 invSize(Connection c) const;
+    int invSlotCount(Connection c) const;
 
     std::optional<glm::ivec2> cursorToSlot(glm::vec2 cursorPx) const;
 

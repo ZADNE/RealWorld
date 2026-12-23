@@ -2,6 +2,9 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/generation/shaders/GenerationPC.glsl.gen.hpp>
+
 module realworld:generation.ChunkGenerator_Terrain_impl;
 import :generation.ChunkGenerator;
 
@@ -60,10 +63,10 @@ void ChunkGenerator::consolidateEdges(const re::CommandBuffer& cb) {
         vk::ImageSubresourceRange{eColor, 0, 1, ~0u, k_chunkGenSlots}
     );
 
-    auto pass = [&](glm::ivec2 thresholds, size_t passes) {
+    auto pass = [&](glm::ivec2 thresholds, std::size_t passes) {
         m_genPC.edgeConsolidationPromote = thresholds.x;
         m_genPC.edgeConsolidationReduce  = thresholds.y;
-        for (size_t i = 0; i < passes; i++) {
+        for (std::size_t i = 0; i < passes; i++) {
             // Consolidate
             m_genPC.storeSegment = 1 - m_genPC.storeSegment;
             cb->pushConstants<glsl::GenerationPC>(
@@ -77,8 +80,8 @@ void ChunkGenerator::consolidateEdges(const re::CommandBuffer& cb) {
         }
     };
     auto doublePass =
-        [pass](glm::ivec2 firstThresholds, glm::ivec2 secondThresholds, size_t passes) {
-            for (size_t i = 0; i < passes; i++) {
+        [pass](glm::ivec2 firstThresholds, glm::ivec2 secondThresholds, std::size_t passes) {
+            for (std::size_t i = 0; i < passes; i++) {
                 pass(firstThresholds, 1);
                 pass(secondThresholds, 1);
             }

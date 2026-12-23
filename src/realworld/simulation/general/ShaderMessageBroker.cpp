@@ -2,6 +2,9 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/general/shaders/ShaderMessageSB.glsl.gen.hpp>
+
 module realworld:simulation.general.ShaderMessageBroker_impl;
 import :simulation.general.ShaderMessageBroker;
 

@@ -2,12 +2,14 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/drawing/shaders/WorldDrawingPC.glsl.gen.hpp>
+
 export module realworld:drawing.WorldDrawer;
 import realengine;
 import :drawing.MinimapDrawer;
 import :drawing.ShadowDrawer;
 import :drawing.TileDrawer;
-import :drawing.shaders.WorldDrawingPC_glsl_gen;
 
 export namespace rw {
 

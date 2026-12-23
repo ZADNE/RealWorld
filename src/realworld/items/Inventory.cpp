@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 module realworld:items.Inventory_impl;
-import std;
 import realengine;
 import :items.Inventory;
 import :items.InventoryUI;

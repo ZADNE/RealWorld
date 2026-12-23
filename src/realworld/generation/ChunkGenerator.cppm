@@ -2,10 +2,12 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/generation/shaders/GenerationPC.glsl.gen.hpp>
+
 export module realworld:generation.ChunkGenerator;
 import realengine;
 import realworld.constants;
-import :generation.shaders.GenerationPC_glsl_gen;
 import :generation.shaders.tiles.AllShaders_gen;
 import :generation.shaders.vegetation.AllShaders_gen;
 import :simulation.general.ActionCmdBuf;

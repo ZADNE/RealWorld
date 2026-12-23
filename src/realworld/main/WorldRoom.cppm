@@ -7,7 +7,6 @@ module;
 #include <imgui/imgui_stdlib.h>
 
 export module realworld:main.WorldRoom;
-import std;
 import realengine;
 import :drawing.WorldDrawer;
 import :items.Inventory;

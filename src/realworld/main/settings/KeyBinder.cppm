@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:main.settings.KeyBinder;
-import std;
 import realengine;
 
 export namespace rw {

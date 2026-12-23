@@ -5,12 +5,14 @@
 module;
 #include <cstddef>
 
+#include <realworld/simulation/objects/shaders/PlayerHitboxSB.glsl.gen.hpp>
+#include <realworld/simulation/objects/shaders/PlayerMovementPC.glsl.gen.hpp>
+#include <realworld/simulation/objects/shaders/playerPll.glsl.gen.hpp>
+
 module realworld:simulation.objects.Player_impl;
-import glm;
 import realengine;
 import realworld.constants;
 import :simulation.objects.Player;
-import :simulation.objects.shaders.playerPll_glsl_gen;
 
 using enum vk::BufferUsageFlagBits;
 using enum vk::MemoryPropertyFlagBits;
@@ -83,9 +85,9 @@ void Player::step(const ActionCmdBuf& acb, float dir, bool jump, bool autojump) 
     m_oldBotLeftPx = m_hitboxStageBuf->botLeftPx[readIndex];
 
     // Copy back results of previous step
-    size_t bufOffset = offsetof(glsl::PlayerHitboxSB, botLeftPx[0]) +
-                       sizeof(glsl::PlayerHitboxSB::botLeftPx[0]) * readIndex;
-    auto copyRegion  = vk::BufferCopy2{bufOffset, bufOffset, sizeof(glm::vec2)};
+    std::size_t bufOffset = offsetof(glsl::PlayerHitboxSB, botLeftPx[0]) +
+                            sizeof(glsl::PlayerHitboxSB::botLeftPx[0]) * readIndex;
+    auto copyRegion = vk::BufferCopy2{bufOffset, bufOffset, sizeof(glm::vec2)};
     (*acb)->copyBuffer2(
         vk::CopyBufferInfo2{*m_hitboxBuf, m_hitboxStageBuf.buffer(), copyRegion}
     );

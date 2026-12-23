@@ -4,10 +4,10 @@
  */
 module;
 #include <cstddef>
+#include <realworld/generation/shaders/vegetation/VegPrepSB.glsl.gen.hpp>
 
 module realworld:generation.ChunkGenerator_Veg_impl;
 import :generation.ChunkGenerator;
-import :generation.shaders.vegetation.VegPrepSB_glsl_gen;
 
 using S = vk::PipelineStageFlagBits2;
 using A = vk::AccessFlagBits2;

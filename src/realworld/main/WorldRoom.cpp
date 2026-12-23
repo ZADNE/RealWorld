@@ -2,9 +2,11 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/constants/Light.glsl.gen.hpp>
+
 module realworld:main.WorldRoom_impl;
 import :main.WorldRoom;
-import glm;
 import realworld.constants;
 import :main.MainMenuRoom;
 import :save.WorldSaveLoader;

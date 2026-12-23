@@ -2,16 +2,17 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/simulation/objects/shaders/PlayerHitboxSB.glsl.gen.hpp>
+#include <realworld/simulation/objects/shaders/PlayerMovementPC.glsl.gen.hpp>
+
 export module realworld:simulation.objects.Player;
-import glm;
 import realengine;
 import realworld.constants;
 import :save.WorldSave;
 import :simulation.general.ActionCmdBuf;
 import :simulation.objects.Hitbox;
 import :simulation.objects.shaders.AllShaders_gen;
-import :simulation.objects.shaders.PlayerHitboxSB_glsl_gen;
-import :simulation.objects.shaders.PlayerMovementPC_glsl_gen;
 import :resources.ResourceIndex;
 
 export namespace rw {

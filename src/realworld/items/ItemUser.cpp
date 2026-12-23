@@ -3,9 +3,9 @@
  *  @author    Dubsky Tomas
  */
 module realworld:items.ItemUser_impl;
-import :items.ItemUser;
 import std;
 import glm;
+import :items.ItemUser;
 
 namespace rw {
 
@@ -92,13 +92,13 @@ void ItemUser::render(glm::vec2 relCursorPosPx, re::GeometryBatch& gb) {
         if (m_shape == World::ModificationShape::Disk) {
             constexpr float k_quality   = 16.0f;
             constexpr float k_angleIncr = glm::pi<float>() * 2.0f / k_quality;
-            std::array<re::VertexPoCo, static_cast<size_t>(k_quality * 2.0f)> vertices;
+            std::array<re::VertexPoCo, static_cast<std::size_t>(k_quality * 2.0f)> vertices;
             for (float i = 0.0f; i < k_quality; i++) {
                 float a     = i * k_angleIncr;
-                glm::vec2 p = center + glm::vec2{cos(a), sin(a)} * radPx;
-                vertices[static_cast<size_t>(i * 2.0f) % vertices.size()] =
+                glm::vec2 p = center + glm::vec2{std::cos(a), std::sin(a)} * radPx;
+                vertices[static_cast<std::size_t>(i * 2.0f) % vertices.size()] =
                     re::VertexPoCo{p, col};
-                vertices[static_cast<size_t>(i * 2.0f - 1.0f) % vertices.size()] =
+                vertices[static_cast<std::size_t>(i * 2.0f - 1.0f) % vertices.size()] =
                     re::VertexPoCo{p, col};
             }
             gb.addVertices(vertices);

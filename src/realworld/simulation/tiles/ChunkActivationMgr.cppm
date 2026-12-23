@@ -2,14 +2,17 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/hash.hpp>
+
+#include <realworld/simulation/tiles/shaders/ActiveChunksSB.glsl.gen.hpp>
+
 export module realworld:simulation.tiles.ChunkActivationMgr;
-import std;
-import glm;
 import realengine;
 import :generation.ChunkGenerator;
 import :simulation.tiles.Chunk;
 import :simulation.tiles.ChunkTransferMgr;
-import :simulation.tiles.shaders.ActiveChunksSB_glsl_gen;
 
 export namespace rw {
 
@@ -59,7 +62,7 @@ public:
      * @brief Gets the number of inactive chunks held in memory.
      * @return The number of chunks held in CPU memory.
      */
-    size_t numberOfInactiveChunks();
+    std::size_t numberOfInactiveChunks();
 
     /**
      * @brief Activates chunks that overlap given rectangular area
@@ -76,8 +79,8 @@ public:
     void addInactiveChunk(glm::ivec2 posCh, Chunk&& chunk);
 
     void saveChunk(
-        glm::ivec2 posCh, const uint8_t* tiles,
-        std::span<const uint8_t> branchesSerialized
+        glm::ivec2 posCh, const std::uint8_t* tiles,
+        std::span<const std::uint8_t> branchesSerialized
     ) const;
 
 private:

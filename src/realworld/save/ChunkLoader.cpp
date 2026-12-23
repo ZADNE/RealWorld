@@ -6,7 +6,6 @@ module;
 #include <lodepng/lodepng.hpp>
 
 module realworld:save.ChunkLoader_impl;
-import std;
 import realengine;
 import :save.ChunkLoader;
 
@@ -25,9 +24,9 @@ std::optional<Chunk> ChunkLoader::loadChunk(
     state.decoder.color_convert           = 0;
     glm::uvec2 realDims{};
     unsigned int err{};
-    std::vector<uint8_t> encoded;
+    std::vector<std::uint8_t> encoded;
     std::string fullPath = folderPath + chunkToChunkFilename(posCh);
-    std::vector<uint8_t> tiles;
+    std::vector<std::uint8_t> tiles;
 
     // Load file and decode tiles
     if ((err = lodepng::load_file(encoded, fullPath)) ||
@@ -38,7 +37,7 @@ std::optional<Chunk> ChunkLoader::loadChunk(
     }
 
     // Load branches (if present)
-    for (size_t unknownChunkPos = 0; unknownChunkPos < 3; unknownChunkPos++) {
+    for (std::size_t unknownChunkPos = 0; unknownChunkPos < 3; unknownChunkPos++) {
         const auto& unknownData = state.info_png.unknown_chunks_data[unknownChunkPos];
         const auto& unknownDataEnd =
             &unknownData[state.info_png.unknown_chunks_size[unknownChunkPos]];
@@ -48,7 +47,7 @@ std::optional<Chunk> ChunkLoader::loadChunk(
             lodepng_chunk_type(chunkName.data(), chunk);
             if (chunkName == k_branchPNGChunkName) {
                 // Successfully loaded chunk AND branches
-                const uint8_t* data = lodepng_chunk_data_const(chunk);
+                const std::uint8_t* data = lodepng_chunk_data_const(chunk);
                 return Chunk{
                     posCh, std::move(tiles),
                     std::vector(data, data + lodepng_chunk_length(chunk))
@@ -61,8 +60,8 @@ std::optional<Chunk> ChunkLoader::loadChunk(
 }
 
 void ChunkLoader::saveChunk(
-    const std::string& folderPath, glm::ivec2 posCh, const uint8_t* tiles,
-    std::span<const uint8_t> branchesSerialized
+    const std::string& folderPath, glm::ivec2 posCh, const std::uint8_t* tiles,
+    std::span<const std::uint8_t> branchesSerialized
 ) {
 #if RE_BUILDING_FOR_RELEASE
     lodepng::State state{};
@@ -86,7 +85,7 @@ void ChunkLoader::saveChunk(
     state.info_raw.colortype       = LCT_GREY_ALPHA;
     state.info_raw.bitdepth        = 16;
     state.encoder.auto_convert     = 0;
-    std::vector<uint8_t> png;
+    std::vector<std::uint8_t> png;
     if ((err = lodepng::encode(
              png, tiles, uChunkTi.x, uChunkTi.y * k_tileLayerCount, state
          )) ||

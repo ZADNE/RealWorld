@@ -22,13 +22,13 @@ constexpr glm::ivec2 k_maxWorldTexSizeCh{64, 64};
 /**
  * @brief Is the maximum number of chunks of the world texture
  */
-constexpr uint32_t k_maxWorldTexChunkCount = k_maxWorldTexSizeCh.x *
+constexpr std::uint32_t k_maxWorldTexChunkCount = k_maxWorldTexSizeCh.x *
                                              k_maxWorldTexSizeCh.y;
 
 /**
  * @brief Is the maximum number of parallel uploads and/or downloads within a step
  */
-constexpr uint32_t k_chunkTransferSlots = 16;
+constexpr std::uint32_t k_chunkTransferSlots = 16;
 
 constexpr glm::ivec2 k_chunkNotActive{std::numeric_limits<int>::max()};
 constexpr glm::ivec2 k_chunkBeingDownloaded{k_chunkNotActive - 1};

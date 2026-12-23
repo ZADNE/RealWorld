@@ -8,10 +8,10 @@ module;
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/hash.hpp>
 
+#include <realworld/simulation/tiles/shaders/ActiveChunksSB.glsl.gen.hpp>
+
 module realworld:simulation.tiles.ChunkActivationMgr_impl;
 import :simulation.tiles.ChunkActivationMgr;
-import std;
-import glm;
 import :save.ChunkLoader;
 import :simulation.tiles.shaders.AllShaders_gen;
 
@@ -127,7 +127,7 @@ bool ChunkActivationMgr::saveChunks() {
     );
 }
 
-size_t ChunkActivationMgr::numberOfInactiveChunks() {
+std::size_t ChunkActivationMgr::numberOfInactiveChunks() {
     return m_inactiveChunks.size();
 }
 
@@ -195,7 +195,8 @@ void ChunkActivationMgr::addInactiveChunk(glm::ivec2 posCh, Chunk&& chunk) {
 }
 
 void ChunkActivationMgr::saveChunk(
-    glm::ivec2 posCh, const uint8_t* tiles, std::span<const uint8_t> branchesSerialized
+    glm::ivec2 posCh, const std::uint8_t* tiles,
+    std::span<const std::uint8_t> branchesSerialized
 ) const {
     ChunkLoader::saveChunk(m_folderPath, posCh, tiles, branchesSerialized);
 }

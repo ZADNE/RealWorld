@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld.constants:Chunk;
-import std;
 import :Tile;
 
 export namespace rw {
@@ -23,8 +22,8 @@ static_assert(std::has_single_bit(uChunkTi.x) && std::has_single_bit(uChunkTi.y)
 /**
  * @brief Size of a chunk in bytes
  */
-constexpr size_t k_chunkByteSize = sizeof(std::uint16_t) * 4 *
-                                   static_cast<size_t>(iChunkTi.x) * iChunkTi.y;
+constexpr std::size_t k_chunkByteSize = sizeof(std::uint16_t) * 4 *
+                                   static_cast<std::size_t>(iChunkTi.x) * iChunkTi.y;
 
 constexpr glm::ivec2 k_chunkLowZeroBits =
     glm::ivec2(std::countr_zero(uChunkTi.x), std::countr_zero(uChunkTi.y));

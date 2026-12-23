@@ -6,7 +6,6 @@ module;
 #include <nlohmann/json.hpp>
 
 module realworld:main.settings.GameSettings_impl;
-import std;
 import :main.settings.GameSettings;
 
 using json = nlohmann::json;

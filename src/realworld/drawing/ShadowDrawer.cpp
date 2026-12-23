@@ -2,13 +2,19 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/constants/Light.glsl.gen.hpp>
+#include <realworld/drawing/shaders/AnalysisPC.glsl.gen.hpp>
+#include <realworld/drawing/shaders/ExternalLightsSB.glsl.gen.hpp>
+#include <realworld/drawing/shaders/LightSweepPC.glsl.gen.hpp>
+#include <realworld/drawing/shaders/WorldDrawingPC.glsl.gen.hpp>
+#include <realworld/drawing/shaders/analysisPll.glsl.gen.hpp>
+
 module realworld:drawing.ShadowDrawer_impl;
-import :drawing.ShadowDrawer;
-import glm;
 import realengine;
 import realworld.constants;
+import :drawing.ShadowDrawer;
 import :drawing.shaders.AllShaders_gen;
-import :drawing.shaders.analysisPll_glsl_gen;
 
 using enum vk::DescriptorType;
 using enum vk::ShaderStageFlagBits;
@@ -183,7 +189,7 @@ void ShadowDrawer::calculate(const re::CommandBuffer& cb, glm::ivec2 botLeftPx) 
         cb->pushConstants<glsl::AnalysisPC>(*m_analysisPll, eCompute, 0u, m_.analysisPC);
         cb->dispatch(
             1u, 1u,
-            re ::ceilDiv(m_.analysisPC.lightCount, glsl::k_externalLightsPerGroup)
+            re::ceilDiv(m_.analysisPC.lightCount, glsl::k_externalLightsPerGroup)
         );
     }
 

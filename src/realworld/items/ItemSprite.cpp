@@ -3,8 +3,8 @@
  *  @author    Dubsky Tomas
  */
 module realworld:items.ItemSprite_impl;
-import :items.ItemSprite;
 import realengine;
+import :items.ItemSprite;
 import :items.Item;
 
 namespace rw {

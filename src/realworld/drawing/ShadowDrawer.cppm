@@ -2,14 +2,16 @@
  *  @file
  *  @author    Dubsky Tomas
  */
+module;
+#include <realworld/constants/Light.glsl.gen.hpp>
+#include <realworld/drawing/shaders/AnalysisPC.glsl.gen.hpp>
+#include <realworld/drawing/shaders/ExternalLightsSB.glsl.gen.hpp>
+#include <realworld/drawing/shaders/LightSweepPC.glsl.gen.hpp>
+#include <realworld/drawing/shaders/WorldDrawingPC.glsl.gen.hpp>
+
 export module realworld:drawing.ShadowDrawer;
-import glm;
 import realengine;
 import realworld.constants;
-import :drawing.shaders.AnalysisPC_glsl_gen;
-import :drawing.shaders.ExternalLightsSB_glsl_gen;
-import :drawing.shaders.LightSweepPC_glsl_gen;
-import :drawing.shaders.WorldDrawingPC_glsl_gen;
 import :resources.ResourceIndex;
 
 export namespace rw {

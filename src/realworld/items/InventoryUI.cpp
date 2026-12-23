@@ -3,8 +3,6 @@
  *  @author    Dubsky Tomas
  */
 module realworld:items.InventoryUI_impl;
-import std;
-import glm;
 import realengine;
 import :items.Inventory;
 import :items.InventoryUI;
@@ -30,7 +28,7 @@ void InventoryUI::windowResized(glm::vec2 newWindowSize) {
 
 void InventoryUI::connectToInventory(Inventory* inventory, Connection connection) {
     bool changed = false;
-    auto& inv    = m_inv[(size_t)connection];
+    auto& inv    = m_inv[(std::size_t)connection];
     if (inv) { // Disconnect from the current inventory
         inv->connectToUI(nullptr, connection);
         changed = true;

@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld.constants:Item;
-import std;
 import :Tile;
 
 export namespace rw {

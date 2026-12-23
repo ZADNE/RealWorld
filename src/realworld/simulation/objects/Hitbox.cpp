@@ -4,7 +4,6 @@
  */
 module realworld:simulation.objects.Hitbox_impl;
 import :simulation.objects.Hitbox;
-import std;
 import realworld.constants;
 
 namespace rw {

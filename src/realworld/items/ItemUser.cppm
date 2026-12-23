@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:items.ItemUser;
-import glm;
 import realengine;
 import :items.Inventory;
 import :simulation.general.ActionCmdBuf;

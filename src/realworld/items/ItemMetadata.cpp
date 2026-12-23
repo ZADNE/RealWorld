@@ -3,7 +3,6 @@
  *  @author    Dubsky Tomas
  */
 module realworld:items.ItemMetadata_impl;
-import std;
 import :items.ItemMetadata;
 import :resources.ResourceIndex;
 
@@ -17,7 +16,7 @@ ItemIDSection section(ItemID id) {
     );
 }
 
-uint16_t offsetInSection(ItemID id) { // Offset within section
+std::uint16_t offsetInSection(ItemID id) { // Offset within section
     return std::to_underlying(id) & ~std::to_underlying(ItemIDSection::Mask);
 }
 

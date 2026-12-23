@@ -11,7 +11,7 @@ import :main.settings.KeyBinder;
 namespace rw {
 
 // clang-format off: Custom alignment of columns
-constexpr std::array<KeyBindingInfo, static_cast<size_t>(KeyBinding::Count)> k_keyBindingInfos = {
+constexpr std::array<KeyBindingInfo, static_cast<std::size_t>(KeyBinding::Count)> k_keyBindingInfos = {
     KeyBindingInfo{re::Key::E,         "INV_OPEN_CLOSE",           "Open/close"},
     KeyBindingInfo{re::Key::LMB,       "INV_MOVE_ALL",             "Take/put all"},
     KeyBindingInfo{re::Key::RMB,       "INV_MOVE_PORTION",         "Take/put some"},
