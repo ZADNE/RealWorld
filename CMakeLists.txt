@@ -86,7 +86,6 @@ if(Doxygen_FOUND)
     )
 
     add_custom_target(RealWorld_Documentation
-        ALL
         COMMAND "${DOXYGEN_EXECUTABLE}" "${doxyfile}"
         WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
         VERBATIM
