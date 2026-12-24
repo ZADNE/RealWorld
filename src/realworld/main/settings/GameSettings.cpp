@@ -2,10 +2,8 @@
  *  @file
  *  @author    Dubsky Tomas
  */
-module;
-#include <nlohmann/json.hpp>
-
 module realworld:main.settings.GameSettings_impl;
+import nlohmann.json;
 import :main.settings.GameSettings;
 
 using json = nlohmann::json;

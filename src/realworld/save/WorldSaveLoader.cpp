@@ -5,9 +5,8 @@
 module;
 #include <realworld/generation/shaders/tiles/generateStructure.glsl.gen.hpp>
 
-#include <nlohmann/json.hpp>
-
 module realworld:save.WorldSaveLoader_impl;
+import nlohmann.json;
 import realengine;
 import realworld.constants;
 import :save.WorldSaveLoader;
@@ -121,7 +120,7 @@ void WorldSaveLoader::loadMetadata(MetadataSave& metadata, const std::string& pa
 void WorldSaveLoader::loadPlayer(PlayerSave& player, const std::string& path) {
     std::ifstream stream(path + "player_state.rst", std::ios::binary);
     if (stream.fail()) {
-        perror((path + "player_state.rst").c_str());
+        re::error(path + "player_state.rst");
         throw std::exception{};
     }
 
@@ -138,7 +137,7 @@ void WorldSaveLoader::loadPlayer(PlayerSave& player, const std::string& path) {
 void WorldSaveLoader::loadInventory(InventoryData& inventory, const std::string& path) {
     std::ifstream stream(path + "player_inventory.rin", std::ios::binary);
     if (stream.fail()) {
-        perror((path + "player_inventory.rin").c_str());
+        re::error(path + "player_inventory.rin");
         throw std::exception{};
     }
     glm::ivec2 newSize;
@@ -182,7 +181,7 @@ void WorldSaveLoader::saveMetadata(
 void WorldSaveLoader::savePlayer(const PlayerSave& playerSave, const std::string& path) {
     std::ofstream stream(path + "player_state.rst", std::ios::binary | std::ios::trunc);
     if (stream.fail()) {
-        perror((path + "player_state.rst").c_str());
+        re::error(path + "player_state.rst");
         throw std::exception{};
     }
     writeBinary(stream, playerSave.pos);
@@ -195,7 +194,7 @@ void WorldSaveLoader::saveInventory(
         path + "player_inventory.rin", std::ios::binary | std::ios::trunc
     );
     if (stream.fail()) {
-        perror(path.c_str());
+        re::error(path + "player_inventory.rin");
         throw std::exception{};
     }
 
