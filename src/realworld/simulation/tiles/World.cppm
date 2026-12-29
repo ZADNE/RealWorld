@@ -23,7 +23,7 @@ export namespace rw {
  */
 class World {
 public:
-    enum class ModificationShape : std::uint32_t {
+    enum class ModificationShape : u32 {
         Square,
         Disk,
         Fill
@@ -37,7 +37,7 @@ public:
     /**
      * @copydoc ChunkActivationMgr::numberOfInactiveChunks
      */
-    std::size_t numberOfInactiveChunks();
+    usize numberOfInactiveChunks();
 
     /**
      * @brief Performs a simulation step of the world
@@ -47,8 +47,7 @@ public:
      * @param player     Items home to this hitbox's position
      */
     void step(
-        const ActionCmdBuf& acb, glm::ivec2 botLeftTi, glm::ivec2 topRightTi,
-        const Hitbox& player
+        const ActionCmdBuf& acb, ivec2 botLeftTi, ivec2 topRightTi, const Hitbox& player
     );
 
     /**
@@ -56,7 +55,7 @@ public:
      */
     void placeTiles(
         const ActionCmdBuf& acb, TileLayer layer, ModificationShape shape,
-        float radius, glm::ivec2 posTi, glm::uvec2 tile, int maxCount
+        f32 radius, ivec2 posTi, uvec2 tile, i32 maxCount
     );
 
     /**
@@ -64,7 +63,7 @@ public:
      */
     void mineTiles(
         const ActionCmdBuf& acb, TileLayer layer, ModificationShape shape,
-        float radius, glm::ivec2 posTi
+        f32 radius, ivec2 posTi
     );
 
     /**
@@ -80,7 +79,7 @@ public:
      * @returns                 The new world texture
      */
     const re::Texture& adoptSave(
-        ActionCmdBuf& acb, const MetadataSave& save, glm::ivec2 worldTexSizeCh
+        ActionCmdBuf& acb, const MetadataSave& save, ivec2 worldTexSizeCh
     );
 
     void gatherSave(MetadataSave& save) const;
@@ -92,7 +91,7 @@ public:
 private:
     void modifyTiles(
         const ActionCmdBuf& acb, TileLayer layer, ModificationShape shape,
-        float radius, glm::ivec2 posTi, glm::uvec2 tile, int maxCount
+        f32 radius, ivec2 posTi, uvec2 tile, i32 maxCount
     );
 
     void tileTransformationsStep(const ActionCmdBuf& acb);
@@ -100,15 +99,15 @@ private:
     void fluidDynamicsStep(const ActionCmdBuf& acb);
 
     re::Texture m_worldTex;
-    int m_seed = 0;
+    i32 m_seed = 0;
 
     std::string m_worldName;
 
     re::Buffer m_tilePropertiesBuf;
 
     glsl::WorldDynamicsPC m_worldDynamicsPC{
-        .timeHash = static_cast<std::uint32_t>(std::time(nullptr)),
-        .timeSec  = static_cast<float>(std::time(nullptr) & 0xFFFF)
+        .timeHash = static_cast<u32>(std::time(nullptr)),
+        .timeSec  = static_cast<f32>(std::time(nullptr) & 0xFFFF)
     };
 
     re::PipelineLayout m_simulationPL;

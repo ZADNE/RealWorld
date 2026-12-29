@@ -2,11 +2,11 @@
 
 function(rw_get_game_version out_var)
     file(READ "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../src/realworld/utility/Version.cppm" version_file)
-    string(REGEX MATCH "constexpr int k_versionMajor = ([0-9]+)" _ ${version_file})
+    string(REGEX MATCH "constexpr i32 k_versionMajor = ([0-9]+)" _ ${version_file})
     set(version_major "${CMAKE_MATCH_1}")
-    string(REGEX MATCH "constexpr int k_versionMinor = ([0-9]+)" _ ${version_file})
+    string(REGEX MATCH "constexpr i32 k_versionMinor = ([0-9]+)" _ ${version_file})
     set(version_minor "${CMAKE_MATCH_1}")
-    string(REGEX MATCH "constexpr int k_versionPatch = ([0-9]+)" _ ${version_file})
+    string(REGEX MATCH "constexpr i32 k_versionPatch = ([0-9]+)" _ ${version_file})
     set(version_patch "${CMAKE_MATCH_1}")
 
     set(${out_var} "${version_major}.${version_minor}.${version_patch}" PARENT_SCOPE)

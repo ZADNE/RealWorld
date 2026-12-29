@@ -16,39 +16,39 @@ namespace veg_templates {
 // NOLINTBEGIN: Executed only in compile time
 
 struct String {
-    glm::uint sBegin{}; // Index of first symbol
-    glm::uint sCount{}; // Number of symbols
-    glm::uint pBegin{}; // Index of first parameter
-    glm::uint pCount{}; // Number of parameters
+    u32 sBegin{}; // Index of first symbol
+    u32 sCount{}; // Number of symbols
+    u32 pBegin{}; // Index of first parameter
+    u32 pCount{}; // Number of parameters
 };
 
 struct Condition {
-    glm::uint paramIndex{};
-    float border{};
+    u32 paramIndex{};
+    f32 border{};
 };
 
 struct RuleBodies {
     Condition cond{};
-    glm::uint firstIndex[2]{}; // 0 <=> cond false, 1 <=> cond true
-    glm::uint bodyCount[2]{};  // 0 <=> cond false, 1 <=> cond true
+    u32 firstIndex[2]{}; // 0 <=> cond false, 1 <=> cond true
+    u32 bodyCount[2]{};  // 0 <=> cond false, 1 <=> cond true
 };
 
-constexpr int k_rewriteableSymbolCount = 3;
+constexpr i32 k_rewriteableSymbolCount = 3;
 
 struct VegTemplate {
     String axiom;
-    glm::uint iterCount;
-    float tropismFactor;
+    u32 iterCount;
+    f32 tropismFactor;
     std::array<RuleBodies, k_rewriteableSymbolCount> rules;
 };
 
 struct VegRasterTemplate {
-    float noiseScale;
-    float branchRadiusFactor;
-    float maxLeafStrength;
+    f32 noiseScale;
+    f32 branchRadiusFactor;
+    f32 maxLeafStrength;
 };
 
-enum class Symbol : std::uint8_t {
+enum class Symbol : u8 {
     Twig,
     Branch,
     Stem,
@@ -89,7 +89,7 @@ constexpr Symbol toSymbol(char c) {
     }
 }
 
-constexpr int paramCount(Symbol s) {
+constexpr i32 paramCount(Symbol s) {
     using enum Symbol;
     switch (s) {
     case Twig:
@@ -109,35 +109,35 @@ constexpr int paramCount(Symbol s) {
     default:             throw std::runtime_error{"Unknown symbol"};
     }
 }
-constexpr int paramCount(char c) {
+constexpr i32 paramCount(char c) {
     return paramCount(toSymbol(c));
 }
 
 union SymbolParam {
     constexpr SymbolParam() {}
-    constexpr SymbolParam(glm::uint uu)
+    constexpr SymbolParam(u32 uu)
         : u(uu) {}
-    constexpr SymbolParam(int ii)
+    constexpr SymbolParam(i32 ii)
         : i(ii) {}
-    constexpr SymbolParam(float ff)
+    constexpr SymbolParam(f32 ff)
         : f(ff) {}
 
-    glm::uint u{};
-    int i;
-    float f;
+    u32 u{};
+    i32 i;
+    f32 f;
 };
 
-constexpr int k_vegTemplatesSymbolCount   = 384;
-constexpr int k_totalRewriteRuleBodyCount = 48;
+constexpr i32 k_vegTemplatesSymbolCount   = 384;
+constexpr i32 k_totalRewriteRuleBodyCount = 48;
 
 struct VegTemplatesUB {
     constexpr VegTemplatesUB(
         std::string_view s, std::span<const SymbolParam> params,
-        std::span<const float> probs, std::span<const String> bodies,
+        std::span<const f32> probs, std::span<const String> bodies,
         std::span<const VegTemplate> ts, std::span<const VegRasterTemplate> rts
     ) {
         assert(s.size() <= symbols.size());
-        int expectedParamCount = 0;
+        i32 expectedParamCount = 0;
         for (const auto& c : s) {
             expectedParamCount += paramCount(toSymbol(c));
         }
@@ -159,27 +159,27 @@ struct VegTemplatesUB {
 
     std::array<char, k_vegTemplatesSymbolCount> symbols{};
     std::array<SymbolParam, k_vegTemplatesSymbolCount> symbolParams{};
-    std::array<float, k_totalRewriteRuleBodyCount> ruleProbs{};
+    std::array<f32, k_totalRewriteRuleBodyCount> ruleProbs{};
     std::array<String, k_totalRewriteRuleBodyCount> ruleBodies{};
     std::array<VegTemplate, k_lSystemSpeciesCount> tmplts{};
     std::array<VegRasterTemplate, k_lSystemSpeciesCount> rasterTmplts{};
 };
 
 template<typename T>
-concept SymbolParamType = std::is_same_v<T, float> || std::is_same_v<T, int> ||
-                          std::is_same_v<T, glm::uint>;
+concept SymbolParamType = std::is_same_v<T, f32> || std::is_same_v<T, i32> ||
+                          std::is_same_v<T, u32>;
 
 struct DefaultParams {
-    glm::vec2 branchSizeTi;
-    float turnAngle;
-    float density;
-    float stiffness;
+    vec2 branchSizeTi;
+    f32 turnAngle;
+    f32 density;
+    f32 stiffness;
     Wall wallType;
 };
 
 // std::strlen is not constexpr...
-constexpr int strlen(const char* str) {
-    int length = 0;
+constexpr i32 strlen(const char* str) {
+    i32 length = 0;
     while (*(str++) != '\0') { length++; }
     return length;
 }
@@ -206,7 +206,7 @@ private:
         }
         auto toAppendLength = strlen(toAppend);
         str.append(toAppend, toAppend + toAppendLength);
-        for (std::size_t i = 0; i < toAppendLength - 1; ++i) {
+        for (usize i = 0; i < toAppendLength - 1; ++i) {
             appendDefaultParams(toAppend[i], def);
         }
         missingParamCount = paramCount(str.back());
@@ -232,13 +232,13 @@ private:
     }
 
     template<typename... Types>
-    constexpr void decode(const DefaultParams* def, double param, Types... args) {
-        decode(def, static_cast<float>(param), args...);
+    constexpr void decode(const DefaultParams* def, f64 param, Types... args) {
+        decode(def, static_cast<f32>(param), args...);
     }
 
     template<typename... Types>
     constexpr void decode(const DefaultParams* def, Wall wallType, Types... args) {
-        decode(def, static_cast<glm::uint>(std::to_underlying(wallType)), args...);
+        decode(def, static_cast<u32>(std::to_underlying(wallType)), args...);
     }
 
     template<typename... Types>
@@ -275,40 +275,40 @@ private:
         }
     }
 
-    int missingParamCount = 0;
+    i32 missingParamCount = 0;
 };
 
 constexpr VegTemplatesUB composeVegTemplates() {
     std::string symbols;
     std::vector<SymbolParam> params;
-    std::vector<float> probs;
+    std::vector<f32> probs;
     std::vector<String> bodies;
     std::vector<VegTemplate> tmplts;
     std::vector<VegRasterTemplate> rasterTmplts;
 
     auto addString = [&symbols, &params](const ParamString& str) -> String {
-        glm::uint sBegin = symbols.size();
+        u32 sBegin = symbols.size();
         symbols.append(str.str);
-        glm::uint pBegin = params.size();
+        u32 pBegin = params.size();
         for (auto param : str.params) { params.emplace_back(param); }
         return String{
-            sBegin, static_cast<glm::uint>(str.str.size()), pBegin,
-            static_cast<glm::uint>(str.params.size())
+            sBegin, static_cast<u32>(str.str.size()), pBegin,
+            static_cast<u32>(str.params.size())
         };
     };
 
     auto addProbRuleBodies =
         [&probs, &bodies](
             Condition cond,
-            std::initializer_list<std::pair<float, String>> condFalseProbBodies,
-            std::initializer_list<std::pair<float, String>> condTrueProbBodies
+            std::initializer_list<std::pair<f32, String>> condFalseProbBodies,
+            std::initializer_list<std::pair<f32, String>> condTrueProbBodies
         ) -> RuleBodies {
-        glm::uint condFalseFirst = probs.size();
+        u32 condFalseFirst = probs.size();
         for (const auto& pair : condFalseProbBodies) {
             probs.emplace_back(pair.first);
             bodies.emplace_back(pair.second);
         }
-        glm::uint condTrueFirst = probs.size();
+        u32 condTrueFirst = probs.size();
         for (const auto& pair : condTrueProbBodies) {
             probs.emplace_back(pair.first);
             bodies.emplace_back(pair.second);
@@ -317,8 +317,8 @@ constexpr VegTemplatesUB composeVegTemplates() {
             .cond       = cond,
             .firstIndex = {condFalseFirst, condTrueFirst},
             .bodyCount =
-                {static_cast<glm::uint>(condFalseProbBodies.size()),
-                 static_cast<glm::uint>(condTrueProbBodies.size())}
+                {static_cast<u32>(condFalseProbBodies.size()),
+                 static_cast<u32>(condTrueProbBodies.size())}
         };
     };
 

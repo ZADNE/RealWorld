@@ -46,8 +46,8 @@ void WorldRoom::drawDeveloperGui() {
                 ImGui::SameLine();
                 ImGui::Checkbox("##stopDaytime", &m_stopDaytime);
                 ImGui::SameLine();
-                float hours   = glm::floor(glm::fract(m_timeD) * 24.0f);
-                float minutes = glm::floor(glm::fract(m_timeD * 24.0f) * 60.0f);
+                f32 hours   = glm::floor(glm::fract(m_timeD) * 24.0f);
+                f32 minutes = glm::floor(glm::fract(m_timeD * 24.0f) * 60.0f);
                 ImGui::Text("%02.f:%02.f", hours, minutes);
                 ImGui::SetNextItemWidth(800.0f);
                 ImGui::SliderFloat(
@@ -62,7 +62,8 @@ void WorldRoom::drawDeveloperGui() {
                     "Seed", &m_newWorldSeed, 1.0f, 0, WorldSaveLoader::k_seedSafeMax
                 );
                 if (ImGui::Button("Randomize seed")) {
-                    m_newWorldSeed = static_cast<int>(m_rndDevice()) & WorldSaveLoader::k_seedSafeMax;
+                    m_newWorldSeed = static_cast<i32>(m_rndDevice()) &
+                                     WorldSaveLoader::k_seedSafeMax;
                 }
                 if (ImGui::Button("To the world!")) {
                     auto save = WorldSaveLoader::createWorld(
@@ -95,7 +96,7 @@ void WorldRoom::drawDebugLightGui(const char* name, DebugLight& light) {
     };
     ImGui::Combo(
         std::format("Position##{}", name).c_str(),
-        reinterpret_cast<int*>(&light.relPos), k_posStr.data(), k_posStr.size()
+        reinterpret_cast<i32*>(&light.relPos), k_posStr.data(), k_posStr.size()
     );
     if (light.relPos == DebugRelLightPos::CellOffset) {
         ImGui::SameLine();

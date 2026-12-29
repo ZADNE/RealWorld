@@ -28,7 +28,7 @@ public:
     /**
      * @brief Resets state to no pending transfers
      */
-    void setTarget(glm::ivec2 worldTexCh);
+    void setTarget(ivec2 worldTexCh);
 
     /**
      * @brief Saves all chunks, keeps them in the memory.
@@ -37,14 +37,14 @@ public:
      */
     bool saveChunks(
         const re::Texture& worldTex, const re::Buffer& branchBuf,
-        glm::ivec2 worldTexCh, ChunkActivationMgr& actMgr
+        ivec2 worldTexCh, ChunkActivationMgr& actMgr
     );
 
     /**
      * @brief Finishes transfers from previous step
      * @return Number of finished uploads (= number of transparent changes)
      */
-    int beginStep(glm::ivec2 worldTexCh, ChunkActivationMgr& actMgr);
+    i32 beginStep(ivec2 worldTexCh, ChunkActivationMgr& actMgr);
 
     enum class UploadPlan {
         NoUploadSpace,
@@ -58,8 +58,8 @@ public:
      * @return Result of the planning
      */
     [[nodiscard]] UploadPlan planUpload(
-        glm::ivec2 posCh, glm::ivec2 posAt, const std::vector<std::uint8_t>& tiles,
-        std::span<const std::uint8_t> branchesSerialized
+        ivec2 posCh, ivec2 posAt, const std::vector<u8>& tiles,
+        std::span<const u8> branchesSerialized
     );
 
     enum class DownloadPlan {
@@ -72,7 +72,7 @@ public:
      * @note Must be called between beginStep() and endStep()
      * @return Result of the planning
      */
-    [[nodiscard]] DownloadPlan planDownload(glm::ivec2 posCh, glm::ivec2 posAt);
+    [[nodiscard]] DownloadPlan planDownload(ivec2 posCh, ivec2 posAt);
 
     /**
      * @brief Peforms all previously planned transfers
@@ -80,19 +80,19 @@ public:
     void endStep(
         const ActionCmdBuf& acb, const re::Texture& worldTex,
         const re::Buffer& branchBuf, const re::Buffer& branchAllocRegBuf,
-        glm::ivec2 worldTexMaskCh, bool externalBranchAllocChanges
+        ivec2 worldTexMaskCh, bool externalBranchAllocChanges
     );
 
     const re::Buffer& allocReqBuf() const { return m_allocReqBuf; }
 
 private:
-    int branchCount(glm::ivec2 posAc) const;
-    int allocIndex(glm::ivec2 posAc) const;
+    i32 branchCount(ivec2 posAc) const;
+    i32 allocIndex(ivec2 posAc) const;
 
     static constexpr auto k_stageSlotCount = k_chunkTransferSlots;
     re::StepDoubleBuffered<ChunkTransferStage<k_stageSlotCount, 2048>> m_stage;
 
-    glm::ivec2 m_worldTexCh{};
+    ivec2 m_worldTexCh{};
 
     re::Pipeline m_reallocBranchesPl;
     re::BufferMapped<glsl::BranchAllocRegSB> m_regBuf{re::BufferCreateInfo{

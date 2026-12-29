@@ -16,7 +16,7 @@ Inventory::~Inventory() {
     }
 }
 
-void Inventory::resize(glm::ivec2 newSize) {
+void Inventory::resize(ivec2 newSize) {
     InventoryData::resize(newSize);
     // Notify connected objects about the change
     if (m_ui) { // If connected to any
@@ -25,15 +25,15 @@ void Inventory::resize(glm::ivec2 newSize) {
 }
 
 bool Inventory::insert(
-    Item& item, float portion /* = 1.0f*/,
-    glm::ivec2 startSlot /* = glm::ivec2(0, 0)*/, bool reload /* = true*/
+    Item& item, f32 portion /* = 1.0f*/, ivec2 startSlot /* = ivec2(0, 0)*/,
+    bool reload /* = true*/
 ) {
     if (item.count <= 0) {
         return true;
     }
-    int target = item.count - (int)(std::ceil((float)item.count * portion));
-    for (int y = startSlot.y; y < m_dims.y; y++) {
-        for (int x = startSlot.x; x < m_dims.x; x++) {
+    i32 target = item.count - (i32)(std::ceil((f32)item.count * portion));
+    for (i32 y = startSlot.y; y < m_dims.y; y++) {
+        for (i32 x = startSlot.x; x < m_dims.x; x++) {
             (*this)[x][y].insert(item, portion);
             if (item.count == target) {
                 if (reload) {
@@ -57,16 +57,16 @@ bool Inventory::insert(
 }
 
 bool Inventory::fill(
-    Item& item, float portion /* = 1.0f*/,
-    glm::ivec2 startSlot /* = glm::ivec2(0, 0)*/, bool reload /* = true*/
+    Item& item, f32 portion /* = 1.0f*/, ivec2 startSlot /* = ivec2(0, 0)*/,
+    bool reload /* = true*/
 ) {
     if (item.count <= 0) {
         return true;
     }
-    int target = item.count - (int)((float)item.count * portion);
+    i32 target = item.count - (i32)((f32)item.count * portion);
     // Filling already existing stacks
-    for (int y = startSlot.y; y < m_dims.y; y++) {
-        for (int x = startSlot.x; x < m_dims.x; x++) {
+    for (i32 y = startSlot.y; y < m_dims.y; y++) {
+        for (i32 x = startSlot.x; x < m_dims.x; x++) {
             (*this)[x][y].merge(item, portion);
             if (item.count == target) {
                 if (reload) {
@@ -77,8 +77,8 @@ bool Inventory::fill(
         }
     }
     // Creating new stacks
-    for (int y = startSlot.y; y < m_dims.y; y++) {
-        for (int x = startSlot.x; x < m_dims.x; x++) {
+    for (i32 y = startSlot.y; y < m_dims.y; y++) {
+        for (i32 x = startSlot.x; x < m_dims.x; x++) {
             (*this)[x][y].insert(item, portion);
             if (item.count == target) {
                 if (reload) {
@@ -94,19 +94,18 @@ bool Inventory::fill(
     return false;
 }
 
-int Inventory::remove(
-    const Item& item, glm::ivec2 startSlot /* = glm::ivec2(0, 0)*/,
-    bool reload /* = true*/
+i32 Inventory::remove(
+    const Item& item, ivec2 startSlot /* = ivec2(0, 0)*/, bool reload /* = true*/
 ) {
     if (item.count <= 0) {
         return 0;
     }
-    int leftToRemove = item.count;
-    for (int y = startSlot.y; y < m_dims.y; y++) {
-        for (int x = startSlot.x; x < m_dims.x; x++) {
+    i32 leftToRemove = item.count;
+    for (i32 y = startSlot.y; y < m_dims.y; y++) {
+        for (i32 x = startSlot.x; x < m_dims.x; x++) {
             Item& slotItem = (*this)[x][y];
             if (slotItem == item) { // If this is the desired item
-                int removed = std::min(slotItem.count, item.count);
+                i32 removed = std::min(slotItem.count, item.count);
                 slotItem -= removed;
                 leftToRemove -= removed;
                 if (leftToRemove == 0) { // If already have all items removed
@@ -139,7 +138,7 @@ void Inventory::operator+=(Item& item) {
     fill(item, 1.0f);
 }
 
-int Inventory::operator-=(const Item& item) {
+i32 Inventory::operator-=(const Item& item) {
     return remove(item);
 }
 

@@ -36,15 +36,15 @@ ChunkTransferMgr::ChunkTransferMgr(const re::PipelineLayout& pipelineLayout)
       ) {
 }
 
-void ChunkTransferMgr::setTarget(glm::ivec2 worldTexCh) {
+void ChunkTransferMgr::setTarget(ivec2 worldTexCh) {
     m_worldTexCh = worldTexCh;
     m_stage.forEach([&](auto& st) { st.setTarget(worldTexCh); });
     *m_regBuf = *createBranchAllocRegSB();
 }
 
 bool ChunkTransferMgr::saveChunks(
-    const re::Texture& worldTex, const re::Buffer& branchBuf,
-    glm::ivec2 worldTexCh, ChunkActivationMgr& actMgr
+    const re::Texture& worldTex, const re::Buffer& branchBuf, ivec2 worldTexCh,
+    ChunkActivationMgr& actMgr
 ) {
     // Save all active chunks (they have to be downloaded)
     re::CommandBuffer cb{{.debugName = "rw::ChunkTransferMgr::saveChunks"}};
@@ -66,7 +66,7 @@ bool ChunkTransferMgr::saveChunks(
 
     auto saveAllChunksInTileStage = [&] {
         std::array<std::future<void>, k_stageSlotCount> futures{};
-        m_stage->forEachDownload([&](int i) {
+        m_stage->forEachDownload([&](i32 i) {
             futures[i] = std::async(
                 std::launch::async, [this, i, &stage = m_stage, &actMgr]() {
                     auto slt = stage->slot(i);
@@ -99,9 +99,9 @@ bool ChunkTransferMgr::saveChunks(
         }
     };
 
-    for (int y = 0; y < worldTexCh.y; ++y) {
-        for (int x = 0; x < worldTexCh.x; ++x) {
-            auto posAc = glm::ivec2(x, y);
+    for (i32 y = 0; y < worldTexCh.y; ++y) {
+        for (i32 x = 0; x < worldTexCh.x; ++x) {
+            auto posAc = ivec2(x, y);
             auto& activeCh = actMgr.activeChunkAtIndex(acToIndex(posAc, worldTexCh));
             if (activeCh != k_chunkNotActive) {
                 if (planDownload(activeCh, chToTi(posAc)) != DownloadPlanned) {
@@ -142,21 +142,21 @@ bool ChunkTransferMgr::saveChunks(
     return true;
 }
 
-int ChunkTransferMgr::beginStep(glm::ivec2 worldTexCh, ChunkActivationMgr& actMgr) {
-    auto chToActiveCh = [&](glm::ivec2 posCh) -> glm::ivec2& {
+i32 ChunkTransferMgr::beginStep(ivec2 worldTexCh, ChunkActivationMgr& actMgr) {
+    auto chToActiveCh = [&](ivec2 posCh) -> ivec2& {
         auto posAc = chToAc(posCh, worldTexCh - 1);
         return actMgr.activeChunkAtIndex(acToIndex(posAc, worldTexCh));
     };
 
     // Finalize allocations
-    m_stage->forEachBranchAllocation([&](glm::ivec2 posCh) {
+    m_stage->forEachBranchAllocation([&](ivec2 posCh) {
         // Signal that allocation has finished
         auto& activeCh = chToActiveCh(posCh);
         activeCh       = k_chunkNotActive;
     });
 
     // Finalize uploads from previous step
-    m_stage->forEachUpload([&](int i) {
+    m_stage->forEachUpload([&](i32 i) {
         // Signal that the chunk is active
         auto slot      = m_stage->slot(i);
         auto& activeCh = chToActiveCh(slot.targetCh);
@@ -164,7 +164,7 @@ int ChunkTransferMgr::beginStep(glm::ivec2 worldTexCh, ChunkActivationMgr& actMg
     });
 
     // Finalize downloads from previous step
-    m_stage->forEachDownload([&](int i) {
+    m_stage->forEachDownload([&](i32 i) {
         // Signal that there is no active chunk at the spot
         auto slot      = m_stage->slot(i);
         auto& activeCh = chToActiveCh(slot.targetCh);
@@ -177,25 +177,25 @@ int ChunkTransferMgr::beginStep(glm::ivec2 worldTexCh, ChunkActivationMgr& actMg
         );
     });
 
-    int nTransparentChanges = m_stage->numberOfUploads();
+    i32 nTransparentChanges = m_stage->numberOfUploads();
     m_stage->reset();
     return nTransparentChanges;
 }
 
 ChunkTransferMgr::UploadPlan ChunkTransferMgr::planUpload(
-    glm::ivec2 posCh, glm::ivec2 posAt, const std::vector<std::uint8_t>& tiles,
-    std::span<const std::uint8_t> branchesSerialized
+    ivec2 posCh, ivec2 posAt, const std::vector<u8>& tiles,
+    std::span<const u8> branchesSerialized
 ) {
-    int branchCount = static_cast<int>(
+    i32 branchCount = static_cast<i32>(
         branchesSerialized.size_bytes() / sizeof(BranchSerialized)
     );
     if (branchCount > 0) {
-        if (int allocI = allocIndex(tiToCh(posAt)); allocI >= 0) {
+        if (i32 allocI = allocIndex(tiToCh(posAt)); allocI >= 0) {
             // Branches are already allocated for the chunk
             const auto& alloc = m_regBuf->allocations[allocI];
             assert(branchCount == alloc.branchCount);
             BranchRange range{
-                .begin = static_cast<int>(alloc.firstBranch), .count = branchCount
+                .begin = static_cast<i32>(alloc.firstBranch), .count = branchCount
             };
             if (m_stage->insertUpload(
                     posCh, posAt, range, tiles.data(), branchesSerialized
@@ -217,14 +217,12 @@ ChunkTransferMgr::UploadPlan ChunkTransferMgr::planUpload(
     return NoUploadSpace;
 }
 
-ChunkTransferMgr::DownloadPlan ChunkTransferMgr::planDownload(
-    glm::ivec2 posCh, glm::ivec2 posAt
-) {
+ChunkTransferMgr::DownloadPlan ChunkTransferMgr::planDownload(ivec2 posCh, ivec2 posAt) {
     BranchRange range{};
-    if (int allocI = allocIndex(tiToCh(posAt)); allocI >= 0) {
+    if (i32 allocI = allocIndex(tiToCh(posAt)); allocI >= 0) {
         const auto& alloc = m_regBuf->allocations[allocI];
-        range.begin       = static_cast<int>(alloc.firstBranch);
-        range.count       = static_cast<int>(alloc.branchCount);
+        range.begin       = static_cast<i32>(alloc.firstBranch);
+        range.count       = static_cast<i32>(alloc.branchCount);
     }
     if (m_stage->insertDownloadAndBranchDeallocation(posCh, posAt, range)) {
         return DownloadPlanned;
@@ -235,7 +233,7 @@ ChunkTransferMgr::DownloadPlan ChunkTransferMgr::planDownload(
 void ChunkTransferMgr::endStep(
     const ActionCmdBuf& acb, const re::Texture& worldTex,
     const re::Buffer& branchBuf, const re::Buffer& branchAllocRegBuf,
-    glm::ivec2 worldTexMaskCh, bool externalBranchAllocChanges
+    ivec2 worldTexMaskCh, bool externalBranchAllocChanges
 ) {
     if (m_stage->numberOfUploads() > 0) {
         acb.action(
@@ -362,13 +360,13 @@ void ChunkTransferMgr::endStep(
     }
 }
 
-int ChunkTransferMgr::allocIndex(glm::ivec2 posAc) const {
+i32 ChunkTransferMgr::allocIndex(ivec2 posAc) const {
     return m_regBuf->allocIndexOfTheChunk[acToIndex(posAc, m_worldTexCh)];
 }
 
-int ChunkTransferMgr::branchCount(glm::ivec2 posAc) const {
-    if (int allocI = allocIndex(posAc); allocI >= 0) {
-        return static_cast<int>(m_regBuf->allocations[allocI].branchCount);
+i32 ChunkTransferMgr::branchCount(ivec2 posAc) const {
+    if (i32 allocI = allocIndex(posAc); allocI >= 0) {
+        return static_cast<i32>(m_regBuf->allocations[allocI].branchCount);
     }
     return 0;
 }

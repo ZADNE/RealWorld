@@ -23,11 +23,11 @@ using A = vk::AccessFlagBits2;
 namespace rw {
 
 namespace {
-vk::DeviceSize calcActiveChunksBufSize(glm::ivec2 worldTexSizeCh) {
-    glm::ivec2 maxContinuous = worldTexSizeCh - 1;
+vk::DeviceSize calcActiveChunksBufSize(ivec2 worldTexSizeCh) {
+    ivec2 maxContinuous = worldTexSizeCh - 1;
     return sizeof(glsl::ActiveChunksSB) +
-           sizeof(glm::ivec2) * (maxContinuous.x * maxContinuous.y +
-                                 worldTexSizeCh.x * worldTexSizeCh.y);
+           sizeof(ivec2) * (maxContinuous.x * maxContinuous.y +
+                            worldTexSizeCh.x * worldTexSizeCh.y);
 }
 } // namespace
 
@@ -69,11 +69,11 @@ ChunkActivationMgr::ActivationBuffers ChunkActivationMgr::setTarget(
     }};
     m_activeChunksStageBuf->worldTexSizeMask  = m_worldTexMaskCh;
     m_activeChunksStageBuf->worldTexSizeCh    = targetInfo.worldTexCh;
-    m_activeChunksStageBuf->dynamicsGroupSize = glm::ivec4{0, 1, 1, 0};
-    int maxNumberOfUpdateChunks = m_worldTexMaskCh.x * m_worldTexMaskCh.y;
-    int lastChunkIndex = maxNumberOfUpdateChunks +
+    m_activeChunksStageBuf->dynamicsGroupSize = ivec4{0, 1, 1, 0};
+    i32 maxNumberOfUpdateChunks = m_worldTexMaskCh.x * m_worldTexMaskCh.y;
+    i32 lastChunkIndex = maxNumberOfUpdateChunks +
                          targetInfo.worldTexCh.x * targetInfo.worldTexCh.y;
-    for (int i = maxNumberOfUpdateChunks; i < lastChunkIndex; i++) {
+    for (i32 i = maxNumberOfUpdateChunks; i < lastChunkIndex; i++) {
         m_activeChunksStageBuf->offsets[i] = k_chunkNotActive;
     }
     re::CommandBuffer::doOneTimeSubmit([&](const re::CommandBuffer& cb) {
@@ -127,12 +127,12 @@ bool ChunkActivationMgr::saveChunks() {
     );
 }
 
-std::size_t ChunkActivationMgr::numberOfInactiveChunks() {
+usize ChunkActivationMgr::numberOfInactiveChunks() {
     return m_inactiveChunks.size();
 }
 
 void ChunkActivationMgr::activateArea(
-    const ActionCmdBuf& acb, glm::ivec2 botLeftTi, glm::ivec2 topRightTi
+    const ActionCmdBuf& acb, ivec2 botLeftTi, ivec2 topRightTi
 ) {
     auto dbg = acb->createDebugRegion("activation manager");
     // Check inactive chunks that have been inactive for too long
@@ -156,18 +156,18 @@ void ChunkActivationMgr::activateArea(
     m_transparentChunkChanges +=
         m_chunkTransferMgr.beginStep(m_worldTexMaskCh + 1, *this);
 
-    glm::ivec2 botLeftCh  = tiToCh(botLeftTi);
-    glm::ivec2 topRightCh = tiToCh(topRightTi);
+    ivec2 botLeftCh  = tiToCh(botLeftTi);
+    ivec2 topRightCh = tiToCh(topRightTi);
 
     // Activate all chunks that at least partially overlap the area
-    for (int y = botLeftCh.y; y <= topRightCh.y; ++y) {
-        for (int x = botLeftCh.x; x <= topRightCh.x; ++x) {
-            planTransition(glm::ivec2(x, y));
+    for (i32 y = botLeftCh.y; y <= topRightCh.y; ++y) {
+        for (i32 x = botLeftCh.x; x <= topRightCh.x; ++x) {
+            planTransition(ivec2(x, y));
         }
     }
 
     // Record planned generation
-    int chunksGenerated = m_chunkGen.generate(acb);
+    i32 chunksGenerated = m_chunkGen.generate(acb);
     m_transparentChunkChanges += chunksGenerated;
 
     // Record planned uploads/downloads
@@ -185,23 +185,22 @@ void ChunkActivationMgr::activateArea(
     }
 }
 
-glm::ivec2& ChunkActivationMgr::activeChunkAtIndex(int acIndex) {
+ivec2& ChunkActivationMgr::activeChunkAtIndex(i32 acIndex) {
     return m_activeChunksStageBuf
         ->offsets[m_worldTexMaskCh.x * m_worldTexMaskCh.y + acIndex];
 }
 
-void ChunkActivationMgr::addInactiveChunk(glm::ivec2 posCh, Chunk&& chunk) {
+void ChunkActivationMgr::addInactiveChunk(ivec2 posCh, Chunk&& chunk) {
     m_inactiveChunks.emplace(posCh, std::move(chunk));
 }
 
 void ChunkActivationMgr::saveChunk(
-    glm::ivec2 posCh, const std::uint8_t* tiles,
-    std::span<const std::uint8_t> branchesSerialized
+    ivec2 posCh, const u8* tiles, std::span<const u8> branchesSerialized
 ) const {
     ChunkLoader::saveChunk(m_folderPath, posCh, tiles, branchesSerialized);
 }
 
-void ChunkActivationMgr::planTransition(glm::ivec2 posCh) {
+void ChunkActivationMgr::planTransition(ivec2 posCh) {
     auto posAc     = chToAc(posCh, m_worldTexMaskCh);
     auto& activeCh = activeChunkAtIndex(acToIndex(posAc, m_worldTexMaskCh + 1));
     if (activeCh == posCh) {
@@ -216,9 +215,7 @@ void ChunkActivationMgr::planTransition(glm::ivec2 posCh) {
     }
 }
 
-void ChunkActivationMgr::planActivation(
-    glm::ivec2& activeCh, glm::ivec2 posCh, glm::ivec2 posAc
-) {
+void ChunkActivationMgr::planActivation(ivec2& activeCh, ivec2 posCh, ivec2 posAc) {
     using enum ChunkTransferMgr::UploadPlan;
     // Try to find the chunk among inactive chunks
     if (auto it = m_inactiveChunks.find(posCh); it != m_inactiveChunks.end()) {
@@ -271,7 +268,7 @@ void ChunkActivationMgr::planActivation(
     }
 }
 
-void ChunkActivationMgr::planDeactivation(glm::ivec2& activeCh, glm::ivec2 posAc) {
+void ChunkActivationMgr::planDeactivation(ivec2& activeCh, ivec2 posAc) {
     using enum ChunkTransferMgr::DownloadPlan;
     // Query download of the chunk
     if (m_chunkTransferMgr.planDownload(activeCh, chToTi(posAc)) ==
@@ -302,7 +299,7 @@ void ChunkActivationMgr::analyzeAfterChanges(const ActionCmdBuf& acb) {
                      offsetof(glsl::ActiveChunksSB, offsets[0]) +
                          sizeof(glsl::ActiveChunksSB::offsets[0]) *
                              m_worldTexMaskCh.x * m_worldTexMaskCh.y,
-                     sizeof(glm::ivec2) * (texSizeCh.x * texSizeCh.y)
+                     sizeof(ivec2) * (texSizeCh.x * texSizeCh.y)
                  }}
             );
             cb->copyBuffer2(

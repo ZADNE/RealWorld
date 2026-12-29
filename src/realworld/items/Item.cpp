@@ -7,17 +7,17 @@ import :items.Item;
 
 namespace rw {
 
-Item::Item(const ItemSample& sample, int count)
+Item::Item(const ItemSample& sample, i32 count)
     : ItemSample(sample)
     , count(count) {
 }
 
-Item::Item(ItemID id, int count, float special /* = 0.0f*/)
+Item::Item(ItemID id, i32 count, f32 special /* = 0.0f*/)
     : ItemSample(id, special)
     , count(count) {
 }
 
-void Item::merge(Item& item, float portion) {
+void Item::merge(Item& item, f32 portion) {
     if (id != item.id) {
         // Items are not of same type, cannot merge
         return;
@@ -26,9 +26,8 @@ void Item::merge(Item& item, float portion) {
         // Items do not have the same special, cannot merge
         return;
     }
-    int temp = glm::min(
-        maxStack(id) - count, (int)(glm::ceil((float)item.count * portion))
-    );
+    i32 temp =
+        glm::min(maxStack(id) - count, (i32)(glm::ceil((f32)item.count * portion)));
     count += temp;
     item.count -= temp;
     if (item.count <= 0) {
@@ -36,14 +35,14 @@ void Item::merge(Item& item, float portion) {
     }
 }
 
-void Item::insert(Item& item, float portion) {
+void Item::insert(Item& item, f32 portion) {
     if (id != ItemID::Empty) {
         // This is not empty item, cannot insert
         return;
     }
     special = item.special;
     id      = item.id;
-    int temp = glm::min(maxStack(id), (int)(glm::ceil((float)item.count * portion)));
+    i32 temp = glm::min(maxStack(id), (i32)(glm::ceil((f32)item.count * portion)));
     count += temp;
     item.count -= temp;
     if (item.count <= 0) {
@@ -51,22 +50,22 @@ void Item::insert(Item& item, float portion) {
     }
 }
 
-int Item::operator--() {
-    int tmp = count;
+i32 Item::operator--() {
+    i32 tmp = count;
     if (--count <= 0) {
         id = ItemID::Empty;
     }
     return tmp;
 }
 
-int Item::operator--(int) {
+i32 Item::operator--(i32) {
     if (--count <= 0) {
         id = ItemID::Empty;
     }
     return count;
 }
 
-int Item::operator+=(int number) {
+i32 Item::operator+=(i32 number) {
     count += number;
     if (count <= 0) {
         id = ItemID::Empty;
@@ -74,7 +73,7 @@ int Item::operator+=(int number) {
     return count;
 }
 
-int Item::operator-=(int number) {
+i32 Item::operator-=(i32 number) {
     count -= number;
     if (count <= 0) {
         id = ItemID::Empty;
@@ -82,7 +81,7 @@ int Item::operator-=(int number) {
     return count;
 }
 
-Item Item::operator*(int number) const {
+Item Item::operator*(i32 number) const {
     Item returnItem = *this;
     returnItem.count *= number;
     return returnItem;

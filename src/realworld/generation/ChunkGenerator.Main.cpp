@@ -40,13 +40,13 @@ static_assert(
 
 constexpr VegPrepSBInitHelper k_vegPrepSBInitHelper{};
 
-constexpr glm::uint k_tilesImageBinding     = 0;
-constexpr glm::uint k_materialImageBinding  = 1;
-constexpr glm::uint k_vegTemplatesBinding   = 2;
-constexpr glm::uint k_bodyBinding           = 3;
-constexpr glm::uint k_branchBinding         = 4;
-constexpr glm::uint k_branchAllocRegBinding = 5;
-constexpr glm::uint k_vegPrepBinding        = 6;
+constexpr u32 k_tilesImageBinding     = 0;
+constexpr u32 k_materialImageBinding  = 1;
+constexpr u32 k_vegTemplatesBinding   = 2;
+constexpr u32 k_bodyBinding           = 3;
+constexpr u32 k_branchBinding         = 4;
+constexpr u32 k_branchAllocRegBinding = 5;
+constexpr u32 k_vegPrepBinding        = 6;
 
 } // namespace
 
@@ -112,7 +112,7 @@ void ChunkGenerator::setTarget(const TargetInfo& targetInfo) {
     );
 }
 
-bool ChunkGenerator::planGeneration(glm::ivec2 posCh) {
+bool ChunkGenerator::planGeneration(ivec2 posCh) {
     if (m_chunksPlanned < k_chunkGenSlots) { // If there is space
         m_genPC.chunkTi[m_chunksPlanned++] = chToTi(posCh);
         return true;
@@ -120,8 +120,8 @@ bool ChunkGenerator::planGeneration(glm::ivec2 posCh) {
     return false;
 }
 
-int ChunkGenerator::generate(const ActionCmdBuf& acb) {
-    int rval = m_chunksPlanned;
+i32 ChunkGenerator::generate(const ActionCmdBuf& acb) {
+    i32 rval = m_chunksPlanned;
     if (m_chunksPlanned > 0) {
         auto& secCb = *m_cb;
         vk::CommandBufferInheritanceInfo inheritanceInfo{};
@@ -169,7 +169,7 @@ void ChunkGenerator::copyToDestination(const ActionCmdBuf& acb) {
 
             // Copy the generated chunk to the world texture
             std::array<vk::ImageCopy, k_chunkGenSlots * k_tileLayerCount> regions;
-            for (int i = 0; i < m_chunksPlanned; ++i) {
+            for (i32 i = 0; i < m_chunksPlanned; ++i) {
                 auto dstOffsetTi =
                     chToAt(tiToCh(m_genPC.chunkTi[i]), m_genPC.worldTexSizeCh - 1);
                 // Block layer region

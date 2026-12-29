@@ -17,7 +17,7 @@ public:
         : rw::WorldRoom{gameSettings} {}
 
     void sessionStart(const re::RoomTransitionArguments& args) override {
-        engine().setWindowDims(glm::ivec2{1920, 1080}, false);
+        engine().setWindowDims(ivec2{1920, 1080}, false);
         rw::WorldRoom::sessionStart(args);
     }
 
@@ -32,15 +32,15 @@ public:
         rw::WorldRoom::step();
     }
 
-    void render(const re::CommandBuffer& cb, double interpolationFactor) override {
+    void render(const re::CommandBuffer& cb, f64 interpolationFactor) override {
         m_framesRendered++;
         rw::WorldRoom::render(cb, interpolationFactor);
     }
 
 private:
 
-    int m_stepsSimulated = 0;
-    int m_framesRendered = 0;
+    i32 m_stepsSimulated = 0;
+    i32 m_framesRendered = 0;
 };
 
 } // namespace rw::perf_tests::combined

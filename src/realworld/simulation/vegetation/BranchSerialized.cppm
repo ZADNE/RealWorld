@@ -34,7 +34,7 @@ struct BranchSerialized {
     NoRef<decltype(*B::densityStiffness)> densityStiffness;
     NoRef<decltype(*B::raster)> raster;
 
-    static constexpr std::size_t memberCount() {
+    static constexpr usize memberCount() {
         static_assert(
             sizeof(glsl::BranchSB) == 11796480,
             "Also fix the count of members here"

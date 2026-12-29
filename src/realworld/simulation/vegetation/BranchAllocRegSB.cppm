@@ -46,9 +46,9 @@ inline void assertIntegrity(const glsl::BranchAllocRegSB& r) {
     assert(r.lock == 0);
 
     // Allocation integrity
-    glm::uint prevEnd       = 0;
-    glm::uint totalCapacity = 0;
-    for (size_t i = 0; i < k_maxBranchAllocCount; i++) {
+    u32 prevEnd       = 0;
+    u32 totalCapacity = 0;
+    for (usize i = 0; i < k_maxBranchAllocCount; i++) {
         const auto& alloc = r.allocations[i];
         // Instance counts
         assert(alloc.instanceCount == 0 || alloc.instanceCount == 1);

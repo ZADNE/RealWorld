@@ -19,51 +19,51 @@ struct Item: public ItemSample {
     /**
      * @brief Constructs item from ItemSample and count
      */
-    Item(const ItemSample& sample, int count);
+    Item(const ItemSample& sample, i32 count);
 
     /**
      * @brief Constructs item from its ID count and special value
      */
-    Item(ItemID id, int count, float special = 0.0f);
+    Item(ItemID id, i32 count, f32 special = 0.0f);
 
     // Merge with another item of same ID and special (checks are done inside
     // this function) Both items may be changed Action is done only with partion
     // of item
-    void merge(Item& item, float portion);
+    void merge(Item& item, f32 portion);
     // Insert another item into this item if this item is empty (checks are done
     // inside this function) Action is done only with partion of item
-    void insert(Item& item, float portion);
+    void insert(Item& item, f32 portion);
 
     /**
      * @brief Reduces count by one
      * @return The previous count
      */
-    int operator--();
+    i32 operator--();
 
     /**
      * @brief Reduces count by one
      * @return The current count
      */
-    int operator--(int);
+    i32 operator--(i32);
 
     /**
      * @brief Adds given number to count
      * @return The current count
      */
-    int operator+=(int number);
+    i32 operator+=(i32 number);
 
     /**
      * @brief Removes given number from count
      * @return The current count
      */
-    int operator-=(int number);
+    i32 operator-=(i32 number);
     /**
      * @brief Multiplies number by given count
      * @return The current count
      */
-    Item operator*(int number) const;
+    Item operator*(i32 number) const;
 
-    int count = 0;
+    i32 count = 0;
 };
 
 } // namespace rw

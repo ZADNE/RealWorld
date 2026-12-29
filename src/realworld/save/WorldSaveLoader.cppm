@@ -15,9 +15,9 @@ export namespace rw {
 class WorldSaveLoader {
 public:
     // Seed should be in from from 0 to this due to numeric limitations (not enforce though)
-    constexpr static int k_seedSafeMax = 0xffff;
+    constexpr static i32 k_seedSafeMax = 0xffff;
 
-    static WorldSave createWorld(std::string worldName, int seed);
+    static WorldSave createWorld(std::string worldName, i32 seed);
 
     // Returns false if loading failed, error is printed in console
     static bool loadWorld(WorldSave& data, const std::string& worldName);

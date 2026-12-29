@@ -25,7 +25,7 @@ void BodySimulator::step(const re::CommandBuffer& cb) {
     cb->dispatchIndirect(*m_bodiesBuf, offsetof(BodiesSBHeader, dispatchX));*/
 }
 
-const re::Buffer& BodySimulator::adoptSave(glm::ivec2 worldTexSizeCh) {
+const re::Buffer& BodySimulator::adoptSave(ivec2 worldTexSizeCh) {
     auto maxBodyCount = k_bodiesPerChunk * worldTexSizeCh.x * worldTexSizeCh.y -
                         k_bodyHeaderSize;
 

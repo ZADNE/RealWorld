@@ -7,7 +7,7 @@ import :Tile;
 
 export namespace rw {
 
-enum class ItemIDSection : std::uint16_t {
+enum class ItemIDSection : u16 {
     Mask     = 0xff00,
     Mixed    = 0x0000,
     Blocks   = 0x0100,
@@ -16,7 +16,7 @@ enum class ItemIDSection : std::uint16_t {
     Hammers  = 0x0400
 };
 
-enum class ItemID : std::uint16_t;
+enum class ItemID : u16;
 
 constexpr std::underlying_type<ItemID>::type toItemID(Block block) {
     return std::to_underlying(ItemIDSection::Blocks) + std::to_underlying(block);
@@ -30,7 +30,7 @@ constexpr std::underlying_type<ItemID>::type toItemID(Wall wall) {
  * @brief Item ids are divided into sections of 256 ids
  * @see rw::ItemIDSection
  */
-enum class ItemID : std::uint16_t {
+enum class ItemID : u16 {
     // Mixed section
     Empty,
     // Block section
@@ -100,6 +100,6 @@ enum class ItemID : std::uint16_t {
 /**
  * @brief Default size in slots of player's inventory
  */
-constexpr glm::ivec2 k_defaultPlayerInventorySize = glm::ivec2{10, 4};
+constexpr ivec2 k_defaultPlayerInventorySize = ivec2{10, 4};
 
 } // namespace rw

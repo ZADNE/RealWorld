@@ -10,7 +10,7 @@ import :simulation.general.ShaderMessageBroker;
 
 namespace rw {
 
-constexpr int k_byteBits = 8;
+constexpr i32 k_byteBits = 8;
 
 enum class ShaderMessageID {
     Reserved,
@@ -31,9 +31,9 @@ ShaderMessageBroker::ShaderMessageBroker(
 
 void ShaderMessageBroker::beginStep(ActionCmdBuf& acb) {
     // Process received messages
-    int intCount = m_messageBufMapped->read().totalInts;
-    int* ints = m_messageBufMapped->read().messages; // NOLINT(*-pointer-decay)
-    for (int i = 0; i < intCount;) {
+    i32 intCount = m_messageBufMapped->read().totalInts;
+    i32* ints = m_messageBufMapped->read().messages; // NOLINT(*-pointer-decay)
+    for (i32 i = 0; i < intCount;) {
         auto msgID = static_cast<ShaderMessageID>(ints[i++]);
         switch (msgID) {
         case ShaderMessageID::Reserved: break;
@@ -42,22 +42,22 @@ void ShaderMessageBroker::beginStep(ActionCmdBuf& acb) {
             break;
         case ShaderMessageID::DropBlocks:
         case ShaderMessageID::DropWalls:
-            int section = static_cast<int>(
+            i32 section = static_cast<i32>(
                 msgID == ShaderMessageID::DropBlocks ? ItemIDSection::Blocks
                                                      : ItemIDSection::Walls
             );
-            int count   = ints[i++];
-            int baseXTi = ints[i++];
-            int baseYTi = ints[i++];
+            i32 count   = ints[i++];
+            i32 baseXTi = ints[i++];
+            i32 baseYTi = ints[i++];
             while (count--) {
-                int bits = ints[i++];
-                glm::ivec2 posTi{
+                i32 bits = ints[i++];
+                ivec2 posTi{
                     baseXTi + (bits >> (k_byteBits * 3)) & 0xff,
                     baseYTi + (bits >> (k_byteBits * 2)) & 0xff
                 };
-                int tileType = (bits >> k_byteBits) & 0xff;
+                i32 tileType = (bits >> k_byteBits) & 0xff;
                 Item item{static_cast<ItemID>(section | tileType), 1};
-                m_playerInv.fill(item, 1.0f, glm::ivec2{}, false);
+                m_playerInv.fill(item, 1.0f, ivec2{}, false);
             }
             m_playerInv.wasChanged();
             break;

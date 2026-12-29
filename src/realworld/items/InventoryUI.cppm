@@ -27,16 +27,16 @@ public:
     };
 
     enum Connection { // NOLINT(*-use-enum-class): Used as array index
-        Primary = 0,
+        Primary   = 0,
         Secondary = 1,
-        Tertiary = 2,
-        Count = 3
+        Tertiary  = 2,
+        Count     = 3
     };
 
     /**
      * @brief Contructs a UI that is not connected to any inventories
      */
-    explicit InventoryUI(glm::vec2 windowSize);
+    explicit InventoryUI(vec2 windowSize);
 
     InventoryUI(const InventoryUI&)            = delete; ///< Noncopyable
     InventoryUI& operator=(const InventoryUI&) = delete; ///< Noncopyable
@@ -49,7 +49,7 @@ public:
     /**
      * @brief Notifies the UI that the window has been resized
      */
-    void windowResized(glm::vec2 newWindowSize);
+    void windowResized(vec2 newWindowSize);
 
     /**
      * @brief Connects the UI with given inventory (connection is mutual)
@@ -70,8 +70,8 @@ public:
 
     void reload();
 
-    void swapUnderCursor(glm::vec2 cursorPx);
-    void movePortion(glm::vec2 cursorPx, float portion);
+    void swapUnderCursor(vec2 cursorPx);
+    void movePortion(vec2 cursorPx, f32 portion);
 
     /**
      * @brief Selects a slot from the first row of the inventory.
@@ -80,27 +80,25 @@ public:
      * @param selectionManner Specifies interpretation of number parameter
      * @param number The slot to select (for some manners irrelevant)
      */
-    void selectSlot(SlotSelectionManner selectionManner, int number = 0);
-    int selectedSlot() const { return m_selSlot; }
+    void selectSlot(SlotSelectionManner selectionManner, i32 number = 0);
+    i32 selectedSlot() const { return m_selSlot; }
 
     void step();
-    void draw(re::SpriteBatch& spriteBatch, glm::vec2 cursorPx);
+    void draw(re::SpriteBatch& spriteBatch, vec2 cursorPx);
 
 private:
-    constexpr static glm::vec2 k_slotPadding = glm::vec2(8.0f, 8.0f);
+    constexpr static vec2 k_slotPadding = vec2(8.0f, 8.0f);
 
-    glm::vec2 slotDims() const { return m_slotTex.subimageDims(); }
-    glm::vec2 slotPivot() const { return m_slotTex.pivot(); }
+    vec2 slotDims() const { return m_slotTex.subimageDims(); }
+    vec2 slotPivot() const { return m_slotTex.pivot(); }
 
-    glm::ivec2 invSize(Connection c) const;
-    int invSlotCount(Connection c) const;
+    ivec2 invSize(Connection c) const;
+    i32 invSlotCount(Connection c) const;
 
-    std::optional<glm::ivec2> cursorToSlot(glm::vec2 cursorPx) const;
+    std::optional<ivec2> cursorToSlot(vec2 cursorPx) const;
 
-    void drawSlot(re::SpriteBatch& spriteBatch, glm::vec2 pivotPx, int slotIndex) const;
-    void drawItemCount(
-        re::SpriteBatch& spriteBatch, glm::vec2 pivotPx, int itemCount
-    ) const;
+    void drawSlot(re::SpriteBatch& spriteBatch, vec2 pivotPx, i32 slotIndex) const;
+    void drawItemCount(re::SpriteBatch& spriteBatch, vec2 pivotPx, i32 itemCount) const;
 
     template<typename Func>
     void forEachConnectedInventory(Func f) {
@@ -114,25 +112,25 @@ private:
 
     template<typename Func>
     void forEachSlotByIndex(Connection con, Func f) {
-        for (int i = 0; i < invSlotCount(con); ++i) { f(i); }
+        for (i32 i = 0; i < invSlotCount(con); ++i) { f(i); }
     }
 
     template<typename Func>
     void forEachSlotByPosition(Connection con, Func f) {
-        for (int y = 0; y < invSize(con).y; y++) {
-            for (int x = 0; x < invSize(con).x; x++) { f(x, y); }
+        for (i32 y = 0; y < invSize(con).y; y++) {
+            for (i32 x = 0; x < invSize(con).x; x++) { f(x, y); }
         }
     }
 
-    glm::vec2 m_windowSize{};
+    vec2 m_windowSize{};
     re::TextureShaped m_slotTex = re::RM::textureUnmanaged(textureID<"slot">());
-    glm::vec2 m_invBotLeftPx{}; ///< Bottom left corner of slot (0, 0)
+    vec2 m_invBotLeftPx{}; ///< Bottom left corner of slot (0, 0)
 
     Item m_heldItem{};
     ItemSprite m_heldSprite{};
 
-    int m_selSlot     = 0; ///< Signed but never should be negative
-    int m_selSlotPrev = 0; ///< signed but never should be negative
+    i32 m_selSlot     = 0; ///< Signed but never should be negative
+    i32 m_selSlotPrev = 0; ///< signed but never should be negative
 
     template<typename T>
     using PerConnection = std::array<T, std::to_underlying(Count)>;

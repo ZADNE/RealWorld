@@ -11,20 +11,14 @@ import :simulation.vegetation.BranchSerialized;
 
 namespace rw {
 
-Chunk::Chunk(
-    glm::ivec2 posCh, const std::uint8_t* tiles,
-    std::span<const std::uint8_t> branchesSerialized
-)
+Chunk::Chunk(ivec2 posCh, const u8* tiles, std::span<const u8> branchesSerialized)
     : Chunk(
-          posCh, std::vector<std::uint8_t>{tiles, tiles + k_chunkByteSize},
-          std::vector<std::uint8_t>{branchesSerialized.begin(), branchesSerialized.end()}
+          posCh, std::vector<u8>{tiles, tiles + k_chunkByteSize},
+          std::vector<u8>{branchesSerialized.begin(), branchesSerialized.end()}
       ) {
 }
 
-Chunk::Chunk(
-    glm::ivec2 posCh, std::vector<std::uint8_t>&& tiles,
-    std::vector<std::uint8_t>&& branchesSerialized
-)
+Chunk::Chunk(ivec2 posCh, std::vector<u8>&& tiles, std::vector<u8>&& branchesSerialized)
     : m_posCh(posCh)
     , m_tiles(std::move(tiles))
     , m_branchesSerialized(std::move(branchesSerialized)) {
@@ -32,7 +26,7 @@ Chunk::Chunk(
     assert((m_branchesSerialized.size() % sizeof(BranchSerialized)) == 0);
 }
 
-int Chunk::step() const {
+i32 Chunk::step() const {
     return ++m_stepsSinceLastOperation;
 }
 

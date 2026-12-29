@@ -4,6 +4,7 @@
  */
 module;
 #include <cstddef>
+
 #include <realworld/generation/shaders/vegetation/VegPrepSB.glsl.gen.hpp>
 
 module realworld:generation.ChunkGenerator_Veg_impl;

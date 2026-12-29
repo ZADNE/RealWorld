@@ -47,7 +47,7 @@ Player::Player(const glsl::PlayerHitboxSB& initSb)
 }
 
 void Player::adoptSave(
-    const PlayerSave& save, const re::Texture& worldTexture, glm::ivec2 worldTexCh
+    const PlayerSave& save, const re::Texture& worldTexture, ivec2 worldTexCh
 ) {
     m_pc.worldTexMaskTi = chToTi(worldTexCh) - 1;
 
@@ -55,7 +55,7 @@ void Player::adoptSave(
     *m_hitboxStageBuf = glsl::PlayerHitboxSB{
         .botLeftPx  = {save.pos, save.pos},
         .dimsPx     = k_playerDimsPx - 1.0f,
-        .velocityPx = glm::vec2{0.0f, 0.0f}
+        .velocityPx = vec2{0.0f, 0.0f}
     };
     m_descriptorSet.write(
         D::eStorageImage, glsl::k_worldTexBinding, 0u, worldTexture,
@@ -73,11 +73,11 @@ void Player::gatherSave(PlayerSave& save) const {
     save.pos = botLeftPx();
 }
 
-glm::vec2 Player::centerPx() const {
+vec2 Player::centerPx() const {
     return botLeftPx() + m_hitboxStageBuf->dimsPx * 0.5f;
 }
 
-void Player::step(const ActionCmdBuf& acb, float dir, bool jump, bool autojump) {
+void Player::step(const ActionCmdBuf& acb, f32 dir, bool jump, bool autojump) {
     auto dbg = acb->createDebugRegion("player");
 
     // Store position from previous step
@@ -85,9 +85,9 @@ void Player::step(const ActionCmdBuf& acb, float dir, bool jump, bool autojump) 
     m_oldBotLeftPx = m_hitboxStageBuf->botLeftPx[readIndex];
 
     // Copy back results of previous step
-    std::size_t bufOffset = offsetof(glsl::PlayerHitboxSB, botLeftPx[0]) +
-                            sizeof(glsl::PlayerHitboxSB::botLeftPx[0]) * readIndex;
-    auto copyRegion = vk::BufferCopy2{bufOffset, bufOffset, sizeof(glm::vec2)};
+    usize bufOffset = offsetof(glsl::PlayerHitboxSB, botLeftPx[0]) +
+                      sizeof(glsl::PlayerHitboxSB::botLeftPx[0]) * readIndex;
+    auto copyRegion = vk::BufferCopy2{bufOffset, bufOffset, sizeof(vec2)};
     (*acb)->copyBuffer2(
         vk::CopyBufferInfo2{*m_hitboxBuf, m_hitboxStageBuf.buffer(), copyRegion}
     );
@@ -120,12 +120,12 @@ void Player::step(const ActionCmdBuf& acb, float dir, bool jump, bool autojump) 
 
 void Player::draw(re::SpriteBatch& spriteBatch) {
     spriteBatch.add(
-        m_playerTex, glm::vec4{botLeftPx(), m_hitboxStageBuf->dimsPx},
-        glm::vec4{0.0f, 0.0f, 1.0f, 1.0f}
+        m_playerTex, vec4{botLeftPx(), m_hitboxStageBuf->dimsPx},
+        vec4{0.0f, 0.0f, 1.0f, 1.0f}
     );
 }
 
-glm::vec2 Player::botLeftPx() const {
+vec2 Player::botLeftPx() const {
     return m_oldBotLeftPx;
 }
 

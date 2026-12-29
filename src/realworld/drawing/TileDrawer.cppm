@@ -18,15 +18,15 @@ export namespace rw {
 class TileDrawer {
 public:
     TileDrawer(
-        re::RenderPassSubpass renderPassSubpass, glm::vec2 viewSizePx,
+        re::RenderPassSubpass renderPassSubpass, vec2 viewSizePx,
         glsl::WorldDrawingPC& pc
     );
 
-    void setTarget(const re::Texture& worldTexture, glm::ivec2 worldTexSize, float seed);
+    void setTarget(const re::Texture& worldTexture, ivec2 worldTexSize, f32 seed);
 
-    void resizeView(glm::vec2 viewSizePx);
+    void resizeView(vec2 viewSizePx);
 
-    void drawTiles(const re::CommandBuffer& cb, glm::vec2 botLeftPx, float timeD);
+    void drawTiles(const re::CommandBuffer& cb, vec2 botLeftPx, f32 timeD);
 
     void drawMinimap(const re::CommandBuffer& cb);
 
@@ -36,7 +36,7 @@ private:
     re::TextureShaped m_wallAtlasTex =
         re::RM::textureUnmanaged(textureID<"wallAtlas">());
 
-    glm::vec2 m_viewSizePx{};
+    vec2 m_viewSizePx{};
 
     glsl::WorldDrawingPC& m_pc;
 

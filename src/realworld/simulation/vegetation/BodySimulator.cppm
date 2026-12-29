@@ -20,14 +20,14 @@ public:
 
     void step(const re::CommandBuffer& cb);
 
-    const re::Buffer& adoptSave(glm::ivec2 worldTexSizeCh);
+    const re::Buffer& adoptSave(ivec2 worldTexSizeCh);
 
 private:
 
     /**
      * @brief Size of header is same as 1 body
      */
-    static constexpr int k_bodyHeaderSize = sizeof(glsl::BodiesSB) /
+    static constexpr i32 k_bodyHeaderSize = sizeof(glsl::BodiesSB) /
                                             sizeof(glsl::Body);
     static_assert(k_bodyHeaderSize * sizeof(glsl::Body) == sizeof(glsl::BodiesSB));
 

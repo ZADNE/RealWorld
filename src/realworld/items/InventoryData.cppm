@@ -15,43 +15,43 @@ class InventoryData {
 
 public:
     InventoryData() {}
-    explicit InventoryData(glm::ivec2 dims)
+    explicit InventoryData(ivec2 dims)
         : m_dims(dims)
         , m_items(slotCount()) {}
 
-    glm::ivec2 dims() const { return m_dims; }
+    ivec2 dims() const { return m_dims; }
 
-    int toIndex(int x, int y) const { return y * m_dims.x + x; }
+    i32 toIndex(i32 x, i32 y) const { return y * m_dims.x + x; }
 
-    int slotCount() const { return m_dims.x * m_dims.y; }
+    i32 slotCount() const { return m_dims.x * m_dims.y; }
 
-    void resize(glm::ivec2 dims) {
+    void resize(ivec2 dims) {
         m_dims = dims;
         m_items.resize(slotCount());
     }
 
     class Proxy {
     public:
-        Proxy(InventoryData& inv, int x)
+        Proxy(InventoryData& inv, i32 x)
             : m_inv(inv)
             , m_x(x) {}
 
-        Item& operator[](int y) { return m_inv.m_items[m_inv.toIndex(m_x, y)]; }
+        Item& operator[](i32 y) { return m_inv.m_items[m_inv.toIndex(m_x, y)]; }
 
     private:
         InventoryData& m_inv;
-        int m_x;
+        i32 m_x;
     };
 
-    Proxy operator[](int x) { return Proxy(*this, x); }
+    Proxy operator[](i32 x) { return Proxy(*this, x); }
 
-    Item& operator()(int i) { return m_items[i]; }
+    Item& operator()(i32 i) { return m_items[i]; }
 
-    const Item& operator()(int i) const { return m_items[i]; }
+    const Item& operator()(i32 i) const { return m_items[i]; }
 
 protected:
     // NOLINTBEGIN(*-non-private-member-variables-in-classes): Intentional
-    glm::ivec2 m_dims{0, 0};
+    ivec2 m_dims{0, 0};
     std::vector<Item> m_items;
     // NOLINTEND(*-non-private-member-variables-in-classes)
 };

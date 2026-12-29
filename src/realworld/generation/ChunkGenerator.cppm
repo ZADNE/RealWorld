@@ -28,9 +28,9 @@ public:
     ChunkGenerator();
 
     struct TargetInfo {
-        int seed;                    ///< Controls how generated chunks look
+        i32 seed;                    ///< Controls how generated chunks look
         const re::Texture& worldTex; ///< Receives the generated tiles
-        glm::ivec2 worldTexSizeCh;
+        ivec2 worldTexSizeCh;
         const re::Buffer& bodiesBuf; ///< Receives the generated bodies
         const re::Buffer& branchBuf;
         const re::Buffer& branchAllocRegBuf;
@@ -45,13 +45,13 @@ public:
      * @brief Plans generation a chunk - tiles and vegetation
      * @return True if it could be planned
      */
-    [[nodiscard]] bool planGeneration(glm::ivec2 posCh);
+    [[nodiscard]] bool planGeneration(ivec2 posCh);
 
     /**
      * @brief Generates planned chunks
      * @return Number of chunk generated
      */
-    int generate(const ActionCmdBuf& acb);
+    i32 generate(const ActionCmdBuf& acb);
 
 private:
     void generateBasicTerrain(const re::CommandBuffer& cb);
@@ -68,7 +68,7 @@ private:
 
     glsl::GenerationPC m_genPC{};
     static_assert(sizeof(glsl::GenerationPC) <= 128, "PC min size guarantee");
-    int m_chunksPlanned = 0; ///< Number of chunks planned to generate this step
+    i32 m_chunksPlanned = 0; ///< Number of chunks planned to generate this step
 
     re::StepDoubleBuffered<re::CommandBuffer> m_cb{
         re::CommandBuffer{

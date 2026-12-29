@@ -17,23 +17,23 @@ import :simulation.vegetation.BranchSerialized;
 
 export namespace rw {
 
-template<std::uint32_t k_stageSlotCount, std::uint32_t k_branchStageCount>
+template<u32 k_stageSlotCount, u32 k_branchStageCount>
 struct StageBuf {
-    std::array<std::array<std::uint8_t, k_chunkByteSize>, k_stageSlotCount> tiles;
-    std::array<std::uint8_t, k_branchStageCount * sizeof(BranchSerialized)> branches;
+    std::array<std::array<u8, k_chunkByteSize>, k_stageSlotCount> tiles;
+    std::array<u8, k_branchStageCount * sizeof(BranchSerialized)> branches;
     glsl::BranchAllocReqUB branchAllocReq{};
 };
 
 struct TransferSlot {
-    glm::ivec2 targetCh{};
-    int branchCount{};
-    int branchByteOffset{};
+    ivec2 targetCh{};
+    i32 branchCount{};
+    i32 branchByteOffset{};
 };
 
 /**
- * @brief Is used within ChunkTransferMgr to manage double buffered transfers
+ * @brief Is used within ChunkTransferMgr to manage f64 buffered transfers
  */
-template<std::uint32_t k_stageSlotCount, std::uint32_t k_branchStageCount>
+template<u32 k_stageSlotCount, u32 k_branchStageCount>
 class ChunkTransferStage {
 public:
     using StgBuf = StageBuf<k_stageSlotCount, k_branchStageCount>;
@@ -43,7 +43,7 @@ public:
         m_buf->branchAllocReq.deallocSlotsBegin = k_stageSlotCount;
     }
 
-    void setTarget(glm::ivec2 worldTexCh) {
+    void setTarget(ivec2 worldTexCh) {
         m_buf->branchAllocReq.worldTexCh = worldTexCh;
     }
 
@@ -63,33 +63,33 @@ public:
                m_buf->branchAllocReq.deallocSlotsBegin != k_stageSlotCount;
     }
 
-    int numberOfUploads() const { return m_upSlotsEnd; }
-    int numberOfDownloads() const {
+    i32 numberOfUploads() const { return m_upSlotsEnd; }
+    i32 numberOfDownloads() const {
         return k_stageSlotCount - m_downSlotsBegin;
     }
-    int numberOfBranchUploads() const { return m_branchUpSlotsEnd; }
-    int numberOfBranchDownloads() const {
+    i32 numberOfBranchUploads() const { return m_branchUpSlotsEnd; }
+    i32 numberOfBranchDownloads() const {
         return m_branchCopyRegions.size() - m_branchDownSlotsBegin;
     }
 
-    void forEachBranchAllocation(std::invocable<glm::ivec2> auto func) const {
+    void forEachBranchAllocation(std::invocable<ivec2> auto func) const {
         const auto& req = m_buf->branchAllocReq;
-        for (int i = 0; i < req.allocSlotsEnd; ++i) { func(req.targetCh[i]); }
+        for (i32 i = 0; i < req.allocSlotsEnd; ++i) { func(req.targetCh[i]); }
     }
 
-    void forEachUpload(std::invocable<int> auto func) const {
-        for (int i = 0; i < m_upSlotsEnd; ++i) { func(i); }
+    void forEachUpload(std::invocable<i32> auto func) const {
+        for (i32 i = 0; i < m_upSlotsEnd; ++i) { func(i); }
     }
 
-    void forEachDownload(std::invocable<int> auto func) const {
-        for (int i = m_downSlotsBegin; i < k_stageSlotCount; ++i) { func(i); }
+    void forEachDownload(std::invocable<i32> auto func) const {
+        for (i32 i = m_downSlotsBegin; i < k_stageSlotCount; ++i) { func(i); }
     }
 
-    TransferSlot slot(int i) const { return m_slots[i]; }
+    TransferSlot slot(i32 i) const { return m_slots[i]; }
 
-    const std::uint8_t* tiles(int i) const { return m_buf->tiles[i].data(); }
+    const u8* tiles(i32 i) const { return m_buf->tiles[i].data(); }
 
-    std::span<const std::uint8_t> branchesSerializedSpan(TransferSlot slt) const {
+    std::span<const u8> branchesSerializedSpan(TransferSlot slt) const {
         return std::span{
             m_buf->branches.begin() + slt.branchByteOffset,
             m_buf->branches.begin() + slt.branchByteOffset +
@@ -97,7 +97,7 @@ public:
         };
     }
 
-    [[nodiscard]] bool insertBranchAllocation(glm::ivec2 posCh, int branchCount) {
+    [[nodiscard]] bool insertBranchAllocation(ivec2 posCh, i32 branchCount) {
         assert(branchCount > 0);
         if (!hasFreeRequestSpace()) {
             return false;
@@ -111,8 +111,8 @@ public:
     }
 
     [[nodiscard]] bool insertUpload(
-        glm::ivec2 posCh, glm::ivec2 posAt, BranchRange range,
-        const std::uint8_t* tiles, std::span<const std::uint8_t> branchesSerialized
+        ivec2 posCh, ivec2 posAt, BranchRange range, const u8* tiles,
+        std::span<const u8> branchesSerialized
     ) {
         if (!hasFreeTransferSpace(range.count)) {
             return false;
@@ -202,18 +202,15 @@ public:
     }
 
     vk::ArrayProxyNoTemporaries<const vk::BufferImageCopy2> tileUploadRegions() const {
-        return {static_cast<std::uint32_t>(numberOfUploads()), m_tileCopyRegions.data()};
+        return {static_cast<u32>(numberOfUploads()), m_tileCopyRegions.data()};
     }
 
     vk::ArrayProxyNoTemporaries<const vk::BufferCopy2> branchUploadRegions() const {
-        return {
-            static_cast<std::uint32_t>(numberOfBranchUploads()),
-            m_branchCopyRegions.data()
-        };
+        return {static_cast<u32>(numberOfBranchUploads()), m_branchCopyRegions.data()};
     }
 
     [[nodiscard]] bool insertDownloadAndBranchDeallocation(
-        glm::ivec2 posCh, glm::ivec2 posAt, BranchRange range
+        ivec2 posCh, ivec2 posAt, BranchRange range
     ) {
         if (!hasFreeTransferSpace(range.count) ||
             (range.count > 0 && !hasFreeRequestSpace())) {
@@ -305,14 +302,14 @@ public:
 
     vk::ArrayProxyNoTemporaries<const vk::BufferImageCopy2> tileDownloadRegions() const {
         return {
-            static_cast<std::uint32_t>(numberOfDownloads()),
+            static_cast<u32>(numberOfDownloads()),
             m_tileCopyRegions.data() + m_downSlotsBegin
         };
     }
 
     vk::ArrayProxyNoTemporaries<const vk::BufferCopy2> branchDownloadRegions() const {
         return {
-            static_cast<std::uint32_t>(numberOfBranchDownloads()),
+            static_cast<u32>(numberOfBranchDownloads()),
             m_branchCopyRegions.data() + m_branchDownSlotsBegin
         };
     }
@@ -320,7 +317,7 @@ public:
     const re::Buffer& buffer() const { return m_buf; }
 
 private:
-    bool hasFreeTransferSpace(int branchCount) const {
+    bool hasFreeTransferSpace(i32 branchCount) const {
         bool slotsAvailable = m_upSlotsEnd < m_downSlotsBegin;
         bool branchBytesAvailable =
             m_branchUpBytesEnd + (branchCount * sizeof(BranchSerialized)) <=
@@ -358,12 +355,12 @@ private:
     std::array<vk::BufferCopy2, k_stageSlotCount * BranchSerialized::memberCount()>
         m_branchCopyRegions;
 
-    int m_upSlotsEnd           = 0;
-    int m_downSlotsBegin       = k_stageSlotCount;
-    int m_branchUpSlotsEnd     = 0;
-    int m_branchDownSlotsBegin = m_branchCopyRegions.size();
-    int m_branchUpBytesEnd     = 0;
-    int m_branchDownBytesBegin = sizeof(StgBuf::branches);
+    i32 m_upSlotsEnd           = 0;
+    i32 m_downSlotsBegin       = k_stageSlotCount;
+    i32 m_branchUpSlotsEnd     = 0;
+    i32 m_branchDownSlotsBegin = m_branchCopyRegions.size();
+    i32 m_branchUpBytesEnd     = 0;
+    i32 m_branchDownBytesBegin = sizeof(StgBuf::branches);
 };
 
 } // namespace rw

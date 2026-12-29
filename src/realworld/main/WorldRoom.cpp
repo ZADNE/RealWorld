@@ -14,10 +14,9 @@ import :utility.HotReloadIdentifier;
 
 namespace rw {
 
-constexpr unsigned int k_frameRateLimit =
-    (re::k_buildType == re::BuildType::Debug)
-        ? 30u
-        : re::Synchronizer::k_doNotLimitFramesPerSecond;
+constexpr u32 k_frameRateLimit = (re::k_buildType == re::BuildType::Debug)
+                                     ? 30u
+                                     : re::Synchronizer::k_doNotLimitFramesPerSecond;
 
 constexpr vk::AttachmentDescription2 k_attachmentDescription{
     {},
@@ -39,7 +38,7 @@ constexpr re::RenderPassCreateInfo k_renderPassCreateInfo{
 };
 
 /// 1 game day takes 24 minutes of real time
-constexpr float k_timedaySpeed = 1.0f / (24.0f * k_physicsStepsPerMinute);
+constexpr f32 k_timedaySpeed = 1.0f / (24.0f * k_physicsStepsPerMinute);
 
 WorldRoom::WorldRoom(const GameSettings& gameSettings)
     : Room(
@@ -75,7 +74,7 @@ void WorldRoom::sessionStart(const re::RoomTransitionArguments& args) {
 
     m_worldView.setPosition(m_player.centerPx());
     m_worldView.setCursorAbs(engine().cursorAbs());
-    glm::vec2 viewPos = m_player.centerPx() * 0.75f + m_worldView.cursorRel() * 0.25f;
+    vec2 viewPos = m_player.centerPx() * 0.75f + m_worldView.cursorRel() * 0.25f;
     m_worldView.setPosition(glm::floor(viewPos));
 }
 
@@ -127,7 +126,7 @@ void WorldRoom::step() {
     updateInventoryAndUI();
 }
 
-void WorldRoom::render(const re::CommandBuffer& cb, double interpolationFactor) {
+void WorldRoom::render(const re::CommandBuffer& cb, f64 interpolationFactor) {
     auto dbg = cb.createDebugRegion("render", {0.0, 0.0, 1.0, 1.0});
     engine().mainRenderPassBegin({});
 
@@ -155,14 +154,14 @@ void WorldRoom::render(const re::CommandBuffer& cb, double interpolationFactor) 
     engine().mainRenderPassEnd();
 }
 
-void WorldRoom::windowResizedCallback(glm::ivec2 oldSize, glm::ivec2 newSize) {
+void WorldRoom::windowResizedCallback(ivec2 oldSize, ivec2 newSize) {
     m_worldView.resizeView(newSize);
     m_worldDrawer.resizeView(newSize);
     m_invUI.windowResized(newSize);
     m_windowViewMat = calculateWindowViewMat(newSize);
 }
 
-void WorldRoom::pipelineReloadedCallback(vk::Pipeline pipeline, int identifier) {
+void WorldRoom::pipelineReloadedCallback(vk::Pipeline pipeline, i32 identifier) {
     switch (static_cast<HotReloadIdentifier>(identifier)) {
     case HotReloadIdentifier::WorldGeneration:
         // This will jump to main menu and then right back
@@ -210,7 +209,7 @@ void WorldRoom::analyzeWorldForDrawing() {
     auto dbg = m_acb->createDebugRegion("analysisForDrawing");
 
     // Analyze the world texture
-    m_timeD += k_timedaySpeed * static_cast<float>(!m_stopDaytime);
+    m_timeD += k_timedaySpeed * static_cast<f32>(!m_stopDaytime);
     m_worldDrawer.beginStep(*m_acb, m_timeD);
 
     // Add external lights (these below are mostly for debug)
@@ -255,8 +254,8 @@ void WorldRoom::updateInventoryAndUI() {
             m_invUI.selectSlot(ToPrevious, 0);
         }
 
-        int slot0 = static_cast<int>(InvSlot0);
-        for (int i = 0; i < m_playerInv.dims().x; ++i) {
+        i32 slot0 = static_cast<i32>(InvSlot0);
+        for (i32 i = 0; i < m_playerInv.dims().x; ++i) {
             if (keybindPressed(static_cast<KeyBinding>(slot0 + i))) {
                 m_invUI.selectSlot(AbsolutePos, i);
             }
@@ -309,7 +308,7 @@ bool WorldRoom::adoptWorld(const WorldSave& save) {
 
     m_worldDrawer.setTarget(
         worldTex, chToTi(m_gameSettings.worldTexSize()),
-        static_cast<float>(save.metadata.seed)
+        static_cast<f32>(save.metadata.seed)
     );
     return true;
 }
@@ -329,23 +328,23 @@ void WorldRoom::gatherWorld(WorldSave& save) {
     save.metadata.timeD = m_timeD;
 }
 
-glm::mat4 WorldRoom::calculateWindowViewMat(glm::vec2 windowDims) const {
+glm::mat4 WorldRoom::calculateWindowViewMat(vec2 windowDims) const {
     return glm::ortho(0.0f, windowDims.x, 0.0f, windowDims.y);
 }
 
-void WorldRoom::addDebugLightToWorld(glm::vec2 basePosPx, const DebugLight& light) {
-    glm::vec2 posPx{};
-    constexpr static float k_lightMaxCellPx = tiToPx(glsl::k_lightMaxCellTi);
-    constexpr static float k_rotSpeed = 750.0f;
+void WorldRoom::addDebugLightToWorld(vec2 basePosPx, const DebugLight& light) {
+    vec2 posPx{};
+    constexpr static f32 k_lightMaxCellPx = tiToPx(glsl::k_lightMaxCellTi);
+    constexpr static f32 k_rotSpeed       = 750.0f;
     switch (light.relPos) {
     case DebugRelLightPos::Exact: posPx = basePosPx; break;
     case DebugRelLightPos::CellCircling:
-        posPx = glm::floorMultiple(basePosPx, glm::vec2{k_lightMaxCellPx}) +
-                glm::vec2{glm::sin(m_timeD * k_rotSpeed), glm::cos(m_timeD * k_rotSpeed)} *
+        posPx = glm::floorMultiple(basePosPx, vec2{k_lightMaxCellPx}) +
+                vec2{glm::sin(m_timeD * k_rotSpeed), glm::cos(m_timeD * k_rotSpeed)} *
                     k_lightMaxCellPx;
         break;
     case DebugRelLightPos::CellOffset:
-        posPx = glm::floorMultiple(basePosPx, glm::vec2{k_lightMaxCellPx}) +
+        posPx = glm::floorMultiple(basePosPx, vec2{k_lightMaxCellPx}) +
                 light.offsetPx;
         break;
     default: break;

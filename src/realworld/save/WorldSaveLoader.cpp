@@ -26,21 +26,21 @@ void readBinary(std::ifstream& file, T& x) {
 
 const std::string k_worldInfoFilename = "world_info.json";
 
-float calcHorizonPx(float xPx, float seed) {
-    glm::vec2 climate = glsl::calcBiomeClimate(xPx, seed);
+f32 calcHorizonPx(f32 xPx, f32 seed) {
+    vec2 climate      = glsl::calcBiomeClimate(xPx, seed);
     glsl::Biome biome = glsl::calcBiomeStructure(climate);
     return glsl::calcHorizon(xPx, biome, seed).x;
 }
 
-glm::vec2 calcPlayerStartPosPx(int seed) {
-    float yPx = std::numeric_limits<float>::min();
-    for (float xPx : {0.0f, k_playerDimsPx.x * 0.5f, k_playerDimsPx.x}) {
-        yPx = std::max(yPx, calcHorizonPx(xPx, static_cast<float>(seed)));
+vec2 calcPlayerStartPosPx(i32 seed) {
+    f32 yPx = std::numeric_limits<f32>::min();
+    for (f32 xPx : {0.0f, k_playerDimsPx.x * 0.5f, k_playerDimsPx.x}) {
+        yPx = std::max(yPx, calcHorizonPx(xPx, static_cast<f32>(seed)));
     }
-    return glm::vec2{0.0f, yPx};
+    return vec2{0.0f, yPx};
 }
 
-WorldSave WorldSaveLoader::createWorld(std::string worldName, int seed) {
+WorldSave WorldSaveLoader::createWorld(std::string worldName, i32 seed) {
     WorldSave save;
     // World info
     save.metadata.seed      = seed;
@@ -51,7 +51,7 @@ WorldSave WorldSaveLoader::createWorld(std::string worldName, int seed) {
     save.player.pos = calcPlayerStartPosPx(seed);
     save.inventory.resize(k_defaultPlayerInventorySize);
 
-    int slot               = 0;
+    i32 slot               = 0;
     save.inventory(slot++) = Item{ItemID::PCreativePickaxe, 1};
     save.inventory(slot++) = Item{ItemID::HCreativeHammer, 1};
     save.inventory(slot++) = Item{ItemID::BStone, maxStack(ItemID::BStone)};
@@ -113,8 +113,8 @@ void WorldSaveLoader::loadMetadata(MetadataSave& metadata, const std::string& pa
     nlohmann::json j;
     i >> j;
     metadata.worldName = j["world"]["name"].get<std::string>();
-    metadata.seed      = j["world"]["seed"].get<int>();
-    metadata.timeD     = j["world"]["timeD"].get<float>();
+    metadata.seed      = j["world"]["seed"].get<i32>();
+    metadata.timeD     = j["world"]["timeD"].get<f32>();
 }
 
 void WorldSaveLoader::loadPlayer(PlayerSave& player, const std::string& path) {
@@ -140,25 +140,24 @@ void WorldSaveLoader::loadInventory(InventoryData& inventory, const std::string&
         re::error(path + "player_inventory.rin");
         throw std::exception{};
     }
-    glm::ivec2 newSize;
+    ivec2 newSize;
 
     stream.seekg(0, std::ios::end);
     auto fileSize = stream.tellg();
     stream.seekg(0, std::ios::beg);
 
-    if ((std::size_t)fileSize < sizeof(newSize))
+    if ((usize)fileSize < sizeof(newSize))
         throw std::exception{};
     readBinary(stream, newSize);
 
-    if ((std::size_t)fileSize <
-        ((std::size_t)newSize.x * (std::size_t)newSize.y * sizeof(Item) +
-         sizeof(newSize)))
+    if ((usize)fileSize <
+        ((usize)newSize.x * (usize)newSize.y * sizeof(Item) + sizeof(newSize)))
         throw std::exception{};
 
     // All checks passed, loading inventory
     inventory.resize(newSize);
 
-    for (int i = 0; i < inventory.slotCount(); ++i) {
+    for (i32 i = 0; i < inventory.slotCount(); ++i) {
         readBinary(stream, inventory(i));
     }
 }
@@ -200,7 +199,7 @@ void WorldSaveLoader::saveInventory(
 
     writeBinary(stream, inventory.dims());
 
-    for (int i = 0; i < inventory.slotCount(); ++i) {
+    for (i32 i = 0; i < inventory.slotCount(); ++i) {
         writeBinary(stream, inventory(i));
     }
 }

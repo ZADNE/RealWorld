@@ -29,14 +29,14 @@ public:
     /**
      * @brief   Adds simulated branches to the world texture
      */
-    void rasterizeVegetation(const ActionCmdBuf& acb, float timeSec);
+    void rasterizeVegetation(const ActionCmdBuf& acb, f32 timeSec);
 
     struct VegStorage {
         const re::Buffer& branchBuf;
         const re::Buffer& branchAllocRegBuf;
     };
 
-    VegStorage adoptSave(const re::Texture& worldTex, glm::ivec2 worldTexSizeCh);
+    VegStorage adoptSave(const re::Texture& worldTex, ivec2 worldTexSizeCh);
 
 private:
     glsl::VegDynamicsPC m_vegDynamicsPC{};
@@ -78,7 +78,7 @@ private:
     }};
     re::Buffer m_branchBuf;
     re::Buffer m_branchAllocRegBuf;
-    glm::uvec2 m_worldTexSizeTi{};
+    uvec2 m_worldTexSizeTi{};
 
     void beginWorldTextureRenderPass(const re::CommandBuffer& cb) const;
 };

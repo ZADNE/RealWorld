@@ -5,10 +5,10 @@
 module;
 #include <cstddef>
 
+#include <realworld/simulation/vegetation/shaders/BranchAllocRegSB.glsl.gen.hpp>
 #include <realworld/simulation/vegetation/shaders/BranchSB.glsl.gen.hpp>
 #include <realworld/simulation/vegetation/shaders/VegDynamicsPC.glsl.gen.hpp>
 #include <realworld/simulation/vegetation/shaders/branchRasterizationPll.glsl.gen.hpp>
-#include <realworld/simulation/vegetation/shaders/BranchAllocRegSB.glsl.gen.hpp>
 
 module realworld:simulation.vegetation.VegSimulator_impl;
 import realworld.constants;
@@ -106,7 +106,7 @@ void VegSimulator::unrasterizeVegetation(const ActionCmdBuf& acb) {
     );
 }
 
-void VegSimulator::rasterizeVegetation(const ActionCmdBuf& acb, float timeSec) {
+void VegSimulator::rasterizeVegetation(const ActionCmdBuf& acb, f32 timeSec) {
     auto dbg = acb->createDebugRegion("rasterization");
     acb.action(
         [&](const re::CommandBuffer& cb) {
@@ -147,13 +147,13 @@ void VegSimulator::rasterizeVegetation(const ActionCmdBuf& acb, float timeSec) {
 }
 
 VegSimulator::VegStorage VegSimulator::adoptSave(
-    const re::Texture& worldTex, glm::ivec2 worldTexSizeCh
+    const re::Texture& worldTex, ivec2 worldTexSizeCh
 ) {
     // Prepare push constants
     m_worldTexSizeTi               = chToTi(worldTexSizeCh);
     m_vegDynamicsPC.worldTexSizeTi = m_worldTexSizeTi;
     m_vegDynamicsPC.worldTexMaskTi = m_worldTexSizeTi - 1u;
-    glm::vec2 worldTexSizeTi{m_worldTexSizeTi};
+    vec2 worldTexSizeTi{m_worldTexSizeTi};
     m_vegDynamicsPC.mvpMat =
         glm::ext::ortho(0.0f, worldTexSizeTi.x, 0.0f, worldTexSizeTi.y);
 
@@ -222,7 +222,7 @@ void VegSimulator::beginWorldTextureRenderPass(const re::CommandBuffer& cb) cons
         vk::PipelineBindPoint::eGraphics, *m_pipelineLayout, 0u,
         *m_descriptorSet, {}
     );
-    glm::vec2 viewport{m_worldTexSizeTi};
+    vec2 viewport{m_worldTexSizeTi};
     cb->setViewport(0u, vk::Viewport{0.0f, 0.0, viewport.x, viewport.y, 0.0f, 1.0f});
     cb->setScissor(0u, vk::Rect2D{{0, 0}, {m_worldTexSizeTi.x, m_worldTexSizeTi.y}});
     cb->pushConstants<glsl::VegDynamicsPC>(

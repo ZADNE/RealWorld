@@ -14,21 +14,20 @@ export namespace rw {
 class MinimapDrawer {
 public:
     MinimapDrawer(
-        re::RenderPassSubpass renderPassSubpass, glm::vec2 viewSizePx,
-        glm::vec2 viewSizeTi
+        re::RenderPassSubpass renderPassSubpass, vec2 viewSizePx, vec2 viewSizeTi
     );
 
-    void setTarget(glm::vec2 worldTexSize);
+    void setTarget(vec2 worldTexSize);
 
-    void resizeView(glm::vec2 viewSizePx, glm::vec2 viewSizeTi);
+    void resizeView(vec2 viewSizePx, vec2 viewSizeTi);
 
-    void drawMinimapLines(const re::CommandBuffer& cb, glm::vec2 botLeftPx);
+    void drawMinimapLines(const re::CommandBuffer& cb, vec2 botLeftPx);
 
 private:
     glm::mat4 m_viewMat{};
-    glm::vec2 m_viewSizePx{};
-    glm::vec2 m_viewSizeTi{};
-    glm::vec2 m_worldTexCh{};
+    vec2 m_viewSizePx{};
+    vec2 m_viewSizeTi{};
+    vec2 m_worldTexCh{};
     re::GeometryBatch m_geometryBatch;
     MinimapLayout m_layout{};
 };

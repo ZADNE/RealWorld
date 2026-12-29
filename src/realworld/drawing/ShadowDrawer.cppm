@@ -22,35 +22,34 @@ export namespace rw {
 class ShadowDrawer {
 public:
     ShadowDrawer(
-        re::RenderPassSubpass renderPassSubpass, glm::vec2 viewSizePx,
-        glm::ivec2 viewSizeTi, glm::uint maxNumberOfExternalLights,
-        glsl::WorldDrawingPC& pc
+        re::RenderPassSubpass renderPassSubpass, vec2 viewSizePx,
+        ivec2 viewSizeTi, u32 maxNumberOfExternalLights, glsl::WorldDrawingPC& pc
     );
 
-    void setTarget(const re::Texture& worldTexture, glm::ivec2 worldTexSize);
+    void setTarget(const re::Texture& worldTexture, ivec2 worldTexSize);
 
-    void resizeView(glm::vec2 viewSizePx, glm::ivec2 viewSizeTi);
+    void resizeView(vec2 viewSizePx, ivec2 viewSizeTi);
 
     /**
      * @brief Analyzes the world texture
      */
-    void analyze(const re::CommandBuffer& cb, glm::ivec2 botLeftTi, float timeD);
+    void analyze(const re::CommandBuffer& cb, ivec2 botLeftTi, f32 timeD);
 
     /**
      * @brief Adds an external light
      * @note External lights have to be added between analyze() and calculate()
      */
-    void addExternalLight(glm::ivec2 posPx, glm::vec3 light);
+    void addExternalLight(ivec2 posPx, vec3 light);
 
     /**
      * @brief Calculates the shadows
      */
-    void calculate(const re::CommandBuffer& cb, glm::ivec2 botLeftPx);
+    void calculate(const re::CommandBuffer& cb, ivec2 botLeftPx);
 
     /**
      * @brief Renders calculated shadow to the framebuffer
      */
-    void draw(const re::CommandBuffer& cb, glm::vec2 botLeftPx);
+    void draw(const re::CommandBuffer& cb, vec2 botLeftPx);
 
 private:
     re::TextureShaped m_blockLightAtlasTex =
@@ -74,7 +73,7 @@ private:
 
     struct ViewSizeDependent {
         ViewSizeDependent(
-            glm::vec2 viewSizePx, glm::ivec2 viewSizeTi,
+            vec2 viewSizePx, ivec2 viewSizeTi,
             const re::PipelineLayout& analysisPll,
             const re::PipelineLayout& lightSweepPll,
             const re::PipelineLayout& shadowDrawingPll,
@@ -82,9 +81,9 @@ private:
             const re::Texture& wallLightAtlasTex, const re::Buffer& lightsBuf
         );
 
-        glm::vec2 viewSizePx;
-        glm::uvec3 analysisGroupCount;
-        glm::uvec3 lightSweepGroupCount;
+        vec2 viewSizePx;
+        uvec3 analysisGroupCount;
+        uvec3 lightSweepGroupCount;
         /**
          * @brief   Is the input texture for light sweep
          * @details It has two float16 channels in a texel and there are two
@@ -112,7 +111,7 @@ private:
         re::DescriptorSet calcInputsDS;
         re::DescriptorSet calculationDS;
         re::DescriptorSet shadowDrawingDS;
-        glm::vec2 shadowAreaPxInv; ///< 1 over the area where shadows are calculated
+        vec2 shadowAreaPxInv; ///< 1 over the area where shadows are calculated
     };
 
     ViewSizeDependent m_;

@@ -9,13 +9,13 @@ export namespace rw {
 
 struct MetadataSave {
     std::string path; // Includes ending slash
-    int seed{};
+    i32 seed{};
     std::string worldName;
-    float timeD{};
+    f32 timeD{};
 };
 
 struct PlayerSave {
-    glm::ivec2 pos{};
+    ivec2 pos{};
 };
 
 struct WorldSave {

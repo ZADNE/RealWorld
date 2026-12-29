@@ -16,11 +16,11 @@ ItemIDSection section(ItemID id) {
     );
 }
 
-std::uint16_t offsetInSection(ItemID id) { // Offset within section
+u16 offsetInSection(ItemID id) { // Offset within section
     return std::to_underlying(id) & ~std::to_underlying(ItemIDSection::Mask);
 }
 
-int maxStack(ItemID id) {
+i32 maxStack(ItemID id) {
     switch (section(id)) {
     case ItemIDSection::Mixed:    return 0;
     case ItemIDSection::Blocks:   return 100'000;
@@ -45,12 +45,12 @@ re::ResourceID textureID(ItemID id) {
     }
 }
 
-float spriteIndex(ItemID id) {
+f32 spriteIndex(ItemID id) {
     auto offset = offsetInSection(id);
     switch (section(id)) {
     case ItemIDSection::Mixed: return offset;
     case ItemIDSection::Blocks:
-        return static_cast<float>(
+        return static_cast<f32>(
             offset >= std::to_underlying(Block::FirstNonsolid)
                 ? offset & k_nonSolidsMask
                 : offset
@@ -62,11 +62,11 @@ float spriteIndex(ItemID id) {
     }
 }
 
-float subimageIndex(ItemID id) {
+f32 subimageIndex(ItemID id) {
     return 0.0f;
 }
 
-float drawScale(ItemID id) {
+f32 drawScale(ItemID id) {
     switch (section(id)) {
     case ItemIDSection::Mixed:    return 1.0f;
     case ItemIDSection::Blocks:   return 4.0f;

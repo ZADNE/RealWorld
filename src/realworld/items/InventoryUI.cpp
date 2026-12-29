@@ -10,7 +10,7 @@ import :items.ItemUser;
 
 namespace rw {
 
-InventoryUI::InventoryUI(glm::vec2 windowSize) {
+InventoryUI::InventoryUI(vec2 windowSize) {
     windowResized(windowSize);
 }
 
@@ -21,14 +21,14 @@ InventoryUI::~InventoryUI() {
     });
 }
 
-void InventoryUI::windowResized(glm::vec2 newWindowSize) {
+void InventoryUI::windowResized(vec2 newWindowSize) {
     m_windowSize = newWindowSize;
     reload();
 }
 
 void InventoryUI::connectToInventory(Inventory* inventory, Connection connection) {
     bool changed = false;
-    auto& inv    = m_inv[(std::size_t)connection];
+    auto& inv    = m_inv[(usize)connection];
     if (inv) { // Disconnect from the current inventory
         inv->connectToUI(nullptr, connection);
         changed = true;
@@ -53,24 +53,23 @@ void InventoryUI::reload() {
     if (!m_inv[Primary])
         return;
 
-    glm::vec2 invSizePx = glm::vec2(invSize(Primary)) * slotDims() +
-                          (glm::vec2(invSize(Primary)) - 1.0f) * k_slotPadding;
+    vec2 invSizePx = vec2(invSize(Primary)) * slotDims() +
+                     (vec2(invSize(Primary)) - 1.0f) * k_slotPadding;
 
-    m_invBotLeftPx =
-        glm::vec2((m_windowSize.x - invSizePx.x) * 0.5f, k_slotPadding.y);
+    m_invBotLeftPx = vec2((m_windowSize.x - invSizePx.x) * 0.5f, k_slotPadding.y);
 
     // Reload sprites
     m_invItemSprites[Primary].resize(invSlotCount(Primary));
-    forEachSlotByIndex(Primary, [&](int i) {
+    forEachSlotByIndex(Primary, [&](i32 i) {
         m_invItemSprites[Primary][i] = ItemSprite{(*m_inv[Primary])(i)};
     });
 }
 
-void InventoryUI::swapUnderCursor(glm::vec2 cursorPx) {
+void InventoryUI::swapUnderCursor(vec2 cursorPx) {
     auto slot = cursorToSlot(cursorPx);
     if (slot) {
-        int x            = slot->x;
-        int y            = slot->y;
+        i32 x            = slot->x;
+        i32 y            = slot->y;
         Item& itemInSlot = (*m_inv[Primary])[x][y];
         if (itemInSlot.id == m_heldItem.id) {
             // Same items, drop item under corsor to slot
@@ -85,10 +84,10 @@ void InventoryUI::swapUnderCursor(glm::vec2 cursorPx) {
     }
 }
 
-void InventoryUI::movePortion(glm::vec2 cursorPx, float portion) {
+void InventoryUI::movePortion(vec2 cursorPx, f32 portion) {
     auto slot = cursorToSlot(cursorPx);
     if (slot) {
-        int i = m_inv[Primary]->toIndex(slot->x, slot->y);
+        i32 i = m_inv[Primary]->toIndex(slot->x, slot->y);
         if (!m_heldItem.isEmpty()) { // Dropping portion
             (*m_inv[Primary])(i).merge(m_heldItem, portion);
             (*m_inv[Primary])(i).insert(m_heldItem, portion);
@@ -100,7 +99,7 @@ void InventoryUI::movePortion(glm::vec2 cursorPx, float portion) {
     }
 }
 
-void InventoryUI::selectSlot(SlotSelectionManner selectionManner, int number) {
+void InventoryUI::selectSlot(SlotSelectionManner selectionManner, i32 number) {
     if (m_open) {
         return;
     }
@@ -135,25 +134,25 @@ void InventoryUI::selectSlot(SlotSelectionManner selectionManner, int number) {
 void InventoryUI::step() {
     // Increment subimage of all sprites
     forEachConnectedInventory([&](Connection con) {
-        forEachSlotByIndex(con, [&](int i) {
+        forEachSlotByIndex(con, [&](i32 i) {
             m_invItemSprites[con][i].sprite().step();
         });
     });
     m_heldSprite.sprite().step();
 }
 
-void InventoryUI::draw(re::SpriteBatch& spriteBatch, glm::vec2 cursorPx) {
+void InventoryUI::draw(re::SpriteBatch& spriteBatch, vec2 cursorPx) {
     if (!m_inv[Primary]) {
         return;
     }
 
-    const glm::vec2 slotOffsetPx = slotDims() + k_slotPadding;
-    glm::vec2 slot0Px            = m_invBotLeftPx + slotPivot();
+    const vec2 slotOffsetPx = slotDims() + k_slotPadding;
+    vec2 slot0Px            = m_invBotLeftPx + slotPivot();
 
     if (m_open) {                                          // OPEN INVENTORY
-        int i = 0;
-        forEachSlotByPosition(Primary, [&](int x, int y) { // All inv. slots
-            glm::vec2 pos = slot0Px + slotOffsetPx * glm::vec2{x, y};
+        i32 i = 0;
+        forEachSlotByPosition(Primary, [&](i32 x, i32 y) { // All inv. slots
+            vec2 pos = slot0Px + slotOffsetPx * vec2{x, y};
             drawSlot(spriteBatch, pos, i);
             i++;
         });
@@ -162,38 +161,37 @@ void InventoryUI::draw(re::SpriteBatch& spriteBatch, glm::vec2 cursorPx) {
             drawItemCount(spriteBatch, cursorPx, m_heldItem.count);
         }
     } else {                                           // CLOSED INVENTORY
-        for (int x = 0; x < invSize(Primary).x; x++) { // Hotbar
-            glm::vec2 pos = slot0Px + slotOffsetPx * glm::vec2{x, 0.0f};
+        for (i32 x = 0; x < invSize(Primary).x; x++) { // Hotbar
+            vec2 pos = slot0Px + slotOffsetPx * vec2{x, 0.0f};
             drawSlot(spriteBatch, pos, x);
         };
         spriteBatch.addSubimage( // The selected slot indicator
             m_slotTex,
-            glm::vec2(
-                slot0Px.x + slotOffsetPx.x * static_cast<float>(m_selSlot),
+            vec2(
+                slot0Px.x + slotOffsetPx.x * static_cast<f32>(m_selSlot),
                 slot0Px.y
             ),
-            glm::vec2(1.0f, 0.0f)
+            vec2(1.0f, 0.0f)
         );
     }
 }
-glm::ivec2 InventoryUI::invSize(Connection con) const {
+ivec2 InventoryUI::invSize(Connection con) const {
     return m_inv[con]->dims();
 }
 
-int InventoryUI::invSlotCount(Connection con) const {
+i32 InventoryUI::invSlotCount(Connection con) const {
     return m_inv[con]->slotCount();
 }
 
-std::optional<glm::ivec2> InventoryUI::cursorToSlot(glm::vec2 cursorPx) const {
+std::optional<ivec2> InventoryUI::cursorToSlot(vec2 cursorPx) const {
     if (m_open && m_inv[Primary]) {
-        glm::vec2 posWithinInv = cursorPx - m_invBotLeftPx;
-        glm::vec2 slotPos      = posWithinInv / (slotDims() + k_slotPadding);
-        glm::bvec2 validSlot =
-            glm::greaterThanEqual(slotPos, glm::vec2(0.0f, 0.0f)) &&
-            glm::lessThan(slotPos, glm::vec2(invSize(Primary)));
+        vec2 posWithinInv = cursorPx - m_invBotLeftPx;
+        vec2 slotPos      = posWithinInv / (slotDims() + k_slotPadding);
+        bvec2 validSlot   = glm::greaterThanEqual(slotPos, vec2(0.0f, 0.0f)) &&
+                            glm::lessThan(slotPos, vec2(invSize(Primary)));
 
-        glm::vec2 slotPart    = slotDims() / (slotDims() + k_slotPadding);
-        glm::bvec2 notPadding = glm::lessThan(glm::fract(slotPos), slotPart);
+        vec2 slotPart    = slotDims() / (slotDims() + k_slotPadding);
+        bvec2 notPadding = glm::lessThan(glm::fract(slotPos), slotPart);
 
         if (glm::all(validSlot && notPadding)) {
             return slotPos;
@@ -203,9 +201,9 @@ std::optional<glm::ivec2> InventoryUI::cursorToSlot(glm::vec2 cursorPx) const {
 }
 
 void InventoryUI::drawSlot(
-    re::SpriteBatch& spriteBatch, glm::vec2 pivotPx, int slotIndex
+    re::SpriteBatch& spriteBatch, vec2 pivotPx, i32 slotIndex
 ) const {
-    spriteBatch.addSubimage(m_slotTex, pivotPx, glm::vec2(0.0f, 0.0f));
+    spriteBatch.addSubimage(m_slotTex, pivotPx, vec2(0.0f, 0.0f));
     const Item& item = (*m_inv[Primary])(slotIndex);
     if (!item.isEmpty()) {
         spriteBatch.addSprite(m_invItemSprites[Primary][slotIndex].sprite(), pivotPx);
@@ -214,7 +212,7 @@ void InventoryUI::drawSlot(
 }
 
 void InventoryUI::drawItemCount(
-    re::SpriteBatch& spriteBatch, glm::vec2 pivotPx, int itemCount
+    re::SpriteBatch& spriteBatch, vec2 pivotPx, i32 itemCount
 ) const {
     if (itemCount > 1) {
         // NOLINTBEGIN(*-magic-numbers): Numbers to fit the design of a slot
@@ -224,10 +222,8 @@ void InventoryUI::drawItemCount(
         } else {
             str = std::to_string(itemCount);
         }
-        std::u8string_view sv{
-            reinterpret_cast<const char8_t*>(str.c_str()), str.size()
-        };
-        pivotPx += glm::vec2{slotPivot().x - 3.0f, -slotPivot().y + 6.0f};
+        std::u8string_view sv{reinterpret_cast<const char8*>(str.c_str()), str.size()};
+        pivotPx += vec2{slotPivot().x - 3.0f, -slotPivot().y + 6.0f};
         m_countFont.add(spriteBatch, sv, pivotPx, re::HorAlign::Right);
         // NOLINTEND(*-magic-numbers)
     }

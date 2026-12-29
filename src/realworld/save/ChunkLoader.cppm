@@ -20,9 +20,7 @@ public:
      * @param posCh Position of the chunk, measured in chunks
      * @return The chunk if successfuly, empty optional otherwise
      */
-    static std::optional<Chunk> loadChunk(
-        const std::string& folderPath, glm::ivec2 posCh
-    );
+    static std::optional<Chunk> loadChunk(const std::string& folderPath, ivec2 posCh);
 
     /**
      * @brief Saves chunk to file in standard location.
@@ -30,12 +28,12 @@ public:
      * @throws std::runtime_error unable to encode bytes or save file
      */
     static void saveChunk(
-        const std::string& folderPath, glm::ivec2 posCh, const std::uint8_t* tiles,
-        std::span<const std::uint8_t> branchesSerialized
+        const std::string& folderPath, ivec2 posCh, const u8* tiles,
+        std::span<const u8> branchesSerialized
     );
 
 private:
-    static std::string chunkToChunkFilename(glm::ivec2 chunkPos);
+    static std::string chunkToChunkFilename(ivec2 chunkPos);
 };
 
 } // namespace rw

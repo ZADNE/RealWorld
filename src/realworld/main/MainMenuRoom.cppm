@@ -49,12 +49,12 @@ public:
     void sessionStart(const re::RoomTransitionArguments& args) override;
     void sessionEnd() override;
     void step() override;
-    void render(const re::CommandBuffer& cb, double interpolationFactor) override;
+    void render(const re::CommandBuffer& cb, f64 interpolationFactor) override;
 
     void keybindCallback(re::Key newKey);
 
 private:
-    glm::vec2 windowDims() const { return glm::vec2{engine().windowDims()}; }
+    vec2 windowDims() const { return vec2{engine().windowDims()}; }
 
     enum class Menu {
         Main,
@@ -70,7 +70,7 @@ private:
     std::vector<std::string> m_worlds; ///< Names of all worlds that can be loaded
     ImFont* m_arial = createFont<"arial">(28.0f); // NOLINT(*-magic-numbers)
     std::string m_newWorldName; ///< Name of the world that will be created
-    int m_newWorldSeed = 0;     ///< Seed of the world that will be created
+    i32 m_newWorldSeed = 0;     ///< Seed of the world that will be created
 
     bool m_fullscreen                           = engine().isWindowFullscreen();
     bool m_borderless                           = engine().isWindowBorderless();

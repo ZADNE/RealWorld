@@ -34,10 +34,10 @@ public:
     void sessionStart(const re::RoomTransitionArguments& args) override;
     void sessionEnd() override;
     void step() override;
-    void render(const re::CommandBuffer& cb, double interpolationFactor) override;
+    void render(const re::CommandBuffer& cb, f64 interpolationFactor) override;
 
-    void windowResizedCallback(glm::ivec2 oldSize, glm::ivec2 newSize) override;
-    void pipelineReloadedCallback(vk::Pipeline pipeline, int identifier) override;
+    void windowResizedCallback(ivec2 oldSize, ivec2 newSize) override;
+    void pipelineReloadedCallback(vk::Pipeline pipeline, i32 identifier) override;
 
 private:
     using enum KeyBinding;
@@ -46,7 +46,7 @@ private:
 
     void analyzeWorldForDrawing();
 
-    glm::vec2 newViewPos() const;
+    vec2 newViewPos() const;
 
     void updateInventoryAndUI();
 
@@ -70,7 +70,7 @@ private:
     bool saveWorld();
     void gatherWorld(WorldSave& save);
 
-    glm::mat4 calculateWindowViewMat(glm::vec2 windowDims) const;
+    glm::mat4 calculateWindowViewMat(vec2 windowDims) const;
 
     const GameSettings& m_gameSettings;
     ImFont* m_monospaceFont = ImGui::GetIO().Fonts->AddFontDefaultBitmap();
@@ -80,7 +80,7 @@ private:
         re::CommandBuffer{{.debugName = "rw::WorldRoom::step[1]"}}
     };
     ActionCmdBuf m_acb;
-    uint64_t m_stepN = 1;
+    u64 m_stepN = 1;
     re::Semaphore m_simulationFinishedSem{re::SemaphoreCreateInfo{
         .type      = {vk::SemaphoreType::eTimeline, m_stepN},
         .debugName = "rw::WorldRoom::simulationFinished"
@@ -108,30 +108,30 @@ private:
     WorldDrawer m_worldDrawer;
     Player m_player;
     InventoryUI m_invUI;
-    float m_timeD = 0.0f; ///< Time in days
+    f32 m_timeD = 0.0f; ///< Time in days
 
     // Developer-only states and functions
     void drawDeveloperGui();
 
-    enum class DebugRelLightPos : int {
+    enum class DebugRelLightPos : i32 {
         Exact,
         CellCircling,
         CellOffset
     };
     struct DebugLight {
-        glm::vec3 color{1.0f};
-        float intensity{1.5f};
+        vec3 color{1.0f};
+        f32 intensity{1.5f};
         DebugRelLightPos relPos = DebugRelLightPos::Exact;
-        glm::vec2 offsetPx{};
+        vec2 offsetPx{};
     };
-    void addDebugLightToWorld(glm::vec2 basePosPx, const DebugLight& light);
+    void addDebugLightToWorld(vec2 basePosPx, const DebugLight& light);
     void drawDebugLightGui(const char* name, DebugLight& light);
     DebugLight m_playerLight{};
     DebugLight m_cursorLight{};
     bool m_stopDaytime = false;
     bool m_minimap     = false;
     bool m_shadows     = true;
-    int m_newWorldSeed = 0;
+    i32 m_newWorldSeed = 0;
     std::random_device m_rndDevice{};
 };
 

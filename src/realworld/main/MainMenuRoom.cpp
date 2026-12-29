@@ -20,7 +20,7 @@ constexpr const char* k_debugWorldName = "DebugWorld";
 constexpr const char* k_keybindNotice =
     "Press a key to change the keybind.\nOr press Delete to cancel.";
 
-glm::vec2 keybindNoticeSize() {
+vec2 keybindNoticeSize() {
     return CalcTextSize(k_keybindNotice);
 }
 
@@ -73,7 +73,7 @@ void MainMenuRoom::sessionStart(const re::RoomTransitionArguments& args) {
     m_menu = Main;
     WorldSaveLoader::searchSavedWorlds(m_worlds);
     m_newWorldName = "";
-    m_newWorldSeed = static_cast<int>(std::time(nullptr)) &
+    m_newWorldSeed = static_cast<i32>(std::time(nullptr)) &
                      WorldSaveLoader::k_seedSafeMax;
     engine().setWindowTitle("RealWorld!");
 
@@ -107,7 +107,7 @@ void MainMenuRoom::step() {
     // GUI only room...
 }
 
-void MainMenuRoom::render(const re::CommandBuffer& cb, double interpolationFactor) {
+void MainMenuRoom::render(const re::CommandBuffer& cb, f64 interpolationFactor) {
     engine().mainRenderPassBegin();
 
     SetNextWindowSize(windowDims());
@@ -227,7 +227,7 @@ void MainMenuRoom::displaySettingsMenu() {
         engine().setWindowVSync(m_vSync, true);
     }
 
-    float width = windowDims().x * 0.25f;
+    f32 width = windowDims().x * 0.25f;
     if (comboSelect(k_resolutions, "Resolution", width, m_resolution, ivec2ToString)) {
         engine().setWindowDims(*m_resolution, true);
     }
@@ -254,8 +254,8 @@ void MainMenuRoom::controlsMenu() {
         "##controlsTable", 3, ImGuiTableFlags_ScrollY,
         {0.0f, windowDims().y - GetFrameHeight() * 4.125f} // NOLINT(*-magic-numbers)
     );
-    for (std::size_t i = 0; i < static_cast<std::size_t>(KeyBinding::Count); i++) {
-        PushID(static_cast<int>(i));
+    for (usize i = 0; i < static_cast<usize>(KeyBinding::Count); i++) {
+        PushID(static_cast<i32>(i));
         switch (static_cast<KeyBinding>(i)) {
         case InvOpenClose:       controlsCategoryHeader("Inventory"); break;
         case ItemuserUsePrimary: controlsCategoryHeader("Item usage"); break;
@@ -288,7 +288,7 @@ void MainMenuRoom::controlsMenu() {
     }
 
     if (m_drawKeybindListeningPopup) {
-        glm::vec2 display = engine().windowDims();
+        vec2 display = engine().windowDims();
         PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
         SetNextWindowContentSize(keybindNoticeSize());
         SetNextWindowPos(display * 0.5f - keybindNoticeSize() * 0.5f);

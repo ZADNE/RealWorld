@@ -3,6 +3,8 @@
  *  @author    Dubsky Tomas
  */
 module realworld:main.settings.GameSettings_impl;
+import std;
+import realworld.constants;
 import nlohmann.json;
 import :main.settings.GameSettings;
 
@@ -17,8 +19,8 @@ GameSettings::GameSettings() {
     json j;
     try {
         i >> j;
-        m_worldTexSize.x = j["world_tex_size"]["width"].get<int>();
-        m_worldTexSize.y = j["world_tex_size"]["height"].get<int>();
+        m_worldTexSize.x = j["world_tex_size"]["width"].get<i32>();
+        m_worldTexSize.y = j["world_tex_size"]["height"].get<i32>();
     } catch (...) {
         // Settings either don't exist or are currupted
         i.close();
@@ -34,7 +36,7 @@ GameSettings::GameSettings() {
 }
 
 void GameSettings::reset() {
-    m_worldTexSize = glm::ivec2(32, 32);
+    m_worldTexSize = ivec2(32, 32);
 }
 
 void GameSettings::save() {

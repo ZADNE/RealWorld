@@ -16,7 +16,7 @@ class Inventory: public InventoryData {
     friend class ItemCombinator;
 
 public:
-    explicit Inventory(glm::ivec2 size)
+    explicit Inventory(ivec2 size)
         : InventoryData{size} {}
 
     Inventory(const Inventory&)            = delete; ///< Noncopyable
@@ -29,39 +29,37 @@ public:
 
     // New slots are empty
     // Contents of removed slots are lost
-    void resize(glm::ivec2 newSize);
+    void resize(ivec2 newSize);
 
     // Inputs item, creating new stacks
     // Returns true if all the intended items have been inserted, false if not
     // (inventory is full)
     bool insert(
-        Item& item, float portion = 1.0f,
-        glm::ivec2 startSlot = glm::ivec2(0, 0), bool reload = true
+        Item& item, f32 portion = 1.0f, ivec2 startSlot = ivec2(0, 0),
+        bool reload = true
     );
     // Inputs item, first trying to fill already existing stack of this item
     // Returns true if all the intended items have been inserted, false if not
     // (inventory is full)
     bool fill(
-        Item& item, float portion = 1.0f,
-        glm::ivec2 startSlot = glm::ivec2(0, 0), bool reload = true
+        Item& item, f32 portion = 1.0f, ivec2 startSlot = ivec2(0, 0),
+        bool reload = true
     );
     // Item describes what item and how much of it should be removed
     // Return how much MORE was supposed to be yet removed => returning 0 means
     // all items were removed as it was supposed
-    int remove(
-        const Item& item, glm::ivec2 startSlot = glm::ivec2(0, 0), bool reload = true
-    );
+    i32 remove(const Item& item, ivec2 startSlot = ivec2(0, 0), bool reload = true);
 
     void adoptInventoryData(const InventoryData& id);
 
     void gatherInventoryData(InventoryData& id) const;
 
-    // fill(item, 1.0f, glm::ivec2(0, 0));
+    // fill(item, 1.0f, ivec2(0, 0));
     void operator+=(Item& item);
-    // remove(item, glm::ivec2(0, 0));
-    int operator-=(const Item& item);
+    // remove(item, ivec2(0, 0));
+    i32 operator-=(const Item& item);
 
-    InventoryData::Proxy operator[](int x) {
+    InventoryData::Proxy operator[](i32 x) {
         return InventoryData::Proxy(*this, x);
     }
 

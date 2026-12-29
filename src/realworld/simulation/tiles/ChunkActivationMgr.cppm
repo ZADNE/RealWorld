@@ -28,10 +28,10 @@ public:
     explicit ChunkActivationMgr(const re::PipelineLayout& pipelineLayout);
 
     struct TargetInfo {
-        int seed;                      ///< Seed of the new world
+        i32 seed;                      ///< Seed of the new world
         const std::string& folderPath; ///< Path to the folder that contains the new world
         const re::Texture& worldTex; ///< The world texture that will be managed
-        glm::ivec2 worldTexCh; ///< Must be a multiple of k_minWorldTexSizeCh
+        ivec2 worldTexCh; ///< Must be a multiple of k_minWorldTexSizeCh
         re::DescriptorSet& descriptorSet;
         const re::Buffer& bodiesBuf;
         const re::Buffer& branchBuf;
@@ -62,7 +62,7 @@ public:
      * @brief Gets the number of inactive chunks held in memory.
      * @return The number of chunks held in CPU memory.
      */
-    std::size_t numberOfInactiveChunks();
+    usize numberOfInactiveChunks();
 
     /**
      * @brief Activates chunks that overlap given rectangular area
@@ -70,41 +70,38 @@ public:
      * @param botLeftTi Bottom left corner of the rectangular area
      * @param topRightTi Top right corner of the rectangular area
      */
-    void activateArea(
-        const ActionCmdBuf& acb, glm::ivec2 botLeftTi, glm::ivec2 topRightTi
-    );
+    void activateArea(const ActionCmdBuf& acb, ivec2 botLeftTi, ivec2 topRightTi);
 
-    glm::ivec2& activeChunkAtIndex(int acIndex);
+    ivec2& activeChunkAtIndex(i32 acIndex);
 
-    void addInactiveChunk(glm::ivec2 posCh, Chunk&& chunk);
+    void addInactiveChunk(ivec2 posCh, Chunk&& chunk);
 
     void saveChunk(
-        glm::ivec2 posCh, const std::uint8_t* tiles,
-        std::span<const std::uint8_t> branchesSerialized
+        ivec2 posCh, const u8* tiles, std::span<const u8> branchesSerialized
     ) const;
 
 private:
-    void planTransition(glm::ivec2 posCh);
-    void planActivation(glm::ivec2& activeCh, glm::ivec2 posCh, glm::ivec2 posAc);
-    void planDeactivation(glm::ivec2& activeCh, glm::ivec2 posAc);
+    void planTransition(ivec2 posCh);
+    void planActivation(ivec2& activeCh, ivec2 posCh, ivec2 posAc);
+    void planDeactivation(ivec2& activeCh, ivec2 posAc);
     void analyzeAfterChanges(const ActionCmdBuf& acb);
 
-    int m_transparentChunkChanges = 0; ///< Number of changes in this step
+    i32 m_transparentChunkChanges = 0; ///< Number of changes in this step
 
     /**
      * @brief Key: posCh, Val: inactive chunk
      */
-    std::unordered_map<glm::ivec2, Chunk> m_inactiveChunks;
+    std::unordered_map<ivec2, Chunk> m_inactiveChunks;
 
     re::Pipeline m_analyzeContinuityPl;
-    glm::uvec2 m_analyzeContinuityGroupCount{};
+    uvec2 m_analyzeContinuityGroupCount{};
 
     std::string m_folderPath;
     const re::Texture* m_worldTex         = nullptr;
     const re::Buffer* m_branchBuf         = nullptr;
     const re::Buffer* m_branchAllocRegBuf = nullptr;
 
-    glm::ivec2 m_worldTexMaskCh{};
+    ivec2 m_worldTexMaskCh{};
 
     re::Buffer m_activeChunksBuf;
     re::BufferMapped<glsl::ActiveChunksSB> m_activeChunksStageBuf;

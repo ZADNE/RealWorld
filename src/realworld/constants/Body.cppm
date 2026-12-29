@@ -3,9 +3,10 @@
  *  @author    Dubsky Tomas
  */
 export module realworld.constants:Body;
+import :BasicTypes;
 
 export namespace rw {
 
-constexpr int k_bodiesPerChunk = 16;
+constexpr i32 k_bodiesPerChunk = 16;
 
 } // namespace rw

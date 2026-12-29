@@ -20,7 +20,7 @@ export namespace rw {
 /**
  * @brief Dimensions of player's hitbox
  */
-constexpr glm::vec2 k_playerDimsPx{28.0f, 48.0f}; // NOLINT(*-magic-numbers)
+constexpr vec2 k_playerDimsPx{28.0f, 48.0f}; // NOLINT(*-magic-numbers)
 
 /**
  * @brief Simulates and draws the user-controlled character
@@ -29,15 +29,15 @@ class Player {
 public:
     Player()
         : Player{glsl::PlayerHitboxSB{
-              .dimsPx = glm::ivec2(k_playerDimsPx) - 1,
+              .dimsPx = ivec2(k_playerDimsPx) - 1,
           }} {}
 
     void adoptSave(
-        const PlayerSave& save, const re::Texture& worldTexture, glm::ivec2 worldTexCh
+        const PlayerSave& save, const re::Texture& worldTexture, ivec2 worldTexCh
     );
     void gatherSave(PlayerSave& save) const;
 
-    glm::vec2 centerPx() const;
+    vec2 centerPx() const;
 
     Hitbox hitbox() const { return Hitbox{botLeftPx(), k_playerDimsPx}; }
 
@@ -50,7 +50,7 @@ public:
      * @param autojump Tells whether the player should automatically jump
      * over obstacles
      */
-    void step(const ActionCmdBuf& acb, float dir, bool jump, bool autojump);
+    void step(const ActionCmdBuf& acb, f32 dir, bool jump, bool autojump);
 
     void draw(re::SpriteBatch& spriteBatch);
 
@@ -71,7 +71,7 @@ private:
 
     re::Buffer m_hitboxBuf;
     re::BufferMapped<glsl::PlayerHitboxSB> m_hitboxStageBuf;
-    glm::vec2 m_oldBotLeftPx{};
+    vec2 m_oldBotLeftPx{};
 
     re::PipelineLayout m_pipelineLayout{{}, {.comp = glsl::movePlayer_comp}};
     re::Pipeline m_movePlayerPl{
@@ -83,7 +83,7 @@ private:
         .debugName = "rw::Player::descriptorSet"
     }};
 
-    glm::vec2 botLeftPx() const;
+    vec2 botLeftPx() const;
 };
 
 } // namespace rw

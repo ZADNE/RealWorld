@@ -21,7 +21,7 @@ ItemSprite::ItemSprite(ItemID id)
           subimageIndex(id),
           1.0f,
           re::Color{255u, 255u, 255u, 255u},
-          glm::vec2{drawScale(id)}
+          vec2{drawScale(id)}
       } {
 }
 

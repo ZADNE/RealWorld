@@ -3,8 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:main.settings.GameSettings;
-import std;
-import glm;
+import realworld.constants;
 
 export namespace rw {
 
@@ -31,14 +30,12 @@ public:
      */
     void reset();
 
-    glm::ivec2 worldTexSize() const { return m_worldTexSize; }
+    ivec2 worldTexSize() const { return m_worldTexSize; }
 
-    void setWorldTexSize(glm::ivec2 worldTexSize) {
-        m_worldTexSize = worldTexSize;
-    }
+    void setWorldTexSize(ivec2 worldTexSize) { m_worldTexSize = worldTexSize; }
 
 private:
-    glm::ivec2 m_worldTexSize{};
+    ivec2 m_worldTexSize{};
 };
 
 } // namespace rw

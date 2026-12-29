@@ -37,12 +37,12 @@ concept RealWorldRoom = requires(T a) {
 class Room: public re::Room {
 public:
     Room(RoomName name, const re::RoomDisplaySettings& rds)
-        : re::Room{static_cast<std::size_t>(name), rds} {}
+        : re::Room{static_cast<usize>(name), rds} {}
 
     template<RealWorldRoom RoomType, typename... Args>
     void scheduleTransition(Args&&... transitionArgs) {
         engine().scheduleRoomTransition(
-            static_cast<std::size_t>(RoomType::k_name),
+            static_cast<usize>(RoomType::k_name),
             {std::make_any<typename RoomType::TransitionArgs>(
                 std::forward<Args>(transitionArgs)...
             )}
@@ -65,12 +65,12 @@ protected:
     }
 
     template<re::CompTimeString k_lit>
-    ImFont* createFont(float size) const {
-        std::vector<unsigned char> vec = re::RM::dataUnmanaged(fontID<k_lit>());
-        auto* ptr = static_cast<unsigned char*>(IM_ALLOC(vec.size()));
+    ImFont* createFont(f32 size) const {
+        std::vector<u8> vec = re::RM::dataUnmanaged(fontID<k_lit>());
+        auto* ptr           = static_cast<u8*>(IM_ALLOC(vec.size()));
         std::memcpy(ptr, vec.data(), vec.size());
         return ImGui::GetIO().Fonts->AddFontFromMemoryTTF(
-            ptr, static_cast<int>(vec.size()), size
+            ptr, static_cast<i32>(vec.size()), size
         );
         // ptr will be freed by ImGui
     }

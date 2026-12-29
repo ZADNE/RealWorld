@@ -2,6 +2,7 @@ add_subdirectory(tile_properties)
 
 re_target_sources(RealWorld_constants
     PUBLIC
+        BasicTypes.cppm             
         Body.cppm                   Body.glsl
         Chunk.cppm                  Chunk.glsl
         Generation.cppm             Generation.glsl

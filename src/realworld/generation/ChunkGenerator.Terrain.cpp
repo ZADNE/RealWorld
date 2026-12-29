@@ -17,8 +17,8 @@ using A = vk::AccessFlagBits2;
 
 namespace rw {
 
-constexpr int k_groupSize           = 16;
-constexpr glm::uvec2 k_dispatchSize = k_genChunkSize / k_groupSize;
+constexpr i32 k_groupSize      = 16;
+constexpr uvec2 k_dispatchSize = k_genChunkSize / k_groupSize;
 
 void ChunkGenerator::generateBasicTerrain(const re::CommandBuffer& cb) {
     cb->bindPipeline(vk::PipelineBindPoint::eCompute, *m_generateStructurePl);
@@ -63,10 +63,10 @@ void ChunkGenerator::consolidateEdges(const re::CommandBuffer& cb) {
         vk::ImageSubresourceRange{eColor, 0, 1, ~0u, k_chunkGenSlots}
     );
 
-    auto pass = [&](glm::ivec2 thresholds, std::size_t passes) {
+    auto pass = [&](ivec2 thresholds, usize passes) {
         m_genPC.edgeConsolidationPromote = thresholds.x;
         m_genPC.edgeConsolidationReduce  = thresholds.y;
-        for (std::size_t i = 0; i < passes; i++) {
+        for (usize i = 0; i < passes; i++) {
             // Consolidate
             m_genPC.storeSegment = 1 - m_genPC.storeSegment;
             cb->pushConstants<glsl::GenerationPC>(
@@ -80,8 +80,8 @@ void ChunkGenerator::consolidateEdges(const re::CommandBuffer& cb) {
         }
     };
     auto doublePass =
-        [pass](glm::ivec2 firstThresholds, glm::ivec2 secondThresholds, std::size_t passes) {
-            for (std::size_t i = 0; i < passes; i++) {
+        [pass](ivec2 firstThresholds, ivec2 secondThresholds, usize passes) {
+            for (usize i = 0; i < passes; i++) {
                 pass(firstThresholds, 1);
                 pass(secondThresholds, 1);
             }

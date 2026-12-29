@@ -3,32 +3,32 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:drawing.MinimapLayout;
-import glm;
+import realworld.constants;
 
 export namespace rw {
 
 struct MinimapLayout {
-    glm::vec2 offsetPx;
-    glm::vec2 sizePx;
+    vec2 offsetPx;
+    vec2 sizePx;
 };
 
 /**
  * @brief Calculates where minimap will be placed on the screen
  */
 constexpr MinimapLayout minimapLayout(
-    glm::vec2 worldTexSize, glm::vec2 viewSizePx, float padding = 100.0f
+    vec2 worldTexSize, vec2 viewSizePx, f32 padding = 100.0f
 ) {
     MinimapLayout layout{};
-    float worldTexSizeRatio = worldTexSize.x / worldTexSize.y;
+    f32 worldTexSizeRatio = worldTexSize.x / worldTexSize.y;
     if (worldTexSizeRatio > 1.0f) {
-        float longerDim = viewSizePx.x - padding;
-        layout.sizePx   = glm::vec2(longerDim, longerDim / worldTexSizeRatio);
+        f32 longerDim = viewSizePx.x - padding;
+        layout.sizePx = vec2(longerDim, longerDim / worldTexSizeRatio);
     } else if (worldTexSizeRatio < 1.0f) {
-        float longerDim = viewSizePx.y - padding;
-        layout.sizePx   = glm::vec2(longerDim * worldTexSizeRatio, longerDim);
+        f32 longerDim = viewSizePx.y - padding;
+        layout.sizePx = vec2(longerDim * worldTexSizeRatio, longerDim);
     } else {
-        float longerDim = glm::min(viewSizePx.x - padding, viewSizePx.y - padding);
-        layout.sizePx = glm::vec2(longerDim * worldTexSizeRatio, longerDim);
+        f32 longerDim = glm::min(viewSizePx.x - padding, viewSizePx.y - padding);
+        layout.sizePx = vec2(longerDim * worldTexSizeRatio, longerDim);
     }
     layout.offsetPx = viewSizePx * 0.5f - layout.sizePx * 0.5f;
     return layout;

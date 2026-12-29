@@ -24,28 +24,28 @@ using A = vk::AccessFlagBits2;
 
 namespace rw {
 
-constexpr float k_stepDurationSec = 1.0f / k_physicsStepsPerSecond;
+constexpr f32 k_stepDurationSec = 1.0f / k_physicsStepsPerSecond;
 
 /// Xorshift algorithm by George Marsaglia
-std::uint32_t xorshift32(std::uint32_t& state) {
+u32 xorshift32(u32& state) {
     state ^= state << 13; // NOLINT(*-magic-numbers)
     state ^= state >> 17; // NOLINT(*-magic-numbers)
     state ^= state << 5;  // NOLINT(*-magic-numbers)
     return state;
 }
 
-consteval std::uint32_t factorial(std::uint32_t n) {
-    std::uint32_t fact = 1;
-    for (std::uint32_t i = 1; i <= n; ++i) fact *= i;
+consteval u32 factorial(u32 n) {
+    u32 fact = 1;
+    for (u32 i = 1; i <= n; ++i) fact *= i;
     return fact;
 }
 
-std::uint32_t permuteOrder(std::uint32_t& state) {
-    std::uint32_t permutationIndex = xorshift32(state) % factorial(4);
-    std::uint32_t order            = 0;
-    std::array<std::uint32_t, 4> offsets{0b00, 0b01, 0b10, 0b11};
-    for (std::uint32_t i = 4; i > 0; i--) {
-        std::uint32_t index = permutationIndex % i;
+u32 permuteOrder(u32& state) {
+    u32 permutationIndex = xorshift32(state) % factorial(4);
+    u32 order            = 0;
+    std::array<u32, 4> offsets{0b00, 0b01, 0b10, 0b11};
+    for (u32 i = 4; i > 0; i--) {
+        u32 index = permutationIndex % i;
         order |= offsets[index] << (8 - i * 2);
         std::swap(offsets[index], offsets[i - 1]);
         permutationIndex /= i;
@@ -56,10 +56,9 @@ std::uint32_t permuteOrder(std::uint32_t& state) {
 constexpr static struct TilePropertiesUB {
     // x = properties
     // yz = indices of first and last transformation rule
-    std::array<glm::uvec4, 256> blockTransformationProperties =
+    std::array<uvec4, 256> blockTransformationProperties =
         k_blockTransformationProperties;
-    std::array<glm::uvec4, 256> wallTransformationProperties =
-        k_wallTransformationProperties;
+    std::array<uvec4, 256> wallTransformationProperties = k_wallTransformationProperties;
 
     // x = The properties that neighbors MUST have to transform
     // y = The properties that neighbors MUST NOT have to transform
@@ -102,13 +101,13 @@ World::World(const re::Buffer& shaderMessageBuf)
 }
 
 const re::Texture& World::adoptSave(
-    ActionCmdBuf& acb, const MetadataSave& save, glm::ivec2 worldTexSizeCh
+    ActionCmdBuf& acb, const MetadataSave& save, ivec2 worldTexSizeCh
 ) {
     m_seed      = save.seed;
     m_worldName = save.worldName;
 
     // Resize the world texture
-    glm::ivec2 texSizeTi             = chToTi(worldTexSizeCh);
+    ivec2 texSizeTi                  = chToTi(worldTexSizeCh);
     m_worldDynamicsPC.worldTexMaskTi = texSizeTi - 1;
     using enum vk::ImageUsageFlagBits;
     m_worldTex = re::Texture{re::TextureCreateInfo{
@@ -176,13 +175,12 @@ bool World::saveChunks(const ActionCmdBuf& acb) {
     return m_chunkActivationMgr.saveChunks();
 }
 
-std::size_t World::numberOfInactiveChunks() {
+usize World::numberOfInactiveChunks() {
     return m_chunkActivationMgr.numberOfInactiveChunks();
 }
 
 void World::step(
-    const ActionCmdBuf& acb, glm::ivec2 botLeftTi, glm::ivec2 topRightTi,
-    const Hitbox& player
+    const ActionCmdBuf& acb, ivec2 botLeftTi, ivec2 topRightTi, const Hitbox& player
 ) {
     // Unrasterize branches
     m_vegSimulator.unrasterizeVegetation(acb);
@@ -211,18 +209,18 @@ void World::step(
 
 void World::placeTiles(
     const ActionCmdBuf& acb, TileLayer layer, ModificationShape shape,
-    float radius, glm::ivec2 posTi, glm::uvec2 tile, int maxCount
+    f32 radius, ivec2 posTi, uvec2 tile, i32 maxCount
 ) {
     modifyTiles(acb, layer, shape, radius, posTi, tile, maxCount);
 }
 
 void World::mineTiles(
     const ActionCmdBuf& acb, TileLayer layer, ModificationShape shape,
-    float radius, glm::ivec2 posTi
+    f32 radius, ivec2 posTi
 ) {
     modifyTiles(
-        acb, layer, shape, radius, posTi, glm::uvec2{0xffffffff, 0},
-        std::numeric_limits<int>::max()
+        acb, layer, shape, radius, posTi, uvec2{0xffffffff, 0},
+        std::numeric_limits<i32>::max()
     );
 }
 
@@ -242,7 +240,7 @@ void World::prepareWorldForDrawing(const ActionCmdBuf& acb) {
 
 void World::modifyTiles(
     const ActionCmdBuf& acb, TileLayer layer, ModificationShape shape,
-    float radius, glm::ivec2 posTi, glm::uvec2 tile, int maxCount
+    f32 radius, ivec2 posTi, uvec2 tile, i32 maxCount
 ) {
     acb.action(
         [&](const re::CommandBuffer& cb) {
@@ -301,10 +299,10 @@ void World::tileTransformationsStep(const ActionCmdBuf& acb) {
 void World::fluidDynamicsStep(const ActionCmdBuf& acb) {
     auto dbg = acb->createDebugRegion("fluid dynamics");
     // Permute the orders
-    std::uint32_t order           = 0;
+    u32 order                     = 0;
     m_worldDynamicsPC.updateOrder = 0;
     // 4 random orders, the threads randomly select from these
-    for (unsigned int i = 0; i < 4; i++) {
+    for (u32 i = 0; i < 4; i++) {
         m_worldDynamicsPC.updateOrder |= permuteOrder(m_worldDynamicsPC.timeHash)
                                          << (i * 8);
     }
@@ -316,11 +314,11 @@ void World::fluidDynamicsStep(const ActionCmdBuf& acb) {
 
     // 4 rounds, each updates one quarter of the chunks
     (*acb)->bindPipeline(vk::PipelineBindPoint::eCompute, *m_simulateMovementPl);
-    for (unsigned int i = 0; i < 4; i++) {
+    for (u32 i = 0; i < 4; i++) {
         acb.action(
             [&](const re::CommandBuffer& cb) {
                 // Update offset of the groups
-                glm::ivec2 offset{(order >> (i * 2 + 1)) & 1, (order >> (i * 2)) & 1};
+                ivec2 offset{(order >> (i * 2 + 1)) & 1, (order >> (i * 2)) & 1};
                 m_worldDynamicsPC.globalOffsetTi = offset * iChunkTi / 2;
                 cb->pushConstants(
                     *m_simulationPL, eCompute,

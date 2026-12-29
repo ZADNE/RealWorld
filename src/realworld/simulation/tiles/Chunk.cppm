@@ -23,20 +23,14 @@ public:
     /**
      * @brief Contructs chunk from raw bytes
      */
-    Chunk(
-        glm::ivec2 posCh, const std::uint8_t* tiles,
-        std::span<const std::uint8_t> branchesSerialized
-    );
+    Chunk(ivec2 posCh, const u8* tiles, std::span<const u8> branchesSerialized);
 
     /**
      * @brief Constructs chunk by moving tiles in
      */
-    Chunk(
-        glm::ivec2 posCh, std::vector<std::uint8_t>&& tiles,
-        std::vector<std::uint8_t>&& branchesSerialized
-    );
+    Chunk(ivec2 posCh, std::vector<u8>&& tiles, std::vector<u8>&& branchesSerialized);
 
-    glm::ivec2 posCh() const { return m_posCh; }
+    ivec2 posCh() const { return m_posCh; }
 
     /**
      * @brief Performs step on the chunk.
@@ -48,27 +42,25 @@ public:
      *
      * @return The number of steps since the last read/write operation
      */
-    int step() const;
+    i32 step() const;
 
     /**
      * @brief Gets tiles of the chunk
      */
-    [[nodiscard]] const std::vector<std::uint8_t>& tiles() const {
-        return m_tiles;
-    }
+    [[nodiscard]] const std::vector<u8>& tiles() const { return m_tiles; }
 
     /**
      * @brief Gets serialized branches of the chunk
      */
-    [[nodiscard]] const std::vector<std::uint8_t>& branchesSerialized() const {
+    [[nodiscard]] const std::vector<u8>& branchesSerialized() const {
         return m_branchesSerialized;
     }
 
 private:
-    std::vector<std::uint8_t> m_tiles; ///< First block layer, then wall layer
-    std::vector<std::uint8_t> m_branchesSerialized;
-    glm::ivec2 m_posCh{0, 0};
-    mutable int m_stepsSinceLastOperation = 0; ///< Steps since last read/write op
+    std::vector<u8> m_tiles; ///< First block layer, then wall layer
+    std::vector<u8> m_branchesSerialized;
+    ivec2 m_posCh{0, 0};
+    mutable i32 m_stepsSinceLastOperation = 0; ///< Steps since last read/write op
 };
 
 } // namespace rw

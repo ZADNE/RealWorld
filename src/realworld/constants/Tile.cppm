@@ -5,58 +5,59 @@
 export module realworld.constants:Tile;
 import std;
 import glm;
+import :BasicTypes;
 
 export namespace rw {
 
 /**
  * @brief The number of physics steps per second
  */
-constexpr int k_physicsStepsPerSecond = 100;
-constexpr int k_physicsStepsPerMinute = k_physicsStepsPerSecond * 60;
+constexpr i32 k_physicsStepsPerSecond = 100;
+constexpr i32 k_physicsStepsPerMinute = k_physicsStepsPerSecond * 60;
 
 /**
  * @brief Dimensions of a tile, in pixels
  */
-constexpr glm::uvec2 uTilePx = glm::uvec2(4u, 4u);
-constexpr glm::ivec2 iTilePx = uTilePx;
-constexpr glm::vec2 TilePx   = uTilePx;
+constexpr uvec2 uTilePx = uvec2(4u, 4u);
+constexpr ivec2 iTilePx = uTilePx;
+constexpr vec2 TilePx   = uTilePx;
 
 static_assert(uTilePx.x == uTilePx.y, "Tile must be square");
 static_assert(std::has_single_bit(uTilePx.x) && std::has_single_bit(uTilePx.y));
 
-constexpr glm::ivec2 k_tileLowZeroBits =
-    glm::ivec2(std::countr_zero(uTilePx.x), std::countr_zero(uTilePx.y));
+constexpr ivec2 k_tileLowZeroBits =
+    ivec2(std::countr_zero(uTilePx.x), std::countr_zero(uTilePx.y));
 
 /**
  * @brief Converts a position in pixels to position in tiles
  */
-constexpr glm::vec2 pxToTi(glm::vec2 posPx) {
-    glm::vec2 posTiFrac = posPx / TilePx;
+constexpr vec2 pxToTi(vec2 posPx) {
+    vec2 posTiFrac = posPx / TilePx;
     return {std::floor(posTiFrac.x), std::floor(posTiFrac.y)};
 }
-constexpr glm::ivec2 pxToTi(glm::ivec2 posPx) {
+constexpr ivec2 pxToTi(ivec2 posPx) {
     return posPx >> k_tileLowZeroBits;
 }
 
 /**
  * @brief Converts a position in tiles to position in pixels
  */
-constexpr glm::vec2 tiToPx(glm::vec2 posTi) {
+constexpr vec2 tiToPx(vec2 posTi) {
     return posTi * TilePx;
 }
-constexpr float tiToPx(float posTi) {
+constexpr f32 tiToPx(f32 posTi) {
     return posTi * TilePx.x;
 }
-constexpr glm::ivec2 tiToPx(glm::ivec2 posTi) {
+constexpr ivec2 tiToPx(ivec2 posTi) {
     return posTi << k_tileLowZeroBits;
 }
-constexpr int tiToPx(int posTi) {
+constexpr i32 tiToPx(i32 posTi) {
     return posTi << k_tileLowZeroBits.x;
 }
 
-constexpr std::uint8_t k_nonSolidsMask = 0b0001'1111;
+constexpr u8 k_nonSolidsMask = 0b0001'1111;
 
-enum class Block : std::uint8_t {
+enum class Block : u8 {
     Stone,
     Dirt,
     Grass,
@@ -93,7 +94,7 @@ static_assert(
     "Nonsolids outside bitmask"
 );
 
-enum class Wall : std::uint8_t {
+enum class Wall : u8 {
     Stone,
     Dirt,
     Grass,
@@ -139,13 +140,13 @@ static_assert(
     "Nonsolids outside bitmask"
 );
 
-enum class TileLayer : std::uint32_t {
+enum class TileLayer : u32 {
     Block = 0,
     Wall  = 1
 };
-constexpr std::uint32_t k_tileLayerCount = 2;
+constexpr u32 k_tileLayerCount = 2;
 
-enum class TileAttrib : std::uint32_t {
+enum class TileAttrib : u32 {
     BlockType = 0,
     BlockVar  = 1,
     WallType  = 0,
@@ -153,11 +154,11 @@ enum class TileAttrib : std::uint32_t {
 };
 
 // Ranges for variants
-constexpr glm::uint k_solidTileInnerVariantCount = 12;
-constexpr glm::uint k_solidTileOuterVariantCount = 4;
-constexpr glm::uint k_solidTileOuterVariantMask = k_solidTileOuterVariantCount - 1;
+constexpr u32 k_solidTileInnerVariantCount = 12;
+constexpr u32 k_solidTileOuterVariantCount = 4;
+constexpr u32 k_solidTileOuterVariantMask  = k_solidTileOuterVariantCount - 1;
 
-constexpr glm::uint k_nonsolidTileVariantCount = 16;
-constexpr glm::uint k_nonsolidTileVariantMask  = k_nonsolidTileVariantCount - 1;
+constexpr u32 k_nonsolidTileVariantCount = 16;
+constexpr u32 k_nonsolidTileVariantMask  = k_nonsolidTileVariantCount - 1;
 
 } // namespace rw
