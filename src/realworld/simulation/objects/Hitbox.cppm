@@ -3,6 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realworld:simulation.objects.Hitbox;
+import glm;
 import realworld.constants;
 
 export namespace rw {
