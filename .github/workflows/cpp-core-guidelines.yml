@@ -106,7 +106,7 @@ jobs:
         -p ${{ env.build-dir }}
         -config-file=${{ env.source-dir }}/.clang-tidy
         -warnings-as-errors=*
-        -source-filter='^(?!.*std(?:\.compat)?\.cc$).*$'
+        -source-filter='^(?!.*(?:^|/)(?:std\.cc|std\.compat\.cc|vulkan/vulkan\.cppm|vulkan/vulkan_video\.cppm)$).*$'
         -export-fixes=${{ env.report-file }}
 
     - name: Check report
