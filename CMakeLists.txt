@@ -1,36 +1,65 @@
-﻿cmake_minimum_required(VERSION 3.24)
+﻿# author    Dubsky Tomas
+
+cmake_minimum_required(VERSION 4.5)
 project(RealWorld)
 
 include("cmake/GetRealWorldVersion.cmake")
 
-# If not building RealEngine from source
-if(NOT TARGET RealEngine)
+if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../RealEngine")
+    add_subdirectory(
+        "${CMAKE_CURRENT_SOURCE_DIR}/../RealEngine"
+        "${CMAKE_CURRENT_BINARY_DIR}/../RealEngine"
+    )
+elseif(NOT TARGET RealEngine)
     # Find installed RealEngine
-    find_package(RealEngine 2.0.0 CONFIG REQUIRED)
+    find_package(RealEngine 3.0.0 CONFIG REQUIRED)
 endif()
 
-# RealWorld library
-add_real_library(RealWorld STATIC)
-real_target_init_file_sets(RealWorld BASE_DIR "src")
-target_include_directories(RealWorld PRIVATE "src")
-set_target_properties(RealWorld PROPERTIES
-    CXX_STANDARD                        23
-    INTERPROCEDURAL_OPTIMIZATION        TRUE
-    realproject_setup_filepath_rel      "RealWorld/main/Setup.gen.hpp"
-    realproject_shader_cxx_namespace    "rw::glsl"
+re_generate_clang_tool_config_files(
+    CLANG-FORMAT_PROJECT_INCLUDE_REGEX  "^<realworld/"
+    CLANG-TIDY_HEADER_FILTER_REGEX      "RealWorld/(src|tools)/*.hpp$"
 )
-target_link_libraries(RealWorld PUBLIC RealEngine)
+
+# RealWorld library
+function(_rw_add_game_sublib target_name module_dir)
+    re_add_library(${target_name} STATIC)
+    re_target_init_file_sets(${target_name}
+        BASE_DIR "src"
+    )
+    set_target_properties(${target_name} PROPERTIES
+        RE_SHADER_NAMESPACE "rw::glsl"
+        RE_MODULE_DIR ${module_dir}
+    )
+    target_link_libraries(${target_name}
+        PUBLIC
+            glm::glm-cpp-module
+    )
+endfunction()
+_rw_add_game_sublib(RealWorld_constants   "realworld/constants")
+_rw_add_game_sublib(RealWorld             "realworld")
+target_link_libraries(RealWorld
+    PUBLIC
+        argparse
+        RealEngine
+        RealWorld_constants
+)
+set_target_properties(RealWorld PROPERTIES
+    RE_SETUP_FILEPATH_REL  "realworld/main/Setup.gen.cppm"
+    RE_SETUP_MODULE        "realworld:main.Setup_gen"
+)
 
 # Data cooking and packaging for RealWorld
 include("cmake/DataCooking.cmake")
 add_dependencies(RealWorld DataCooker_Cook)
-real_target_package_resources(
+re_target_package_resources(
     TARGET
         RealWorld
     PACKAGE_DIR
         ${CMAKE_CURRENT_BINARY_DIR}
     INDEX_FILE
-        "${CMAKE_CURRENT_BINARY_DIR}/src/RealWorld/constants/ResourceIndex.gen.hpp"
+        "${CMAKE_CURRENT_BINARY_DIR}/src/realworld/resources/ResourceIndex.gen.cppm"
+    MODULE_NAME
+        "realworld:resources.ResourceIndex_gen"
     INPUT_DIRS
         "${CMAKE_CURRENT_BINARY_DIR}/fonts"
         "${CMAKE_CURRENT_BINARY_DIR}/textures"
@@ -38,28 +67,14 @@ real_target_package_resources(
 add_dependencies(RealWorld_PackageResources DataCooker_Cook)
 
 # RealWorld Game
-add_real_executable(RealWorld_Game)
-target_include_directories(RealWorld_Game PRIVATE "src")
-set_target_properties(RealWorld_Game PROPERTIES
-    CXX_STANDARD                    23
-    INTERPROCEDURAL_OPTIMIZATION    TRUE
+re_add_executable(RealWorld_Game)
+re_target_init_file_sets(RealWorld_Game
+    BASE_DIR "src"
 )
 target_link_libraries(RealWorld_Game PUBLIC RealWorld)
 
-# RealWorld PerfTest
-add_real_executable(RealWorld_PerfTest)
-target_include_directories(RealWorld_PerfTest PRIVATE "src" "perf_test")
-set_target_properties(RealWorld_PerfTest PROPERTIES
-    CXX_STANDARD                    23
-    INTERPROCEDURAL_OPTIMIZATION    TRUE
-    COMPILE_WARNING_AS_ERROR        OFF
-    EXPORT_COMPILE_COMMANDS         OFF
-    CXX_CLANG_TIDY                  ""
-)
-target_link_libraries(RealWorld_PerfTest PUBLIC RealWorld)
-
 # Doxygen documentation
-get_realworld_version()
+rw_get_game_version(realworld_version)
 find_package(Doxygen)
 if(Doxygen_FOUND)
     set(doxyfile_template "${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile")
@@ -80,7 +95,7 @@ endif()
 # Add subdirectories
 add_subdirectory("src")
 add_subdirectory("tools")
-add_subdirectory("perf_test")
+add_subdirectory("perf_tests")
 
 # Installation
 install(
@@ -90,7 +105,7 @@ install(
         COMPONENT RealWorld_Runtime
 )
 install(
-    IMPORTED_RUNTIME_ARTIFACTS ${REALENGINE_RUNTIME_ARTIFACTS}
+    IMPORTED_RUNTIME_ARTIFACTS ${RE_RUNTIME_ARTIFACTS}
     RUNTIME
         DESTINATION .
         COMPONENT RealWorld_Runtime

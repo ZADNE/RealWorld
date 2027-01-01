@@ -1,17 +1,16 @@
 ﻿# author     Dubsky Tomas
 
 # DataCooker
-add_real_executable(DataCooker)
-target_include_directories(DataCooker PRIVATE tools)
-set_target_properties(DataCooker PROPERTIES
-    CXX_STANDARD 23
+re_add_executable(DataCooker)
+re_target_init_file_sets(DataCooker
+    BASE_DIR "tools"
 )
 target_include_directories(DataCooker PRIVATE src)
 target_link_libraries(DataCooker
     PRIVATE
         argparse
-        glm-header-only
-        RealEngine_visual
+        RealEngine_utility
+        RealWorld_constants
 )
 
 # Data cooking target

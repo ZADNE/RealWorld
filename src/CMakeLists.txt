@@ -1,1 +1,1 @@
-﻿add_subdirectory(RealWorld)
+﻿add_subdirectory(realworld)
